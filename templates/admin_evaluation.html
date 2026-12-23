@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if status.state == 'running' %}<noscript><meta http-equiv="refresh" content="10"></noscript>{% endif %}
+    <title>RAG Evaluation | Sunrise Admin</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; }
+        .sidebar { width: 250px; height: 100vh; background: #144d5e; color: white; padding: 20px; position: fixed; box-sizing: border-box; overflow-y: auto; }
+        .sidebar h2 { font-size: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 20px; }
+        .nav-item { padding: 15px; cursor: pointer; border-radius: 8px; margin-bottom: 5px; transition: 0.3s; color: #cbd5e0; text-decoration: none; display: block; }
+        .nav-item:hover { background: rgba(255,255,255,0.1); color: white; }
+        .active { background: #1f6f8b; color: white; }
+        .logout-button { width: 100%; text-align: left; background: none; border: 0; font: inherit; font-size: 16px; color: #feb2b2; }
+        .main-content { margin-left: 250px; flex: 1; padding: 40px; min-width: 0; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+        .stats-container { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .card { background: white; flex: 1; min-width: 150px; padding: 18px 22px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .card h3 { margin: 0; color: #718096; font-size: 12px; text-transform: uppercase; }
+        .card p { margin: 8px 0 0; font-size: 26px; font-weight: bold; color: #1a202c; }
+        .card small { color: #718096; font-size: 12px; }
+        .table-container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow-x: auto; margin-bottom: 24px; border-top: 4px solid #144d5e; }
+        .table-container h2 { margin: 0 0 4px; font-size: 18px; color: #144d5e; }
+        .hint { font-size: 13px; color: #666; margin: 6px 0 0; line-height: 1.5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+        th { text-align: left; padding: 8px 10px; border-bottom: 2px solid #edf2f7; color: #4a5568; font-size: 12px; }
+        td { padding: 8px 10px; border-bottom: 1px solid #edf2f7; color: #2d3748; font-size: 13px; vertical-align: top; }
+        tr:hover { background: #f7fafc; }
+        .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .empty { color: #718096; font-style: italic; }
+        .badge { padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; white-space: nowrap; display: inline-block; }
+        .ok { background: #c6f6d5; color: #22543d; }
+        .bad { background: #fed7d7; color: #822727; }
+        .na { background: #e2e8f0; color: #2d3748; }
+        .mode { background: #bee3f8; color: #1a4e7a; }
+        .btn { background: #144d5e; color: white; border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; display: inline-block; }
+        .btn[disabled] { opacity: .55; cursor: not-allowed; }
+        .btn-light { background: #edf2f7; color: #2d3748; }
+        .btn-warn { background: #b7791f; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+        .actions form { margin: 0; }
+        .status { margin-top: 12px; font-size: 13px; padding: 10px 14px; border-radius: 8px; background: #edf2f7; color: #2d3748; }
+        .status.running { background: #e3f2fd; color: #164b5f; }
+        .status.failed { background: #fdecea; color: #8a1c12; }
+        .status.succeeded { background: #e8f5e9; color: #22543d; }
+        .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+        .chart { width: 100%; height: auto; display: block; margin-top: 10px; font-family: 'Segoe UI', sans-serif; }
+        .chart .bar:hover { opacity: .8; }
+        dl.config { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 13px; margin: 12px 0 0; }
+        dl.config dt { color: #718096; }
+        dl.config dd { margin: 0; color: #2d3748; word-break: break-word; }
+        details summary { cursor: pointer; color: #1f6f8b; font-size: 12px; }
+        details .inner { padding: 10px 0 4px; font-size: 12px; color: #2d3748; }
+        .passage { background: #f7fafc; border-left: 3px solid #cbd5e0; padding: 6px 10px; margin: 6px 0; font-size: 12px; white-space: pre-wrap; }
+        .passage.rel { border-left-color: #38a169; }
+        .answer { background: #fffaf0; border-left: 3px solid #dd6b20; padding: 6px 10px; margin: 6px 0; font-size: 12px; white-space: pre-wrap; }
+        .note { background: #fffbea; border: 1px solid #f6e05e; color: #744210; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+        a { color: #1f6f8b; }
+        @media (max-width: 900px) {
+            body { display: block; }
+            .sidebar { position: static; width: 100%; height: auto; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+            .sidebar h2 { width: 100%; margin: 0 0 8px; padding-bottom: 8px; }
+            .nav-item { padding: 8px 10px; margin: 0; }
+            .main-content { margin-left: 0; padding: 16px; }
+            .grid2 { grid-template-columns: 1fr; }
+        }
+    </style>
+{% include "_fx.html" %}
+</head>
+<body>
+{% macro pct(v) %}{% if v is none %}n/a{% else %}{{ '%.1f' | format(v * 100) }}%{% endif %}{% endmacro %}
+{% macro num(v, d=3) %}{% if v is none %}n/a{% else %}{{ ('%.' ~ d ~ 'f') | format(v) }}{% endif %}{% endmacro %}
+{% macro yn(v) %}{% if v is none %}<span class="badge na">n/a</span>{% elif v %}<span class="badge ok">yes</span>{% else %}<span class="badge bad">no</span>{% endif %}{% endmacro %}
+    <div class="sidebar">
+        <h2>Sunrise Admin</h2>
+        <a href="/admin_dashboard#dashboard" class="nav-item">📊 Dashboard</a>
+        <a href="/admin_dashboard#appointments" class="nav-item">📅 Appointments</a>
+        <a href="/admin_dashboard#patients" class="nav-item">👥 Patients</a>
+        <a href="/admin_dashboard#analytics" class="nav-item">🤖 AI Analytics</a>
+        <a href="/admin_dashboard#audit" class="nav-item">🛡️ Audit Log</a>
+        <a href="/admin/verify" class="nav-item">🔎 Verify / Check-in</a>
+        <a href="/admin/research" class="nav-item">📚 Research Library</a>
+        <a href="/admin/evaluation" class="nav-item active">🧪 RAG Evaluation</a>
+        <div style="margin-top: 50px;">
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="nav-item logout-button">🚪 Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% include "_flash.html" %}
+        <div class="header">
+            <div>
+                <h1 style="margin:0; color:#1a202c;">RAG Evaluation</h1>
+                <div style="color:#718096; font-size:13px; margin-top:4px;">{{ project_title }}</div>
+            </div>
+            {% if result %}
+            <div class="actions" style="margin:0;">
+                <a class="btn" href="/admin/evaluation/report.pdf">⬇ Download PDF report</a>
+                <a class="btn btn-light" href="/admin/evaluation/results.json">Raw results (JSON)</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="table-container">
+            <h2>Run an evaluation</h2>
+            <p class="hint">Questions and expected passages come from <code>evaluation/datasets/{{ dataset_name }}</code>; every passage is re-checked against the PDF page text before a run. The retrieval evaluation runs both dense and hybrid retrieval on the live index without any LLM calls (a few seconds). The full evaluation also sends every question through the chat's answer pipeline, using Gemini (Groq as fallback), with {{ pace_seconds }} s between questions to stay under rate limits, so it takes several minutes. The last saved result is replaced only when a run finishes.</p>
+            <div class="actions">
+                <form method="POST" action="/admin/evaluation/run">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="mode" value="retrieval">
+                    <button type="submit" class="btn js-run" {% if status.state == 'running' %}disabled{% endif %}>Run retrieval evaluation</button>
+                </form>
+                <form method="POST" action="/admin/evaluation/run">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="mode" value="full">
+                    <button type="submit" class="btn btn-warn js-run" {% if status.state == 'running' or not llm_available %}disabled{% endif %}>Run full evaluation (uses Gemini/Groq)</button>
+                </form>
+                {% if not llm_available %}<span class="hint" style="margin:0;">No LLM API key is configured, so only retrieval can be evaluated.</span>{% endif %}
+            </div>
+            <div id="run-status" class="status {{ status.state }}" role="status" aria-live="polite">
+                {% if status.state == 'running' %}
+                    Running {{ status.run_type }} evaluation: {{ status.phase }} {{ status.done }}/{{ status.total }} (started {{ status.started_at }}). The page refreshes when it finishes.
+                {% elif status.state == 'succeeded' %}
+                    Last run ({{ status.run_type }}) finished at {{ status.finished_at }}.
+                {% elif status.state == 'failed' %}
+                    Last run ({{ status.run_type }}) failed at {{ status.finished_at }}: {{ status.message }}
+                {% else %}
+                    No evaluation is running.
+                {% endif %}
+            </div>
+        </div>
+
+        {% if not result %}
+        <div class="table-container">
+            <h2>No evaluation results yet</h2>
+            <p class="hint">No results file was found in <code>evaluation/results</code>. Start the retrieval evaluation above, or run <code>.venv\Scripts\python.exe evaluation\run_rag_evaluation.py</code> from the project folder. The dashboard and the PDF report show only numbers from a saved run.</p>
+        </div>
+        {% else %}
+        {% set app_mode = result.app_mode %}
+        {% set app = result.retrieval[app_mode].summary %}
+        {% set oth = result.retrieval[other_mode].summary %}
+        {% set ans = result.answers.summary if result.answers else none %}
+
+        {% if result.answers and result.answers.carried_over %}
+        <div class="note">This is a retrieval-only run. The answer metrics shown come from the earlier full run at {{ result.answers.run_at }} (same dataset hash); retrieval metrics are from this run.</div>
+        {% elif not result.answers %}
+        <div class="note">This is a retrieval-only run, so answer, citation and faithfulness metrics are not available. Run the full evaluation to measure them.</div>
+        {% endif %}
+
+        <div class="stats-container">
+            <div class="card"><h3>Total questions</h3><p>{{ head.total_questions }}</p><small>{{ result.dataset.multi_passage }} multi-passage</small></div>
+            <div class="card"><h3>Correct retrievals</h3><p>{{ head.correct_retrievals }}</p><small>relevant page in top {{ app.k }} ({{ app_mode }})</small></div>
+            <div class="card"><h3>Incorrect retrievals</h3><p>{{ head.incorrect_retrievals }}</p><small>no relevant page in top {{ app.k }}</small></div>
+            <div class="card"><h3>Retrieval accuracy</h3><p>{{ pct(head.retrieval_accuracy) }}</p><small>hit rate@{{ app.k }}, {{ app_mode }}</small></div>
+            <div class="card"><h3>Answer correctness</h3><p>{{ pct(head.answer_correctness) }}</p><small>{% if ans %}{{ ans.answer_correct }}/{{ ans.questions }}, all key facts{% else %}not measured{% endif %}</small></div>
+            <div class="card"><h3>Citation accuracy</h3><p>{{ pct(head.citation_accuracy) }}</p><small>{% if ans %}{{ ans.citation_correct }}/{{ ans.questions }} questions{% else %}not measured{% endif %}</small></div>
+            <div class="card"><h3>Answer faithfulness</h3><p>{{ pct(head.faithfulness) }}</p><small>{% if ans %}{{ ans.faithful }}/{{ ans.faithfulness_applicable }} applicable{% else %}not measured{% endif %}</small></div>
+            <div class="card"><h3>Avg response time</h3><p>{% if head.avg_response_seconds is none %}n/a{% else %}{{ '%.2f' | format(head.avg_response_seconds) }} s{% endif %}</p><small>retrieval only: {{ num(head.avg_retrieval_ms, 1) }} ms</small></div>
+        </div>
+
+        <div class="table-container">
+            <h2>Run and configuration</h2>
+            <p class="hint">The application currently uses <span class="badge mode">{{ app_mode }}</span> retrieval ({% if app_mode == 'hybrid' %}BM25 + FAISS combined with Reciprocal Rank Fusion; RAG_HYBRID=1, the default{% else %}FAISS dense only; RAG_HYBRID=0{% endif %}). Both modes were evaluated on the same questions. Dense mode is evaluated by passing the setting directly to the retriever, so the running app's mode does not change.</p>
+            <dl class="config">
+                <dt>Run</dt><dd>{{ result.run_id }} · {{ 'retrieval + answers' if result.run_type == 'full' else 'retrieval only' }} · started {{ result.started_at }} · finished {{ result.finished_at }} (UTC) · {{ result.duration_seconds }} s</dd>
+                <dt>Dataset</dt><dd>{{ result.dataset.path }} · {{ result.dataset.questions }} questions{% if result.limit %} (first {{ result.limit }} of {{ result.dataset.total_in_file }}){% endif %} · sha256 <code>{{ result.dataset.sha256[:16] }}…</code></dd>
+                <dt>Passage check</dt><dd>{{ result.dataset.passage_verification.verified }}/{{ result.dataset.passage_verification.checked }} expected passages found verbatim on their PDF page ({{ result.dataset.passage_verification.method }})</dd>
+                <dt>Index</dt><dd>{{ result.config.hospital_chunks }} hospital chunks ({{ result.config.index_vectors }} vectors in total) · {{ result.config.embedding_model }} · {{ result.config.vector_store }}</dd>
+                <dt>Retrieval</dt><dd>top k {{ result.config.top_k }} · max distance {{ result.config.max_distance }} · RRF k {{ result.config.rrf_k }} · BM25 top {{ result.config.bm25_top_k }} · BM25 rescue: coverage ≥ {{ result.config.bm25_min_coverage }}, score ≥ {{ result.config.bm25_min_score }}, margin {{ result.config.bm25_rescue_margin }}</dd>
+                <dt>LLM</dt><dd>{{ result.config.llm_primary }} primary ({{ result.config.gemini_model }}), Groq fallback ({{ result.config.groq_model }}){% if result.answers %} · paced {{ result.answers.pace_seconds }} s{% endif %}</dd>
+                {% if result.retriever_equivalence and result.retriever_equivalence.checked %}
+                <dt>Retriever check</dt><dd>{{ result.retriever_equivalence.identical }}/{{ result.retriever_equivalence.checked }} sample questions gave identical citations from the evaluation retriever and the app's UserScopedRetriever</dd>
+                {% endif %}
+            </dl>
+            {% if result.dataset.corpus_gaps %}
+            <p class="hint"><strong>Corpus gaps (not filled in):</strong></p>
+            <ul class="hint">{% for gap in result.dataset.corpus_gaps %}<li>{{ gap }}</li>{% endfor %}</ul>
+            {% endif %}
+        </div>
+
+        <div class="grid2">
+            <div class="table-container">
+                <h2>Retrieval metrics: dense vs hybrid</h2>
+                <p class="hint">Measured per page with k = {{ app.k }}. Hover over a bar for its value.</p>
+                {{ charts.metrics }}
+                <table>
+                    <thead><tr><th>Metric</th><th class="num">Dense (FAISS)</th><th class="num">Hybrid (BM25+FAISS)</th></tr></thead>
+                    {% set d = result.retrieval.dense.summary %}{% set h = result.retrieval.hybrid.summary %}
+                    <tbody>
+                        <tr><td>Hit rate@{{ app.k }}</td><td class="num">{{ pct(d.hit_rate) }}</td><td class="num">{{ pct(h.hit_rate) }}</td></tr>
+                        <tr><td>Hit rate@1</td><td class="num">{{ pct(d.hit_rate_at_1) }}</td><td class="num">{{ pct(h.hit_rate_at_1) }}</td></tr>
+                        <tr><td>Precision@{{ app.k }}</td><td class="num">{{ pct(d.precision) }}</td><td class="num">{{ pct(h.precision) }}</td></tr>
+                        <tr><td>Recall@{{ app.k }}</td><td class="num">{{ pct(d.recall) }}</td><td class="num">{{ pct(h.recall) }}</td></tr>
+                        <tr><td>MRR</td><td class="num">{{ num(d.mrr) }}</td><td class="num">{{ num(h.mrr) }}</td></tr>
+                        <tr><td>All expected pages in top {{ app.k }}</td><td class="num">{{ pct(d.full_coverage) }}</td><td class="num">{{ pct(h.full_coverage) }}</td></tr>
+                        <tr><td>Multi-passage questions: all pages found</td><td class="num">{{ pct(d.multi_passage_full_coverage) }}</td><td class="num">{{ pct(h.multi_passage_full_coverage) }}</td></tr>
+                        <tr><td>Correct / incorrect</td><td class="num">{{ d.correct_retrievals }} / {{ d.incorrect_retrievals }}</td><td class="num">{{ h.correct_retrievals }} / {{ h.incorrect_retrievals }}</td></tr>
+                        <tr><td>Retrieval time mean / p95</td><td class="num">{{ num(d.latency_ms_mean, 1) }} / {{ num(d.latency_ms_p95, 1) }} ms</td><td class="num">{{ num(h.latency_ms_mean, 1) }} / {{ num(h.latency_ms_p95, 1) }} ms</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-container">
+                <h2>Answer metrics</h2>
+                {% if ans %}
+                <p class="hint">End-to-end answers through the chat pipeline using {{ app_mode }} retrieval (run at {{ result.answers.run_at }}). Questions {{ ans.questions }}, completed {{ ans.completed }}, errors {{ ans.errors }}, declined {{ ans.declined }}. Results marked "all" count errors as failures; "completed" leaves errors out.</p>
+                {{ charts.answers }}
+                <table>
+                    <tbody>
+                        <tr><td>Answer correctness (all / completed)</td><td class="num">{{ pct(ans.answer_correctness_all) }} / {{ pct(ans.answer_correctness_completed) }}</td></tr>
+                        <tr><td>Citation accuracy (all / completed)</td><td class="num">{{ pct(ans.citation_accuracy_all) }} / {{ pct(ans.citation_accuracy_completed) }}</td></tr>
+                        <tr><td>Mean citation precision</td><td class="num">{{ pct(ans.citation_precision_mean) }}</td></tr>
+                        <tr><td>Faithfulness ({{ ans.faithfulness_applicable }} applicable, {{ ans.faithfulness_not_applicable }} n/a)</td><td class="num">{{ pct(ans.faithfulness) }}</td></tr>
+                        <tr><td>Response time mean / median / p95</td><td class="num">{{ num(ans.response_seconds_mean, 2) }} / {{ num(ans.response_seconds_median, 2) }} / {{ num(ans.response_seconds_p95, 2) }} s</td></tr>
+                        <tr><td>Generation time mean / p95</td><td class="num">{{ num(ans.generation_seconds_mean, 2) }} / {{ num(ans.generation_seconds_p95, 2) }} s</td></tr>
+                        <tr><td>LLM calls · providers</td><td class="num">{{ ans.llm_calls_total }} · {% for p, c in ans.providers_used.items() %}{{ p }} {{ c }}{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}</td></tr>
+                    </tbody>
+                </table>
+                <p class="hint"><strong>Answer correct</strong> means every key fact is in the answer (keyword match with listed alternatives). <strong>Citation correct</strong> means the answer cites at least one expected page and the validator removed no citation to a passage that was not retrieved. <strong>Faithful</strong> applies only when an answer was given (not an error or a decline): the answer cites a retrieved document and the validator found no unsupported values or medical terms.</p>
+                {% else %}
+                <p class="empty">Not measured in this run. Run the full evaluation to measure answer correctness, citations, faithfulness and response time.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="grid2">
+            <div class="table-container">
+                <h2>Per-category accuracy</h2>
+                {{ charts.categories }}
+                <table>
+                    <thead><tr><th>Category</th><th class="num">n</th><th class="num">Dense hit</th><th class="num">Hybrid hit</th>{% if ans %}<th class="num">Answer</th><th class="num">Citation</th><th class="num">Faithful</th>{% endif %}</tr></thead>
+                    <tbody>
+                    {% for cat, label in categories.items() %}{% set hc = result.retrieval.hybrid.per_category[cat] %}{% if hc.questions %}
+                        <tr><td>{{ label }}</td><td class="num">{{ hc.questions }}</td><td class="num">{{ pct(result.retrieval.dense.per_category[cat].hit_rate) }}</td><td class="num">{{ pct(hc.hit_rate) }}</td>
+                        {% if ans %}{% set ac = result.answers.per_category[cat] %}<td class="num">{{ pct(ac.answer_correctness) }}</td><td class="num">{{ pct(ac.citation_accuracy) }}</td><td class="num">{{ pct(ac.faithfulness) }}</td>{% endif %}</tr>
+                    {% endif %}{% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-container">
+                <h2>{{ charts.times_title }}</h2>
+                {{ charts.times }}
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h2>Per-question results</h2>
+            <p class="hint">Rank = position of the first relevant chunk in {{ app_mode }} retrieval. Expand a row for the expected passage, the retrieved passages with their scores, and the answer.</p>
+            <table>
+                <thead><tr><th>ID</th><th>Category</th><th>Question</th><th>Expected source</th><th>Dense hit</th><th>Hybrid hit</th><th class="num">Rank</th><th>Answer</th><th>Citation</th><th>Faithful</th><th class="num">Time</th></tr></thead>
+                <tbody>
+                {% for q in result.per_question %}
+                    {% set ra = q.retrieval[app_mode] %}{% set ro = q.retrieval[other_mode] %}{% set a = q.answer %}
+                    <tr>
+                        <td>{{ q.id }}</td>
+                        <td>{{ categories.get(q.category, q.category) }}</td>
+                        <td>{{ q.question }}
+                            <details><summary>Details</summary><div class="inner">
+                                <div><strong>Expected answer:</strong> {{ q.expected_answer }}</div>
+                                <div><strong>Key facts (each needs one alternative):</strong> {% for fact in q.key_facts %}[{{ fact | join(' | ') }}]{% if not loop.last %}, {% endif %}{% endfor %}</div>
+                                <div><strong>Expected passage</strong> ({{ q.expected_sources[0].document }}, p. {{ q.expected_sources[0].page }}):</div>
+                                <div class="passage rel">{{ q.expected_passage }}</div>
+                                {% if q.alternative_sources %}<div><strong>Also accepted:</strong> {% for s in q.alternative_sources %}{{ s.document }} p. {{ s.page }}{% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}
+                                <div style="margin-top:8px;"><strong>Retrieved ({{ app_mode }}, top {{ app.k }}) in {{ num(ra.latency_ms, 1) }} ms:</strong></div>
+                                {% for doc in ra.retrieved %}
+                                    <div class="passage {% if doc.relevant %}rel{% endif %}">#{{ doc.rank }} {{ doc.citation }} {% if doc.relevant %}(relevant){% endif %} · {{ doc.retrieval_method or '-' }} · dense dist {{ num(doc.dense_distance) }} · BM25 {{ num(doc.bm25_score, 2) }} · RRF {{ num(doc.rrf_score, 4) }}
+{{ doc.snippet }}</div>
+                                {% else %}<div class="empty">Nothing retrieved.</div>{% endfor %}
+                                <div><strong>{{ other_mode | capitalize }} top {{ app.k }}:</strong> {% for doc in ro.retrieved %}{{ doc.citation }}{% if doc.relevant %} ✓{% endif %}{% if not loop.last %}; {% endif %}{% else %}nothing{% endfor %}</div>
+                                {% if a %}
+                                    <div style="margin-top:8px;"><strong>Answer</strong> ({{ a.status }}; route {{ a.route or '-' }}; context {{ a.context_mode or '-' }}; providers {{ a.providers | join(', ') or '-' }}; LLM calls {{ a.llm_calls if a.llm_calls is not none else '-' }}; evidence {{ a.evidence_strength or '-' }}):</div>
+                                    {% if a.error %}<div class="answer">Error: {{ a.error }}</div>{% else %}<div class="answer">{{ a.answer }}</div>{% endif %}
+                                    <div>Cited: {{ a.cited | join('; ') or 'nothing' }}{% if a.facts_missing %} · Missing facts: {{ a.facts_missing | join(', ') }}{% endif %}{% if a.removed_citations %} · Removed citations: {{ a.removed_citations }}{% endif %}</div>
+                                    {% if a.unsupported_claims %}<div>Unsupported statements: {{ a.unsupported_claims | join(' | ') }}</div>{% endif %}
+                                    <div>Time: {{ num(a.response_seconds, 2) }} s total · {{ num(a.retrieval_seconds, 3) }} s retrieval · {{ num(a.generation_seconds, 2) }} s generation</div>
+                                {% endif %}
+                            </div></details>
+                        </td>
+                        <td>{% for s in q.expected_sources %}{{ s.document }} p. {{ s.page }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+                        <td>{{ yn(q.retrieval.dense.hit) }}</td>
+                        <td>{{ yn(q.retrieval.hybrid.hit) }}</td>
+                        <td class="num">{{ ra.first_relevant_rank or '-' }}</td>
+                        <td>{% if a %}{% if a.status == 'error' %}<span class="badge bad">error</span>{% else %}{{ yn(a.answer_correct) }}{% endif %}{% else %}-{% endif %}</td>
+                        <td>{% if a %}{{ yn(a.citation_correct) }}{% else %}-{% endif %}</td>
+                        <td>{% if a %}{{ yn(a.faithful) }}{% else %}-{% endif %}</td>
+                        <td class="num">{% if a %}{{ num(a.response_seconds, 1) }} s{% else %}-{% endif %}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+    <script>
+    (function () {
+        var running = {{ 'true' if status.state == 'running' else 'false' }};
+        var box = document.getElementById('run-status');
+        document.querySelectorAll('form .js-run').forEach(function (btn) {
+            btn.form.addEventListener('submit', function () {
+                document.querySelectorAll('.js-run').forEach(function (b) { b.disabled = true; });
+            });
+        });
+        if (!running || !window.fetch) { return; }
+        function poll() {
+            fetch('/admin/evaluation/status', {credentials: 'same-origin', cache: 'no-store'})
+                .then(function (r) { return r.json(); })
+                .then(function (s) {
+                    if (s.state === 'running') {
+                        box.textContent = 'Running ' + s.run_type + ' evaluation: ' + (s.phase || '') + ' ' + s.done + '/' + s.total + ' (started ' + s.started_at + '). The page refreshes when it finishes.';
+                        setTimeout(poll, 3000);
+                    } else {
+                        window.location.reload();
+                    }
+                })
+                .catch(function () { setTimeout(poll, 5000); });
+        }
+        setTimeout(poll, 3000);
+    })();
+    </script>
+</body>
+</html>

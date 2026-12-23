@@ -1,0 +1,9 @@
+{% with flashed = get_flashed_messages(with_categories=true) %}
+{% if flashed %}
+<div class="flash-stack" role="status" aria-live="polite">
+    {% for category, text in flashed %}
+    <p class="flash flash-{{ category }}" style="margin:0 0 8px;padding:12px 16px;border-radius:8px;font-size:14px;{% if category == 'error' %}background:#fdecea;color:#8a1c12;border:1px solid #f5c2bd;{% elif category == 'success' %}background:#e8f5e9;color:#22543d;border:1px solid #b7dfbf;{% else %}background:#e3f2fd;color:#164b5f;border:1px solid #b6d9f2;{% endif %}">{{ text }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}

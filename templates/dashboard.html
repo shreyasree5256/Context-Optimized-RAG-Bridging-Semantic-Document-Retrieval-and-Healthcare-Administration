@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f8f9fa; 
+    overflow-y: auto;    
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 80vh;        
+    overflow: hidden;
+}
+
+.header {
+    background: #2a89ac;
+    color: white;
+    padding: 15px 25px;
+    font-size: 20px;
+    display: flex;            
+    justify-content: space-between; 
+    align-items: center;      
+}
+
+.logout a {
+    color: white;
+    text-decoration: none;
+    background: #144d5e;     
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.logout a:hover, .logout button:hover {
+    background: #0f3c4a;
+}
+
+.logout button {
+    margin: 0;
+    color: white;
+    background: #144d5e;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.apt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.apt-details { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.apt-cancel { margin: 0; padding: 4px 12px; font-size: 12px; font-weight: bold; color: #d32f2f; background: transparent; border: 1.5px solid #d32f2f; border-radius: 5px; }
+.apt-cancel:hover { background: #d32f2f; color: white; }
+
+@media (max-width: 700px) {
+    .header { font-size: 16px; padding: 12px 15px; }
+    .hero-cards { flex-direction: column; }
+    .hero { height: auto !important; min-height: 80vh; padding: 30px 0; }
+    .footer-cols > div { text-align: left !important; }
+}
+
+
+.slides{
+display:flex;
+height:100%;
+transition:transform 0.7s ease;
+}
+
+.slide{
+min-width:100%;
+height:100%;
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+position:relative;
+}
+
+.slide::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+top:0;
+left:0;
+}
+
+.content{
+position:relative;
+z-index:2;
+color:white;
+text-align:center;
+font-size:40px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:18px;
+background:#1f6f8b;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#15576e;
+}
+
+.arrow{
+position:absolute;
+top:50%;
+font-size:40px;
+color:white;
+cursor:pointer;
+padding:10px;
+background:rgba(0,0,0,0.5);
+border-radius:50%;
+transform:translateY(-50%);
+z-index:3;
+}
+
+.left{ left:20px; }
+.right{ right:20px; }
+
+</style>
+{% include "_fx.html" %}
+</head>
+
+<body>
+
+<div class="header">
+    <div class="welcome">Welcome {{patient_name}} 👋</div>
+    
+    <div class="logout" style="display:flex; gap:10px; align-items:center;">
+        <a href="/research">📚 Research Library</a>
+        {% if user_role == "clinician" %}<a href="/clinical">🩺 Clinical Evidence</a>{% endif %}
+        <form method="POST" action="/logout" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div style="max-width: 1200px; margin: 10px auto 0; padding: 0 25px;">
+    {% include "_flash.html" %}
+</div>
+
+{% if booking_confirmation %}
+<div role="status" style="background:#e8f5e9;color:#22543d;padding:12px 25px;">
+    Appointment confirmed. Your token is <strong>{{ booking_confirmation }}</strong>. Download the slip below.
+</div>
+{% endif %}
+
+<div style="background: #e3f2fd; border-bottom: 2px solid #1f6f8b; padding: 15px 0; color: #164b5f; width: 100%;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 25px;">
+        
+        {% if appointments %}
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <strong style="text-transform: uppercase; font-size: 13px; letter-spacing: 0.5px;">📅 Your Upcoming Schedule:</strong>
+                <a href="/appointment" style="background: #1f6f8b; color: white; text-decoration: none; font-weight: bold; padding: 6px 15px; border-radius: 5px; font-size: 13px;">
+                    + Book Another Appointment
+                </a>
+            </div>
+
+           {% for apt in appointments %}
+<div class="apt-row" style="background: rgba(255,255,255,0.6); padding: 10px; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid #1f6f8b;">
+    <div class="apt-details">
+        <span style="background: #1f6f8b; color: white; padding: 2px 10px; border-radius: 20px; font-size: 12px;">
+            {{ apt.department }} Dept.
+        </span>
+        <span><strong>Date:</strong> {{ apt.date }}</span>
+        <span><strong>Time:</strong> {{ apt.time }}</span>
+        <span><strong>Token:</strong> {{ apt.token }}</span>
+        {% if apt.status != 'booked' %}<span><strong>Status:</strong> {{ apt.status_label }}</span>{% endif %}
+    </div>
+
+    <div style="display: flex; gap: 10px; align-items: center;">
+        
+        <a href="/download_slip/{{ apt.id }}" 
+           style="color: #1f6f8b; text-decoration: none; font-weight: bold; border: 1.5px solid #1f6f8b; padding: 4px 12px; border-radius: 5px; font-size: 12px; display: flex; align-items: center; gap: 5px; transition: 0.3s;"
+           onmouseover="this.style.background='#1f6f8b'; this.style.color='white';"
+           onmouseout="this.style.background='transparent'; this.style.color='#1f6f8b';">
+            <span>📥</span> Slip
+        </a>
+
+        {% if apt.show_cancel %}
+            <form method="POST" action="/cancel_appointment/{{ apt.id }}" style="margin:0;"
+                  onsubmit="return confirm('Are you sure you want to cancel? This slot will be released.');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="apt-cancel">Cancel</button>
+            </form>
+        {% elif apt.status == 'booked' %}
+            <span style="font-size: 11px; color: #666;" title="Online cancellation closes 24 hours before the visit">Cancellation closed</span>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+        {% else %}
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 10px; color: #666;">
+                    <span style="font-size: 18px;">🔔</span>
+                    <span>No upcoming appointments scheduled.</span>
+                </div>
+                <a href="/appointment" style="background: #1f6f8b; color: white; text-decoration: none; font-weight: bold; padding: 6px 15px; border-radius: 5px; font-size: 13px;">
+                    Schedule a Visit Now
+                </a>
+            </div>
+        {% endif %}
+        
+    </div>
+</div>
+
+<div class="hero" style="position: relative; height: 80vh; background: url('/static/hospbg.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center;">
+    
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4);"></div>
+
+    <div class="hero-cards" style="position: relative; z-index: 2; display: flex; gap: 30px; max-width: 900px; width: 90%;">
+        
+        <div style="flex: 1; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 20px; padding: 40px; text-align: center; color: white; transition: 0.3s; cursor: pointer;" 
+             onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(255, 255, 255, 0.25)';" 
+             onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255, 255, 255, 0.15)';"
+             onclick="window.location.href='/chat'">
+            <div style="font-size: 50px; margin-bottom: 15px;">🤖</div>
+            <h2 style="margin: 0; font-size: 24px;">AI Medical Assistant</h2>
+            <p style="font-size: 14px; opacity: 0.9; margin: 15px 0 25px;">Ask about symptoms, hospital info, or medical guidelines instantly.</p>
+            <span style="display: inline-block; background: #2a89ac; padding: 10px 30px; border-radius: 30px; font-weight: bold; text-transform: uppercase; font-size: 13px;">Start Chatting</span>
+        </div>
+
+        <div style="flex: 1; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 20px; padding: 40px; text-align: center; color: white; transition: 0.3s; cursor: pointer;" 
+             onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(255, 255, 255, 0.25)';" 
+             onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255, 255, 255, 0.15)';"
+             onclick="window.location.href='/patient_history'">
+            <div style="font-size: 50px; margin-bottom: 15px;">📜</div>
+            <h2 style="margin: 0; font-size: 24px;">Medical Records</h2>
+            <p style="font-size: 14px; opacity: 0.9; margin: 15px 0 25px;">Review your appointments and medical reports, and download a report summary.</p>
+            <span style="display: inline-block; background: #144d5e; padding: 10px 30px; border-radius: 30px; font-weight: bold; text-transform: uppercase; font-size: 13px;">View History</span>
+        </div>
+
+    </div>
+</div>
+
+<div style="background: #fdfdfd; padding: 0 0 40px 0; color: #333;">
+
+    <div style="max-width: 1200px; margin: 0 auto; padding: 60px 25px; display: flex; gap: 25px; flex-wrap: wrap;">
+        
+        <div style="flex: 1; min-width: 280px; background: white; padding: 40px 25px; border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #2a89ac; transition: 0.3s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size: 45px; margin-bottom: 20px;">🏥</div>
+            <h3 style="color: #1f6f8b; margin-bottom: 15px;">Advanced Infrastructure</h3>
+            <p style="font-size: 14px; color: #666; line-height: 1.6;">Equipped with the latest diagnostic technology and smart-ward systems for superior patient monitoring.</p>
+        </div>
+
+        <div style="flex: 1; min-width: 280px; background: white; padding: 40px 25px; border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #144d5e; transition: 0.3s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size: 45px; margin-bottom: 20px;">🩺</div>
+            <h3 style="color: #1f6f8b; margin-bottom: 15px;">Expert Specialists</h3>
+            <p style="font-size: 14px; color: #666; line-height: 1.6;">Our team comprises board-certified professionals across Cardiology, Neurology, and Pediatrics.</p>
+        </div>
+
+        <div style="flex: 1; min-width: 280px; background: white; padding: 40px 25px; border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #2a89ac; transition: 0.3s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size: 45px; margin-bottom: 20px;">💻</div>
+            <h3 style="color: #1f6f8b; margin-bottom: 15px;">AI Integration</h3>
+            <p style="font-size: 14px; color: #666; line-height: 1.6;">Utilizing Sentence-Transformers and FAISS indexing to provide instant, human-like medical guidance.</p>
+        </div>
+    </div>
+
+    <div style="background: #f4f9fb; padding: 80px 25px; border-top: 1px solid #e1eef2;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            
+            <div style="display: flex; gap: 60px; align-items: center; margin-bottom: 60px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h2 style="color: #1f6f8b; font-size: 28px; margin-bottom: 20px;">Pioneering the Future of Healthcare</h2>
+                    <p style="line-height: 1.8; color: #555; font-size: 16px;">
+                        Founded in 2026, <strong>Sunrise AI Hospital</strong> was built on the belief that medical expertise should be accessible, accurate, and immediate. Built on <strong>RAG Technology</strong>, answers that use hospital documents show which document they came from.
+                    </p>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border-left: 5px solid #1f6f8b;">
+                    <h4 style="margin-top: 0; color: #144d5e;">Why Sunrise AI?</h4>
+                    <ul style="padding-left: 20px; color: #444; line-height: 2; font-size: 14px;">
+                        <li><strong>Cited Answers:</strong> Hospital-specific answers cite the hospital document and page they use; general health answers are labelled as general knowledge.</li>
+                        <li><strong>Online Booking:</strong> Book department slots, download a QR-coded slip, and cancel online up to 24 hours before your visit.</li>
+                        <li><strong>Private Records:</strong> Your uploads and reports are searched only for your own questions; staff access to records is logged.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-cols" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; font-size: 14px; color: #777; border-top: 1px solid #dce8eb; padding-top: 40px;">
+                <div style="flex: 1; min-width: 200px;">
+                    <strong style="color: #1f6f8b; display: block; margin-bottom: 8px;">📍 Visit Us</strong>
+                    <a href="https://www.google.com/maps/place/Sunrise+Hospitals+-+Hayathnagar+%7C+Best+Hospital+in+Hayathnagar,+Hyderabad+%7C+Multispecialty+Hospital/@17.328009,78.5991548,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcba1cf9958b563:0xae85bc2f6fdcf0c1!8m2!3d17.328009!4d78.6017297!16s%2Fg%2F11b6j5p5m_?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: #555;">
+                        Hayathnagar, Hyderabad,<br>Telangana, India - 501505<br>
+                        <span style="font-size: 11px; color: #2a89ac; font-weight: bold;">(Get Directions ↗)</span>
+                    </a>
+                </div>
+
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <strong style="color: #1f6f8b; display: block; margin-bottom: 8px;">📞 Contact</strong>
+                    Emergency: <a href="tel:112" style="color: #555;">112</a><br>
+                    Hospital: <a href="tel:9652148690" style="color: #555;">9652148690</a><br>
+                    Support: help@sunrise-ai.com
+                </div>
+
+                <div style="flex: 1; min-width: 200px; text-align: right;">
+                    <strong style="color: #1f6f8b; display: block; margin-bottom: 8px;">⏰ Operation Hours</strong>
+                    Hospital: 24/7 Open<br>
+                    OPD: 9:00 AM - 6:00 PM (Mon-Sat)
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #dce8eb; text-align: center; font-size: 12px; color: #999;">
+                © 2026 Sunrise Hospital AI Project. All rights reserved. | Built with RAG Technology
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+</body>
+</html>

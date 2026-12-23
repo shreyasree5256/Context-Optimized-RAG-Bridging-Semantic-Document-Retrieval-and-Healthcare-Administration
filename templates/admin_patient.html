@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient {{ patient.username }} | Sunrise Admin</title>
+<style>
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #2d3748; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+    a.back { color: #1f6f8b; text-decoration: none; font-weight: bold; }
+    h1 { color: #144d5e; margin: 12px 0 4px; }
+    .table-container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 24px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th { text-align: left; padding: 10px; border-bottom: 2px solid #edf2f7; color: #4a5568; }
+    td { padding: 10px; border-bottom: 1px solid #edf2f7; font-size: 14px; vertical-align: middle; }
+    .empty { color: #718096; font-style: italic; }
+    .btn { background: #144d5e; color: white; border: 0; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; display: inline-block; }
+    .btn-light { background: #edf2f7; color: #2d3748; }
+    .btn-danger { background: #c53030; }
+    .inline-form { display: inline-flex; gap: 6px; align-items: center; margin: 2px 0; }
+    select { padding: 6px; border: 1px solid #ddd; border-radius: 6px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    .badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; background: #e2e8f0; }
+</style>
+{% include "_fx.html" %}
+</head>
+<body>
+<div class="wrap">
+    <a class="back" href="/admin_dashboard#patients">🡨 Back to patients</a>
+    <h1>{{ patient.fullname or 'Name not provided' }}</h1>
+    {% include "_flash.html" %}
+
+    <div class="table-container">
+        <div class="meta">
+            <div><strong>Username:</strong> {{ patient.username }}</div>
+            <div><strong>Mobile:</strong> {{ patient.mobile or 'Not recorded' }}</div>
+            <div><strong>Role:</strong> {{ patient.role }}</div>
+            <div><strong>Chat messages:</strong> {{ chat_count }} (contents not shown)</div>
+        </div>
+        <form method="POST" action="/admin/users/{{ patient.username }}/role" class="inline-form" style="margin-top:14px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="next" value="{{ current_url }}">
+            <label for="role-select">Change role:</label>
+            <select name="role" id="role-select">
+                {% for role in roles %}<option value="{{ role }}" {% if patient.role == role %}selected{% endif %}>{{ role }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn btn-light">Save role</button>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <h2 style="margin:0;font-size:18px;">Reports and uploads</h2>
+        <table>
+            <thead><tr><th>File</th><th>Added by</th><th>Status</th><th>Uploaded</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for document in documents %}
+                <tr>
+                    <td>{{ document.name }}</td>
+                    <td>{{ 'Hospital staff' if document.source == 'admin_report' else 'Patient' }}</td>
+                    <td>{{ document.status }}{% if document.error %} — {{ document.error }}{% endif %}</td>
+                    <td>{{ document.created_at }}</td>
+                    <td>
+                        {% if document.source == 'admin_report' %}
+                        <form method="POST" action="/admin/documents/{{ document.id }}/reindex" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <input type="hidden" name="next" value="{{ current_url }}">
+                            <button type="submit" class="btn btn-light">Re-index</button>
+                        </form>
+                        {% endif %}
+                        <form method="POST" action="/admin/documents/{{ document.id }}/delete" class="inline-form" onsubmit="return confirm('Delete {{ document.name }} and remove it from search?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <input type="hidden" name="next" value="{{ current_url }}">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="empty">No reports or uploads for this patient.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-container">
+        <h2 style="margin:0;font-size:18px;">Legacy record files</h2>
+        {% if legacy_links %}
+        <ul>
+            {% for filename in legacy_links %}
+            <li>{{ filename }}
+                <form method="POST" action="/admin/legacy/unlink" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="filename" value="{{ filename }}">
+                    <input type="hidden" name="next" value="{{ current_url }}">
+                    <button type="submit" class="btn btn-light">Unlink</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty">No legacy files linked to this account.</p>
+        {% endif %}
+        {% set unlinked = legacy_files | selectattr(1, 'none') | list %}
+        {% if unlinked %}
+        <form method="POST" action="/admin/legacy/link" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="username" value="{{ patient.username }}">
+            <input type="hidden" name="next" value="{{ current_url }}">
+            <select name="filename" aria-label="Unlinked legacy file">
+                {% for filename, owner in unlinked %}<option value="{{ filename }}">{{ filename }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn">Link to this patient</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="table-container">
+        <h2 style="margin:0;font-size:18px;">Appointments</h2>
+        <table>
+            <thead><tr><th>Token</th><th>Department</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for apt in appointments %}
+                <tr>
+                    <td>{{ apt.token }}</td>
+                    <td>{{ apt.department }}</td>
+                    <td>{{ apt.date }}</td>
+                    <td>{{ apt.time }}</td>
+                    <td><span class="badge">{{ apt.status_label }}</span></td>
+                    <td>
+                        {% if apt.status != 'cancelled' %}
+                        <form method="POST" action="/admin/appointments/{{ apt.id }}/status" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <input type="hidden" name="next" value="{{ current_url }}">
+                            <select name="status" aria-label="New status for {{ apt.token }}">
+                                {% for status in statuses %}<option value="{{ status }}" {% if apt.status == status %}selected{% endif %}>{{ status_labels[status] }}</option>{% endfor %}
+                            </select>
+                            <button type="submit" class="btn btn-light">Update</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="empty">No appointments for this patient.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

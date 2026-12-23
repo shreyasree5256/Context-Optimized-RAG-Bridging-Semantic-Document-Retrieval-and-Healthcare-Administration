@@ -1,0 +1,2008 @@
+{
+  "config": {
+    "index_vectors": 91,
+    "top_k_evaluated": 5,
+    "max_distance": 1.45,
+    "rrf_k": 60,
+    "questions": 40,
+    "index_load_seconds": 8.33
+  },
+  "dense": {
+    "summary": {
+      "hit@1": 0.8,
+      "hit@3": 0.9,
+      "hit@5": 0.95,
+      "precision@1": 0.8,
+      "precision@3": 0.4917,
+      "precision@5": 0.405,
+      "recall@1": 0.7042,
+      "recall@3": 0.8458,
+      "recall@5": 0.925,
+      "MRR": 0.8571,
+      "answer_keyword_in_retrieved_context": 0.95,
+      "off_topic_rejected": "8/8",
+      "latency_ms_median": 9.51,
+      "latency_ms_p95": 12.35
+    },
+    "per_question": [
+      {
+        "id": "H01",
+        "question": "How many beds does the hospital have?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 10",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 2"
+        ],
+        "first_relevant_rank": 3,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "H02",
+        "question": "In which year was the hospital founded?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 8",
+          "cardiology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 0,
+        "rr": 1.0
+      },
+      {
+        "id": "H03",
+        "question": "What identity document is needed to get admitted?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 1",
+          "cardiology.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "orthopedics.pdf, p. 3"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H04",
+        "question": "How soon is the discharge summary handed over?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 1",
+          "orthopedics.pdf, p. 2",
+          "cardiology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H05",
+        "question": "Which general medicine doctor specialises in diabetes?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 2",
+          "general.pdf, p. 1",
+          "general.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 4",
+          "general.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 0,
+        "rr": 1.0
+      },
+      {
+        "id": "H06",
+        "question": "Which doctor handles interventional cardiology?",
+        "retrieved": [
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 3",
+          "Hospital_Overview.pdf, p. 5",
+          "Hospital_Overview.pdf, p. 3"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.8,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H07",
+        "question": "Who is the orthopedic surgeon at the hospital?",
+        "retrieved": [
+          "orthopedics.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 3",
+          "orthopedics.pdf, p. 1",
+          "orthopedics.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 3"
+        ],
+        "first_relevant_rank": 2,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.5
+      },
+      {
+        "id": "H08",
+        "question": "Which neurologist treats stroke patients?",
+        "retrieved": [
+          "neurology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 3",
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2",
+          "neurology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 0.5,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 0.5,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H09",
+        "question": "Who is the children's doctor at Sunrise?",
+        "retrieved": [
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 4",
+          "general.pdf, p. 1",
+          "neurology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 1"
+        ],
+        "first_relevant_rank": 2,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.5
+      },
+      {
+        "id": "H10",
+        "question": "What does the diabetes management programme include?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 4",
+          "general.pdf, p. 1",
+          "general.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 5",
+          "Hospital_Overview.pdf, p. 5"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 0.5,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H11",
+        "question": "Does the hospital perform angioplasty?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 5",
+          "cardiology.pdf, p. 2",
+          "cardiology.pdf, p. 2",
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 6"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 0.5,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H12",
+        "question": "Is keyhole laparoscopic surgery available?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 6",
+          "orthopedics.pdf, p. 1",
+          "orthopedics.pdf, p. 2",
+          "orthopedics.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H13",
+        "question": "Is the pathology lab open at night?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H14",
+        "question": "What are the outpatient department timings?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "general.pdf, p. 2",
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 7"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H15",
+        "question": "When can family visit an admitted patient?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 10"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H16",
+        "question": "What are the ICU visiting hours?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 10",
+          "Hospital_Overview.pdf, p. 7",
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H17",
+        "question": "How many visitors are allowed in the ICU at a time?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 10",
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H18",
+        "question": "Can I bring home-cooked food into the ward?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 8"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H19",
+        "question": "Is wearing a mask compulsory inside the hospital?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H20",
+        "question": "Which insurance companies are accepted for cashless treatment?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 8",
+          "general.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 9"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.16666666666666666,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 0.3333333333333333,
+        "hit@5": 1,
+        "precision@5": 0.8,
+        "recall@5": 0.5,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H21",
+        "question": "Can I pay the bill using UPI?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 8",
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 8"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H22",
+        "question": "What is the hospital's email address?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 10",
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10",
+          "Hospital_Overview.pdf, p. 11"
+        ],
+        "first_relevant_rank": 5,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.2
+      },
+      {
+        "id": "H23",
+        "question": "Is there a neonatal intensive care unit?",
+        "retrieved": [
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10",
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10",
+          "pediatric.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 1.0,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H24",
+        "question": "What is the door-to-balloon time target for heart attacks?",
+        "retrieved": [
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5",
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H25",
+        "question": "How long must I fast before an angiography?",
+        "retrieved": [
+          "cardiology.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "cardiology.pdf, p. 2",
+          "general.pdf, p. 2",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H26",
+        "question": "What should I avoid before a treadmill test?",
+        "retrieved": [
+          "cardiology.pdf, p. 2",
+          "neurology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5",
+          "general.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H27",
+        "question": "How long is the cardiac rehabilitation programme after a stent?",
+        "retrieved": [
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5",
+          "Hospital_Overview.pdf, p. 5",
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H28",
+        "question": "How many hours should I fast for a master health check-up?",
+        "retrieved": [
+          "general.pdf, p. 2",
+          "general.pdf, p. 2",
+          "cardiology.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "cardiology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H29",
+        "question": "What tests are in the basic wellness package?",
+        "retrieved": [
+          "general.pdf, p. 1",
+          "pediatric.pdf, p. 2",
+          "general.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 6",
+          "general.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H30",
+        "question": "Which vaccinations are offered to adults?",
+        "retrieved": [
+          "pediatric.pdf, p. 1",
+          "general.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "general.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 4"
+        ],
+        "first_relevant_rank": 2,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.5
+      },
+      {
+        "id": "H31",
+        "question": "Within how many hours is a patient cross-referred to cardiology?",
+        "retrieved": [
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5",
+          "cardiology.pdf, p. 2"
+        ],
+        "first_relevant_rank": null,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "hit@5": 0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "keyword_in_context": 1,
+        "rr": 0.0
+      },
+      {
+        "id": "H32",
+        "question": "How quickly does a suspected stroke patient get a CT scan?",
+        "retrieved": [
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2",
+          "neurology.pdf, p. 2",
+          "neurology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H33",
+        "question": "What is the time window for clot-busting stroke treatment?",
+        "retrieved": [
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "neurology.pdf, p. 2",
+          "general.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H34",
+        "question": "How should I prepare my hair for an EEG test?",
+        "retrieved": [
+          "neurology.pdf, p. 2",
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H35",
+        "question": "When do patients start walking after a knee replacement?",
+        "retrieved": [
+          "orthopedics.pdf, p. 2",
+          "cardiology.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "orthopedics.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H36",
+        "question": "Do I need a dental check-up before joint surgery?",
+        "retrieved": [
+          "orthopedics.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "general.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H37",
+        "question": "What is a DEXA scan used for in orthopedics?",
+        "retrieved": [
+          "orthopedics.pdf, p. 1",
+          "orthopedics.pdf, p. 1",
+          "orthopedics.pdf, p. 2",
+          "neurology.pdf, p. 1",
+          "orthopedics.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H38",
+        "question": "Up to what age are children treated in pediatrics?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 4",
+          "pediatric.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "pediatric.pdf, p. 1",
+          "pediatric.pdf, p. 1"
+        ],
+        "first_relevant_rank": 4,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.25
+      },
+      {
+        "id": "H39",
+        "question": "Must a parent stay with a hospitalised child?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10",
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 1"
+        ],
+        "first_relevant_rank": null,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 0,
+        "precision@3": 0.0,
+        "recall@3": 0.0,
+        "hit@5": 0,
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "keyword_in_context": 1,
+        "rr": 0.0
+      },
+      {
+        "id": "H40",
+        "question": "How long should a baby stop breast milk before surgery?",
+        "retrieved": [
+          "pediatric.pdf, p. 2",
+          "pediatric.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      }
+    ],
+    "off_topic": [
+      {
+        "question": "Who wrote the play Hamlet?",
+        "returned": 0
+      },
+      {
+        "question": "What is the capital of Japan?",
+        "returned": 0
+      },
+      {
+        "question": "Explain how binary search works.",
+        "returned": 0
+      },
+      {
+        "question": "Write a short poem about rain.",
+        "returned": 0
+      },
+      {
+        "question": "Who won the 1983 cricket world cup?",
+        "returned": 0
+      },
+      {
+        "question": "Convert 10 kilometres to miles.",
+        "returned": 0
+      },
+      {
+        "question": "What is machine learning?",
+        "returned": 0
+      },
+      {
+        "question": "How does photosynthesis work?",
+        "returned": 0
+      }
+    ],
+    "general_health_off_corpus": [
+      {
+        "question": "What is hypertension?",
+        "returned": 3,
+        "top": "general.pdf, p. 1"
+      },
+      {
+        "question": "What are common symptoms of dengue?",
+        "returned": 3,
+        "top": "general.pdf, p. 1"
+      },
+      {
+        "question": "What does an ECG measure?",
+        "returned": 5,
+        "top": "cardiology.pdf, p. 1"
+      },
+      {
+        "question": "How do vaccines work?",
+        "returned": 1,
+        "top": "pediatric.pdf, p. 1"
+      },
+      {
+        "question": "What is a normal fasting blood sugar level?",
+        "returned": 4,
+        "top": "general.pdf, p. 2"
+      },
+      {
+        "question": "What is the difference between a CT scan and an MRI?",
+        "returned": 5,
+        "top": "orthopedics.pdf, p. 2"
+      },
+      {
+        "question": "What is physiotherapy?",
+        "returned": 5,
+        "top": "orthopedics.pdf, p. 2"
+      }
+    ]
+  },
+  "hybrid": {
+    "summary": {
+      "hit@1": 0.875,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "precision@1": 0.875,
+      "precision@3": 0.5333,
+      "precision@5": 0.405,
+      "recall@1": 0.7792,
+      "recall@3": 0.9458,
+      "recall@5": 0.9792,
+      "MRR": 0.9333,
+      "answer_keyword_in_retrieved_context": 0.975,
+      "off_topic_rejected": "8/8",
+      "latency_ms_median": 9.2,
+      "latency_ms_p95": 11.79
+    },
+    "per_question": [
+      {
+        "id": "H01",
+        "question": "How many beds does the hospital have?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 10"
+        ],
+        "first_relevant_rank": 2,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.5
+      },
+      {
+        "id": "H02",
+        "question": "In which year was the hospital founded?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 8",
+          "pediatric.pdf, p. 1",
+          "cardiology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 0,
+        "rr": 1.0
+      },
+      {
+        "id": "H03",
+        "question": "What identity document is needed to get admitted?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 1",
+          "cardiology.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "orthopedics.pdf, p. 3"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H04",
+        "question": "How soon is the discharge summary handed over?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 1",
+          "cardiology.pdf, p. 2",
+          "orthopedics.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H05",
+        "question": "Which general medicine doctor specialises in diabetes?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 2",
+          "general.pdf, p. 2",
+          "general.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H06",
+        "question": "Which doctor handles interventional cardiology?",
+        "retrieved": [
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 3",
+          "Hospital_Overview.pdf, p. 3",
+          "general.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.8,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H07",
+        "question": "Who is the orthopedic surgeon at the hospital?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 3",
+          "orthopedics.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 3",
+          "Hospital_Overview.pdf, p. 6",
+          "orthopedics.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H08",
+        "question": "Which neurologist treats stroke patients?",
+        "retrieved": [
+          "neurology.pdf, p. 2",
+          "neurology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 3",
+          "Hospital_Overview.pdf, p. 4",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 0.5,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H09",
+        "question": "Who is the children's doctor at Sunrise?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 4",
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 4",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 9"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H10",
+        "question": "What does the diabetes management programme include?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 4",
+          "general.pdf, p. 1",
+          "general.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 2",
+          "general.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 0.5,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H11",
+        "question": "Does the hospital perform angioplasty?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 5",
+          "cardiology.pdf, p. 2",
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5",
+          "cardiology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 0.5,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H12",
+        "question": "Is keyhole laparoscopic surgery available?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 6",
+          "orthopedics.pdf, p. 1",
+          "orthopedics.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H13",
+        "question": "Is the pathology lab open at night?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 6",
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 6",
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H14",
+        "question": "What are the outpatient department timings?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 2",
+          "neurology.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H15",
+        "question": "When can family visit an admitted patient?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 7",
+          "pediatric.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H16",
+        "question": "What are the ICU visiting hours?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 10",
+          "Hospital_Overview.pdf, p. 6"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H17",
+        "question": "How many visitors are allowed in the ICU at a time?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 10",
+          "Hospital_Overview.pdf, p. 10",
+          "cardiology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H18",
+        "question": "Can I bring home-cooked food into the ward?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 7"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H19",
+        "question": "Is wearing a mask compulsory inside the hospital?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 8",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 7",
+          "Hospital_Overview.pdf, p. 9"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H20",
+        "question": "Which insurance companies are accepted for cashless treatment?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 8",
+          "general.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "cardiology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.16666666666666666,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 0.3333333333333333,
+        "hit@5": 1,
+        "precision@5": 0.8,
+        "recall@5": 0.6666666666666666,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H21",
+        "question": "Can I pay the bill using UPI?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 8",
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 8"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H22",
+        "question": "What is the hospital's email address?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 11",
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 9",
+          "Hospital_Overview.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H23",
+        "question": "Is there a neonatal intensive care unit?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 10",
+          "pediatric.pdf, p. 1",
+          "pediatric.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 10",
+          "Hospital_Overview.pdf, p. 6"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.8,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H24",
+        "question": "What is the door-to-balloon time target for heart attacks?",
+        "retrieved": [
+          "cardiology.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 5",
+          "Hospital_Overview.pdf, p. 3",
+          "Hospital_Overview.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H25",
+        "question": "How long must I fast before an angiography?",
+        "retrieved": [
+          "cardiology.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "general.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 3",
+          "pediatric.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H26",
+        "question": "What should I avoid before a treadmill test?",
+        "retrieved": [
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5",
+          "neurology.pdf, p. 2",
+          "general.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H27",
+        "question": "How long is the cardiac rehabilitation programme after a stent?",
+        "retrieved": [
+          "cardiology.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 5",
+          "Hospital_Overview.pdf, p. 5",
+          "cardiology.pdf, p. 1",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H28",
+        "question": "How many hours should I fast for a master health check-up?",
+        "retrieved": [
+          "general.pdf, p. 2",
+          "general.pdf, p. 2",
+          "cardiology.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "general.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H29",
+        "question": "What tests are in the basic wellness package?",
+        "retrieved": [
+          "general.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 6",
+          "Hospital_Overview.pdf, p. 5",
+          "general.pdf, p. 1",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H30",
+        "question": "Which vaccinations are offered to adults?",
+        "retrieved": [
+          "general.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 4",
+          "pediatric.pdf, p. 1",
+          "pediatric.pdf, p. 1",
+          "pediatric.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H31",
+        "question": "Within how many hours is a patient cross-referred to cardiology?",
+        "retrieved": [
+          "cardiology.pdf, p. 1",
+          "general.pdf, p. 2",
+          "cardiology.pdf, p. 1",
+          "cardiology.pdf, p. 2",
+          "cardiology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 2,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.5
+      },
+      {
+        "id": "H32",
+        "question": "How quickly does a suspected stroke patient get a CT scan?",
+        "retrieved": [
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 1.0,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H33",
+        "question": "What is the time window for clot-busting stroke treatment?",
+        "retrieved": [
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 0.5,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.8,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H34",
+        "question": "How should I prepare my hair for an EEG test?",
+        "retrieved": [
+          "neurology.pdf, p. 2",
+          "neurology.pdf, p. 1",
+          "neurology.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H35",
+        "question": "When do patients start walking after a knee replacement?",
+        "retrieved": [
+          "cardiology.pdf, p. 2",
+          "orthopedics.pdf, p. 1",
+          "orthopedics.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 3",
+          "orthopedics.pdf, p. 2"
+        ],
+        "first_relevant_rank": 3,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "H36",
+        "question": "Do I need a dental check-up before joint surgery?",
+        "retrieved": [
+          "orthopedics.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "general.pdf, p. 2",
+          "orthopedics.pdf, p. 2",
+          "orthopedics.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H37",
+        "question": "What is a DEXA scan used for in orthopedics?",
+        "retrieved": [
+          "orthopedics.pdf, p. 1",
+          "orthopedics.pdf, p. 1",
+          "Hospital_Overview.pdf, p. 6",
+          "neurology.pdf, p. 1",
+          "orthopedics.pdf, p. 2"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.6666666666666666,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      },
+      {
+        "id": "H38",
+        "question": "Up to what age are children treated in pediatrics?",
+        "retrieved": [
+          "Hospital_Overview.pdf, p. 4",
+          "pediatric.pdf, p. 1",
+          "pediatric.pdf, p. 2",
+          "pediatric.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 4"
+        ],
+        "first_relevant_rank": 2,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.5
+      },
+      {
+        "id": "H39",
+        "question": "Must a parent stay with a hospitalised child?",
+        "retrieved": [
+          "pediatric.pdf, p. 1",
+          "pediatric.pdf, p. 2",
+          "Hospital_Overview.pdf, p. 6",
+          "pediatric.pdf, p. 1",
+          "pediatric.pdf, p. 2"
+        ],
+        "first_relevant_rank": 2,
+        "hit@1": 0,
+        "precision@1": 0.0,
+        "recall@1": 0.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 0.5
+      },
+      {
+        "id": "H40",
+        "question": "How long should a baby stop breast milk before surgery?",
+        "retrieved": [
+          "pediatric.pdf, p. 2",
+          "pediatric.pdf, p. 1"
+        ],
+        "first_relevant_rank": 1,
+        "hit@1": 1,
+        "precision@1": 1.0,
+        "recall@1": 1.0,
+        "hit@3": 1,
+        "precision@3": 0.3333333333333333,
+        "recall@3": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "keyword_in_context": 1,
+        "rr": 1.0
+      }
+    ],
+    "off_topic": [
+      {
+        "question": "Who wrote the play Hamlet?",
+        "returned": 0
+      },
+      {
+        "question": "What is the capital of Japan?",
+        "returned": 0
+      },
+      {
+        "question": "Explain how binary search works.",
+        "returned": 0
+      },
+      {
+        "question": "Write a short poem about rain.",
+        "returned": 0
+      },
+      {
+        "question": "Who won the 1983 cricket world cup?",
+        "returned": 0
+      },
+      {
+        "question": "Convert 10 kilometres to miles.",
+        "returned": 0
+      },
+      {
+        "question": "What is machine learning?",
+        "returned": 0
+      },
+      {
+        "question": "How does photosynthesis work?",
+        "returned": 0
+      }
+    ],
+    "general_health_off_corpus": [
+      {
+        "question": "What is hypertension?",
+        "returned": 3,
+        "top": "general.pdf, p. 1"
+      },
+      {
+        "question": "What are common symptoms of dengue?",
+        "returned": 3,
+        "top": "general.pdf, p. 1"
+      },
+      {
+        "question": "What does an ECG measure?",
+        "returned": 5,
+        "top": "cardiology.pdf, p. 1"
+      },
+      {
+        "question": "How do vaccines work?",
+        "returned": 1,
+        "top": "pediatric.pdf, p. 1"
+      },
+      {
+        "question": "What is a normal fasting blood sugar level?",
+        "returned": 4,
+        "top": "Hospital_Overview.pdf, p. 5"
+      },
+      {
+        "question": "What is the difference between a CT scan and an MRI?",
+        "returned": 5,
+        "top": "neurology.pdf, p. 1"
+      },
+      {
+        "question": "What is physiotherapy?",
+        "returned": 5,
+        "top": "Hospital_Overview.pdf, p. 3"
+      }
+    ]
+  }
+}

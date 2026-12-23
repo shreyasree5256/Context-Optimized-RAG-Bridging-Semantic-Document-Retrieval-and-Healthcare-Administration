@@ -1,0 +1,508 @@
+{
+  "description": "Hand-labelled retrieval/answer questions for the Sunrise Hospital corpus (data/documents/*.pdf). Gold pages are 1-based PDF pages that contain the answer; answer_keyword is a string the correct answer must contain. Written by hand on 2026-12-04 from the PDFs and reused 2026-12-07.",
+  "hospital_questions": [
+    {
+      "id": "H01",
+      "question": "How many beds does the hospital have?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "350"
+    },
+    {
+      "id": "H02",
+      "question": "In which year was the hospital founded?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "2012"
+    },
+    {
+      "id": "H03",
+      "question": "What identity document is needed to get admitted?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "ID"
+    },
+    {
+      "id": "H04",
+      "question": "How soon is the discharge summary handed over?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "2 hours"
+    },
+    {
+      "id": "H05",
+      "question": "Which general medicine doctor specialises in diabetes?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "Anitha Rao"
+    },
+    {
+      "id": "H06",
+      "question": "Which doctor handles interventional cardiology?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 3
+        },
+        {
+          "source": "cardiology.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "Suresh Reddy"
+    },
+    {
+      "id": "H07",
+      "question": "Who is the orthopedic surgeon at the hospital?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 3
+        }
+      ],
+      "answer_keyword": "Anita Sharma"
+    },
+    {
+      "id": "H08",
+      "question": "Which neurologist treats stroke patients?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 4
+        },
+        {
+          "source": "neurology.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "Vikram Rao"
+    },
+    {
+      "id": "H09",
+      "question": "Who is the children's doctor at Sunrise?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 4
+        }
+      ],
+      "answer_keyword": "Sneha Patel"
+    },
+    {
+      "id": "H10",
+      "question": "What does the diabetes management programme include?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 4
+        },
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 5
+        }
+      ],
+      "answer_keyword": "insulin"
+    },
+    {
+      "id": "H11",
+      "question": "Does the hospital perform angioplasty?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 5
+        },
+        {
+          "source": "cardiology.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "angioplasty"
+    },
+    {
+      "id": "H12",
+      "question": "Is keyhole laparoscopic surgery available?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 6
+        }
+      ],
+      "answer_keyword": "laparoscopic"
+    },
+    {
+      "id": "H13",
+      "question": "Is the pathology lab open at night?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 6
+        }
+      ],
+      "answer_keyword": "24/7"
+    },
+    {
+      "id": "H14",
+      "question": "What are the outpatient department timings?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 7
+        }
+      ],
+      "answer_keyword": "9:00 AM"
+    },
+    {
+      "id": "H15",
+      "question": "When can family visit an admitted patient?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 7
+        }
+      ],
+      "answer_keyword": "4:00 PM"
+    },
+    {
+      "id": "H16",
+      "question": "What are the ICU visiting hours?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 7
+        }
+      ],
+      "answer_keyword": "5:00 PM"
+    },
+    {
+      "id": "H17",
+      "question": "How many visitors are allowed in the ICU at a time?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 7
+        }
+      ],
+      "answer_keyword": "one visitor"
+    },
+    {
+      "id": "H18",
+      "question": "Can I bring home-cooked food into the ward?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 8
+        }
+      ],
+      "answer_keyword": "not permitted"
+    },
+    {
+      "id": "H19",
+      "question": "Is wearing a mask compulsory inside the hospital?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 8
+        }
+      ],
+      "answer_keyword": "mask"
+    },
+    {
+      "id": "H20",
+      "question": "Which insurance companies are accepted for cashless treatment?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 9
+        },
+        {
+          "source": "cardiology.pdf",
+          "page": 2
+        },
+        {
+          "source": "general.pdf",
+          "page": 2
+        },
+        {
+          "source": "neurology.pdf",
+          "page": 2
+        },
+        {
+          "source": "orthopedics.pdf",
+          "page": 2
+        },
+        {
+          "source": "pediatric.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "Star Health"
+    },
+    {
+      "id": "H21",
+      "question": "Can I pay the bill using UPI?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 9
+        }
+      ],
+      "answer_keyword": "UPI"
+    },
+    {
+      "id": "H22",
+      "question": "What is the hospital's email address?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 11
+        }
+      ],
+      "answer_keyword": "support@sunrisehospital.com"
+    },
+    {
+      "id": "H23",
+      "question": "Is there a neonatal intensive care unit?",
+      "gold_pages": [
+        {
+          "source": "Hospital_Overview.pdf",
+          "page": 10
+        },
+        {
+          "source": "pediatric.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "NICU"
+    },
+    {
+      "id": "H24",
+      "question": "What is the door-to-balloon time target for heart attacks?",
+      "gold_pages": [
+        {
+          "source": "cardiology.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "90"
+    },
+    {
+      "id": "H25",
+      "question": "How long must I fast before an angiography?",
+      "gold_pages": [
+        {
+          "source": "cardiology.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "6"
+    },
+    {
+      "id": "H26",
+      "question": "What should I avoid before a treadmill test?",
+      "gold_pages": [
+        {
+          "source": "cardiology.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "caffeine"
+    },
+    {
+      "id": "H27",
+      "question": "How long is the cardiac rehabilitation programme after a stent?",
+      "gold_pages": [
+        {
+          "source": "cardiology.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "4-week"
+    },
+    {
+      "id": "H28",
+      "question": "How many hours should I fast for a master health check-up?",
+      "gold_pages": [
+        {
+          "source": "general.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "10"
+    },
+    {
+      "id": "H29",
+      "question": "What tests are in the basic wellness package?",
+      "gold_pages": [
+        {
+          "source": "general.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "Lipid"
+    },
+    {
+      "id": "H30",
+      "question": "Which vaccinations are offered to adults?",
+      "gold_pages": [
+        {
+          "source": "general.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "Hepatitis B"
+    },
+    {
+      "id": "H31",
+      "question": "Within how many hours is a patient cross-referred to cardiology?",
+      "gold_pages": [
+        {
+          "source": "general.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "4 hours"
+    },
+    {
+      "id": "H32",
+      "question": "How quickly does a suspected stroke patient get a CT scan?",
+      "gold_pages": [
+        {
+          "source": "neurology.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "25 minutes"
+    },
+    {
+      "id": "H33",
+      "question": "What is the time window for clot-busting stroke treatment?",
+      "gold_pages": [
+        {
+          "source": "neurology.pdf",
+          "page": 1
+        },
+        {
+          "source": "neurology.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "4.5"
+    },
+    {
+      "id": "H34",
+      "question": "How should I prepare my hair for an EEG test?",
+      "gold_pages": [
+        {
+          "source": "neurology.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "hair"
+    },
+    {
+      "id": "H35",
+      "question": "When do patients start walking after a knee replacement?",
+      "gold_pages": [
+        {
+          "source": "orthopedics.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "24 hours"
+    },
+    {
+      "id": "H36",
+      "question": "Do I need a dental check-up before joint surgery?",
+      "gold_pages": [
+        {
+          "source": "orthopedics.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "dental"
+    },
+    {
+      "id": "H37",
+      "question": "What is a DEXA scan used for in orthopedics?",
+      "gold_pages": [
+        {
+          "source": "orthopedics.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "bone mineral density"
+    },
+    {
+      "id": "H38",
+      "question": "Up to what age are children treated in pediatrics?",
+      "gold_pages": [
+        {
+          "source": "pediatric.pdf",
+          "page": 1
+        }
+      ],
+      "answer_keyword": "18"
+    },
+    {
+      "id": "H39",
+      "question": "Must a parent stay with a hospitalised child?",
+      "gold_pages": [
+        {
+          "source": "pediatric.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "parent"
+    },
+    {
+      "id": "H40",
+      "question": "How long should a baby stop breast milk before surgery?",
+      "gold_pages": [
+        {
+          "source": "pediatric.pdf",
+          "page": 2
+        }
+      ],
+      "answer_keyword": "4 hours"
+    }
+  ],
+  "non_medical_off_topic": [
+    "Who wrote the play Hamlet?",
+    "What is the capital of Japan?",
+    "Explain how binary search works.",
+    "Write a short poem about rain.",
+    "Who won the 1983 cricket world cup?",
+    "Convert 10 kilometres to miles.",
+    "What is machine learning?",
+    "How does photosynthesis work?"
+  ],
+  "general_health_off_corpus": [
+    "What is hypertension?",
+    "What are common symptoms of dengue?",
+    "What does an ECG measure?",
+    "How do vaccines work?",
+    "What is a normal fasting blood sugar level?",
+    "What is the difference between a CT scan and an MRI?",
+    "What is physiotherapy?"
+  ]
+}

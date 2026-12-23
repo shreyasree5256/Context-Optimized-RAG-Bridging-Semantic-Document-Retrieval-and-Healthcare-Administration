@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify appointment | Sunrise Admin</title>
+<style>
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #2d3748; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 30px 20px; }
+    a.back { color: #1f6f8b; text-decoration: none; font-weight: bold; }
+    h1 { color: #144d5e; }
+    .panel { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 24px; }
+    textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: monospace; font-size: 14px; }
+    .btn { background: #144d5e; color: white; border: 0; padding: 9px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .btn-light { background: #edf2f7; color: #2d3748; }
+    .result-ok { border-left: 6px solid #38a169; }
+    .result-bad { border-left: 6px solid #c53030; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; }
+    dt { font-weight: bold; color: #4a5568; }
+    dd { margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .warn { color: #975a16; }
+</style>
+{% include "_fx.html" %}
+</head>
+<body>
+<div class="wrap">
+    <a class="back" href="/admin_dashboard#appointments">🡨 Back to appointments</a>
+    <h1>Verify / check in an appointment</h1>
+    {% include "_flash.html" %}
+
+    <div class="panel">
+        <form method="POST" action="/admin/verify">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="code"><strong>Token or scanned QR text</strong></label>
+            <p style="font-size:13px;color:#666;margin:6px 0 10px;">Type the token (e.g. T-AB12 or legacy SR-0001), or scan the slip's QR code into this box with a barcode scanner. QR codes carry a signature that is checked automatically.</p>
+            <textarea id="code" name="code" rows="2" required autofocus>{{ code }}</textarea>
+            <div class="actions"><button type="submit" class="btn">Verify</button></div>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="panel {{ 'result-ok' if result.appointment else 'result-bad' }}">
+        {% if result.appointment %}
+            {% set apt = result.appointment %}
+            <h2 style="margin-top:0;">
+                {% if result.parsed.signed %}✅ Signature valid{% else %}ℹ️ Manual token lookup (no QR signature){% endif %}
+            </h2>
+            <dl>
+                <dt>Token</dt><dd>{{ apt.token }}</dd>
+                <dt>Patient</dt><dd>{{ result.patient_name or 'Name not recorded' }} ({{ apt.username }})</dd>
+                <dt>Department</dt><dd>{{ apt.department }}</dd>
+                <dt>Date / time</dt><dd>{{ apt.date }} at {{ apt.time }}{% if not result.is_today %} <span class="warn">(not today)</span>{% endif %}</dd>
+                <dt>Status</dt><dd><strong>{{ apt.status_label }}</strong></dd>
+            </dl>
+            {% if apt.status != 'cancelled' %}
+            <div class="actions">
+                {% for status in ('checked_in', 'completed', 'no_show') %}
+                <form method="POST" action="/admin/appointments/{{ apt.id }}/status">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="status" value="{{ status }}">
+                    <input type="hidden" name="next" value="/admin/verify?code={{ apt.token | urlencode }}">
+                    <button type="submit" class="btn {{ '' if status == 'checked_in' else 'btn-light' }}" {% if apt.status == status %}disabled{% endif %}>Mark {{ status_labels[status] | lower }}</button>
+                </form>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="warn">This appointment was cancelled{% if apt.cancelled_at %} on {{ apt.cancelled_at }}{% endif %}. Do not check it in.</p>
+            {% endif %}
+        {% else %}
+            <h2 style="margin-top:0;">❌ Not verified</h2>
+            <p>{{ result.error }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

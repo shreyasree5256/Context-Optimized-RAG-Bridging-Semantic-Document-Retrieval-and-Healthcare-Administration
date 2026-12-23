@@ -1,0 +1,140 @@
+/* Sunrise classic theme: clean, professional hospital look for every page.
+   Templates style most things inline, so this sheet uses !important and attribute
+   selectors on purpose. Solid colours, thin borders, no gradients or glass. */
+
+html {
+    --navy: #12355b; --navy-dark: #0c2742; --accent: #0b6e99; --accent-dark: #095a7d;
+    --ink: #1f2937; --muted: #5b6676; --line: #d9e0e8; --soft: #f3f6f9; --page: #eef2f6;
+    --danger: #b42318;
+    --radius: 8px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+}
+
+/* ---------- Page ---------- */
+html body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif !important;
+    color: var(--ink);
+    background: var(--page) !important;
+    -webkit-font-smoothing: antialiased;
+}
+html h1, html h2, html h3, html h4 { font-weight: 600; letter-spacing: 0; }
+
+/* ---------- Top bars ---------- */
+html .header:not(.main-content .header), html .topbar {
+    background: var(--navy) !important; color: #fff !important;
+    border-bottom: 3px solid var(--accent) !important;
+    box-shadow: none !important;
+}
+html .header:not(.main-content .header) h1,
+html .header:not(.main-content .header) h2,
+html .header:not(.main-content .header) p,
+html .header:not(.main-content .header) .welcome { color: #fff !important; }
+html .header:not(.main-content .header) a, html .header:not(.main-content .header) button,
+html .topbar a, html .topbar button, html .logout a, html .logout button {
+    background: transparent !important; color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, .45) !important; border-radius: 6px !important;
+    padding: 7px 14px !important; font-size: 14px !important; font-weight: 500 !important; margin-top: 0 !important;
+    box-shadow: none !important;
+}
+html .header:not(.main-content .header) a:hover, html .header:not(.main-content .header) button:hover,
+html .topbar a:hover, html .topbar button:hover, html .logout a:hover, html .logout button:hover {
+    background: rgba(255, 255, 255, .12) !important; border-color: #fff !important;
+}
+
+/* ---------- Admin sidebar ---------- */
+html .sidebar:has(.nav-item) { background: var(--navy-dark) !important; box-shadow: none !important; }
+html .sidebar:has(.nav-item) h2 { color: #fff !important; font-weight: 600; }
+html .nav-item { border-radius: 6px !important; color: #c9d6e3 !important; }
+html .nav-item:hover { background: rgba(255, 255, 255, .08) !important; color: #fff !important; }
+html .nav-item.active { background: var(--accent) !important; color: #fff !important; box-shadow: none !important; }
+html .sidebar .logout-button { background: transparent !important; border: 1px solid rgba(255, 255, 255, .25) !important; }
+
+/* ---------- Chat sidebar ---------- */
+html .sidebar:not(:has(.nav-item)) { background: #fff !important; border-right: 1px solid var(--line) !important; }
+html .sidebar:not(:has(.nav-item)) h3 { color: var(--navy) !important; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+html .sidebar:not(:has(.nav-item)) a:not(.new-chat-btn) { color: var(--accent) !important; }
+
+/* ---------- Surfaces ---------- */
+html .card, html .panel, html .table-container, html .section-box, html .question-box,
+html .container:not(:has(.sidebar)) {
+    background: #fff !important; border: 1px solid var(--line) !important;
+    border-radius: var(--radius) !important; box-shadow: var(--shadow) !important;
+    backdrop-filter: none !important;
+}
+html .container:has(.sidebar) { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+html .stats-container .card { border-top: 3px solid var(--accent) !important; }
+html .stats-container .card h3 { color: var(--muted) !important; font-size: 13px !important; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+html .stats-container .card p:not(:has(*)):not([style]) { font-size: 30px !important; font-weight: 700 !important; color: var(--navy) !important; margin: 6px 0 0 !important; }
+
+/* ---------- Buttons ---------- */
+html .btn:not(.btn-light):not(.btn-danger), html .ask-btn, html .upload-btn, html .new-chat-btn,
+html form:not([action="/logout"]) > button[type=submit]:not(.apt-cancel):not(.btn-light):not(.btn-danger),
+html .container > form button[type=submit], html input[type=submit] {
+    background: var(--accent) !important; color: #fff !important; border: 1px solid var(--accent) !important;
+    border-radius: 6px !important; font-weight: 600 !important; box-shadow: none !important;
+}
+html .btn:not(.btn-light):not(.btn-danger):hover, html .ask-btn:hover, html .upload-btn:hover, html .new-chat-btn:hover,
+html form:not([action="/logout"]) > button[type=submit]:not(.apt-cancel):not(.btn-light):not(.btn-danger):hover,
+html input[type=submit]:hover { background: var(--accent-dark) !important; }
+html .btn-light { background: #fff !important; color: var(--ink) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; }
+html .btn-danger, html .apt-cancel { background: #fff !important; color: var(--danger) !important; border: 1px solid #f1b8b2 !important; border-radius: 6px !important; }
+html .btn-danger:hover, html .apt-cancel:hover { background: var(--danger) !important; color: #fff !important; }
+
+/* ---------- Inline colour overrides (dashboard, appointment, history) ---------- */
+html [style*="background: #1f6f8b"], html [style*="background:#1f6f8b"],
+html [style*="background: #2a89ac"], html [style*="background:#2a89ac"],
+html [style*="background: #0b5ed7"], html [style*="background:#0b5ed7"] { background: var(--accent) !important; color: #fff !important; }
+html [style*="background: #144d5e"], html [style*="background:#144d5e"] { background: var(--navy) !important; color: #fff !important; }
+html [style*="color: #1f6f8b"]:not([style*="background"]), html [style*="color:#1f6f8b"]:not([style*="background"]),
+html [style*="color: #144d5e"]:not([style*="background"]), html [style*="color: #2a89ac"]:not([style*="background"]) { color: var(--navy) !important; }
+html [style*="border-top: 4px solid"] { border-top: 3px solid var(--accent) !important; }
+html [style*="border-left: 4px solid #1f6f8b"], html [style*="border-left: 5px solid #1f6f8b"] { border-left-color: var(--accent) !important; }
+html [style*="border-bottom: 2px solid #1f6f8b"] { background: #e8f1f7 !important; border-bottom: 1px solid #c7dbe8 !important; color: var(--ink) !important; }
+html [style*="border: 1.5px solid #1f6f8b"] { border-color: var(--accent) !important; color: var(--accent) !important; }
+html .apt-row { background: #fff !important; border-radius: 6px !important; border: 1px solid var(--line); }
+
+/* Dashboard hero: calm overlay, solid white cards */
+html .hero > div:first-child { background: rgba(12, 39, 66, .72) !important; }
+html .hero-cards > div {
+    background: rgba(255, 255, 255, .97) !important; color: var(--ink) !important; backdrop-filter: none !important;
+    border: 1px solid var(--line) !important; border-radius: 10px !important; box-shadow: 0 10px 30px rgba(0, 0, 0, .25) !important;
+}
+html .hero-cards > div h2 { color: var(--navy) !important; }
+html .hero-cards > div p { color: var(--muted) !important; opacity: 1 !important; }
+html .hero-cards span[style*="border-radius: 30px"] { border-radius: 6px !important; }
+
+/* ---------- Forms ---------- */
+html input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]), html select, html textarea {
+    border: 1px solid #c5ced8 !important; border-radius: 6px !important; background: #fff !important;
+    color: var(--ink); padding: 10px 12px !important; font-family: inherit !important;
+}
+html input:focus-visible, html textarea:focus-visible, html select:focus-visible {
+    outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(11, 110, 153, .18) !important;
+}
+html input[type=checkbox], html input[type=radio] { accent-color: var(--accent); }
+html input[type=file]::file-selector-button {
+    background: var(--soft); color: var(--ink); border: 1px solid #c5ced8; border-radius: 6px; padding: 7px 12px; margin-right: 10px; cursor: pointer;
+}
+
+/* ---------- Tables ---------- */
+html table { border-collapse: collapse !important; width: 100%; }
+html table th { background: var(--soft) !important; color: var(--muted) !important; font-size: 12px !important; text-transform: uppercase; letter-spacing: .04em; font-weight: 600 !important; border-bottom: 1px solid var(--line) !important; }
+html tbody td { border-bottom: 1px solid #edf1f5 !important; }
+html tbody tr:hover { background: #f8fafc; }
+
+/* ---------- Badges / alerts ---------- */
+html .badge, html .source-chip { border-radius: 4px !important; }
+html .label { background: var(--navy) !important; border-radius: 4px !important; }
+html .error:not(input), html .note, html .warning, html .hint { border-radius: 6px !important; }
+
+/* ---------- Chat ---------- */
+html .answer { border-radius: 8px !important; border: 1px solid var(--line) !important; background: #fff !important; box-shadow: var(--shadow) !important; }
+html .answer.error { background: #fef3f2 !important; border-color: #f1b8b2 !important; }
+html .answer.info { background: #eff6fb !important; border-color: #c7dbe8 !important; }
+
+/* ---------- Medical history page ---------- */
+html .back-btn { background: #fff !important; color: var(--navy) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: var(--shadow) !important; }
+html .back-btn:hover { background: var(--soft) !important; }
+html body:has(> .back-btn) > .container { align-self: flex-start; }
+html .container > .header { border-radius: var(--radius) var(--radius) 0 0 !important; }
+html .panel .answer { padding: 14px 18px !important; }

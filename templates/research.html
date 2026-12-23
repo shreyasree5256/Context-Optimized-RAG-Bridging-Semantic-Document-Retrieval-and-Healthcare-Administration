@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Library | Sunrise AI</title>
+<style>
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f8fb; color: #1a202c; }
+.header { background: #2a89ac; color: white; padding: 15px 25px; font-size: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.header nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.header nav a, .header nav button { color: white; text-decoration: none; background: #144d5e; padding: 8px 15px; border-radius: 5px; font-size: 15px; border: 0; font-family: inherit; cursor: pointer; }
+.header nav a:hover, .header nav button:hover { background: #0f3c4a; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
+.panel { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 22px 24px; margin-bottom: 20px; }
+.panel h1 { margin: 0 0 6px; font-size: 22px; color: #144d5e; }
+.muted { color: #4a5568; font-size: 14px; line-height: 1.5; }
+textarea { width: 100%; box-sizing: border-box; min-height: 90px; padding: 12px; border: 1px solid #cbd5e0; border-radius: 8px; font: inherit; font-size: 15px; resize: vertical; }
+.btn { background: #1f6f8b; color: white; border: 0; padding: 11px 22px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; }
+.btn:hover { background: #15576e; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.row { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.loading { display: none; color: #1f6f8b; font-size: 14px; }
+.loading.show { display: inline-flex; align-items: center; gap: 8px; }
+.spinner { width: 16px; height: 16px; border: 3px solid #bee3f8; border-top-color: #1f6f8b; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { background: #fdecea; color: #8a1c12; border: 1px solid #f5c2bd; padding: 12px 16px; border-radius: 8px; font-size: 14px; }
+.warning { background: #fff8e1; color: #744210; border: 1px solid #f6e05e; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin: 8px 0 0; }
+.note { background: #e3f2fd; color: #164b5f; border: 1px solid #b6d9f2; padding: 12px 16px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
+.label { display: inline-block; background: #144d5e; color: white; border-radius: 4px; padding: 4px 10px; font-size: 12px; font-weight: bold; letter-spacing: .3px; }
+.answer { font-size: 15px; line-height: 1.65; margin-top: 12px; }
+.answer a { color: #1f6f8b; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-right: 4px; white-space: nowrap; }
+.badge-peer { background: #c6f6d5; color: #22543d; }
+.badge-guideline { background: #e9d8fd; color: #44337a; }
+.badge-upload { background: #feebc8; color: #7b341e; }
+.badge-unreviewed { background: #e2e8f0; color: #2d3748; }
+.sources { list-style: none; padding: 0; margin: 10px 0 0; }
+.sources li { border-top: 1px solid #edf2f7; padding: 12px 0; font-size: 14px; line-height: 1.5; }
+.sources .title { font-weight: bold; color: #1a202c; }
+.sources .cite { color: #4a5568; font-size: 13px; }
+.sources a { color: #1f6f8b; }
+.empty { color: #718096; font-style: italic; font-size: 14px; }
+.badge-user { background: #bee3f8; color: #1a4e6e; }
+.badge-pending { background: #fefcbf; color: #744210; }
+.badge-removed { background: #fed7d7; color: #822727; }
+.lib { list-style: none; padding: 0; margin: 12px 0 0; }
+.lib li { border-top: 1px solid #edf2f7; padding: 11px 0; font-size: 14px; line-height: 1.5; }
+.lib .title { font-weight: bold; }
+.lib a { color: #1f6f8b; }
+.search-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.search-row input { flex: 1; min-width: 200px; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 8px; font: inherit; }
+.btn-light { background: #e2e8f0; color: #1a202c; }
+.btn-light:hover { background: #cbd5e0; }
+.pager { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 14px; }
+.pager a { text-decoration: none; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 12px; }
+.form-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #4a5568; font-weight: bold; }
+.form-grid input[type=text], .form-grid input[type=url], .form-grid select, .form-grid input[type=file] { padding: 9px 10px; border: 1px solid #cbd5e0; border-radius: 8px; font: inherit; font-weight: normal; background: #fff; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-grid .check { flex-direction: row; align-items: flex-start; gap: 8px; font-weight: normal; }
+.drop { border: 2px dashed #90cdf4; border-radius: 10px; padding: 18px; text-align: center; background: #f7fbff; transition: background .2s, border-color .2s; }
+.drop.over { background: #e6f4ff; border-color: #2b6cb0; }
+.drop input { border: 0 !important; background: transparent !important; }
+table.mine { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+table.mine th, table.mine td { text-align: left; padding: 8px 6px; border-top: 1px solid #edf2f7; vertical-align: top; }
+@media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .header { font-size: 16px; padding: 12px 15px; } .panel { padding: 16px; } }
+</style>
+{% include "_fx.html" %}
+</head>
+<body>
+<div class="header">
+    <span>📚 Research Library</span>
+    <nav>
+        {% if role == 'clinician' %}<a href="/clinical">Clinical evidence</a>{% endif %}
+        {% if role == 'admin' %}<a href="/admin/research">Manage library</a>{% endif %}
+        <a href="{{ home_link or '/dashboard' }}">Back</a>
+        <form method="POST" action="/logout" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+</div>
+
+<div class="wrap">
+    {% include "_flash.html" %}
+
+    {% if forbidden %}
+    <div class="panel">
+        <h1>Access denied</h1>
+        <p class="error" role="alert">{{ error }}</p>
+    </div>
+    {% else %}
+    <div class="panel">
+        <h1>Ask the research literature</h1>
+        <p class="muted">Answers are drawn only from the hospital's curated research library
+            {% if counts %}({{ counts.total }} record{{ '' if counts.total == 1 else 's' }}: {{ counts.literature }} literature, {{ counts.guideline }} guideline){% endif %}.
+            PubMed records contain the abstract only.</p>
+        {% if counts and counts.total == 0 %}
+        <p class="empty">The research library is empty. An administrator needs to import PubMed records or upload open-access papers before questions can be answered.</p>
+        {% endif %}
+        <form method="POST" action="/research" id="research-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="question" class="muted">Your question</label>
+            <textarea id="question" name="question" maxlength="1000" required placeholder="e.g. What does research say about salt substitutes and blood pressure?">{{ question }}</textarea>
+            <div class="row">
+                <button type="submit" class="btn" id="research-submit">Search literature</button>
+                <span class="loading" id="research-loading" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span>Searching the library and summarising - this can take up to a minute…</span>
+            </div>
+        </form>
+    </div>
+
+    {% if error %}
+    <div class="panel"><p class="error" role="alert">{{ error }}</p></div>
+    {% endif %}
+
+    {% if result %}
+    <div class="panel" aria-live="polite">
+        {% if result.insufficient %}
+            <span class="label" style="background:#718096;">Insufficient evidence</span>
+            <div class="answer"><p>{{ result.answer }}</p></div>
+        {% else %}
+            <span class="label">{{ result.label }}</span>
+            <div class="answer">{{ result.answer | research_markdown }}</div>
+        {% endif %}
+        {% for warning in result.warnings %}
+            <p class="warning">⚠ {{ warning }}</p>
+        {% endfor %}
+
+        {% if result.sources %}
+        <h2 style="font-size:16px;margin:20px 0 0;color:#144d5e;">Sources cited</h2>
+        <ul class="sources">
+            {% for s in result.sources %}
+            <li>
+                <div>
+                    {% if s.source_kind == 'guideline' %}<span class="badge badge-guideline">guideline</span>{% endif %}
+                    {% if s.peer_reviewed %}<span class="badge badge-peer" title="PubMed publication type 'Journal Article' (not a preprint) or marked peer-reviewed by the administrator. This is a heuristic, not a guarantee.">peer-reviewed</span>{% else %}<span class="badge badge-unreviewed">not marked peer-reviewed</span>{% endif %}
+                    {% if s.source == 'admin_upload' %}<span class="badge badge-upload">admin-uploaded</span>{% elif s.source == 'user_upload' %}<span class="badge badge-user">user-contributed · admin-approved</span>{% endif %}
+                </div>
+                <div class="title">{{ s.title }}</div>
+                <div>{{ s.authors or 'Authors not listed' }} · {{ s.journal or 'Journal not stated' }} · {{ s.publication_date or 'date not stated' }}</div>
+                <div class="cite">Cited as: {{ s.citation }}
+                    {% if s.pmid %} · <a href="https://pubmed.ncbi.nlm.nih.gov/{{ s.pmid }}/" target="_blank" rel="noopener noreferrer">PubMed {{ s.pmid }}</a>{% endif %}
+                    {% if s.doi %} · <a href="https://doi.org/{{ s.doi }}" target="_blank" rel="noopener noreferrer">DOI {{ s.doi }}</a>{% elif s.url and not s.pmid %} · <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">Source link</a>{% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <p class="note" style="margin-top:16px;">{{ result.disclaimer }}</p>
+    </div>
+    {% elif not error %}
+    <div class="panel"><p class="empty">Ask a question to see what the research library says. Every statement in the answer is linked to the study it came from.</p></div>
+    {% endif %}
+
+    <div class="panel" id="library">
+        <h1 style="font-size:19px;">Browse the library{% if library_total is defined %} ({{ library_total }}){% endif %}</h1>
+        <p class="muted">Everything the assistant can cite. Search by title, author, journal, PMID or DOI.</p>
+        <form method="GET" action="/research#library" class="search-row">
+            <input type="text" name="q" value="{{ library_query or '' }}" maxlength="200" placeholder="Search the library" aria-label="Search the library">
+            <button type="submit" class="btn">Search</button>
+            {% if library_query %}<a href="/research#library" class="btn btn-light" style="text-decoration:none;">Clear</a>{% endif %}
+        </form>
+        {% if library %}
+        <ul class="lib">
+            {% for d in library %}
+            <li>
+                <div class="title">{{ d.title }}</div>
+                <div>{{ d.short_authors or 'Authors not listed' }} · {{ d.journal_abbrev or d.journal or 'Journal not stated' }} · {{ d.publication_date or 'date not stated' }}</div>
+                <div>
+                    {% if d.source_kind == 'guideline' %}<span class="badge badge-guideline">guideline</span>{% endif %}
+                    {% if d.peer_reviewed %}<span class="badge badge-peer">peer-reviewed</span>{% endif %}
+                    {% if d.source == 'pubmed' %}<span class="badge badge-unreviewed">PubMed abstract</span>{% elif d.source == 'user_upload' %}<span class="badge badge-user">user-contributed</span>{% else %}<span class="badge badge-upload">admin-uploaded</span>{% endif %}
+                    {% if d.pubmed_url %}<a href="{{ d.pubmed_url }}" target="_blank" rel="noopener noreferrer">PMID {{ d.pmid }}</a>{% endif %}
+                    {% if d.doi_url %} · <a href="{{ d.doi_url }}" target="_blank" rel="noopener noreferrer">DOI</a>{% elif d.url and not d.pmid %} · <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">Source link</a>{% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% if library_pages > 1 %}
+        <div class="pager">
+            {% if library_page > 1 %}<a class="btn btn-light" href="/research?page={{ library_page - 1 }}&q={{ library_query | urlencode }}#library">← Previous</a>{% endif %}
+            <span>Page {{ library_page }} of {{ library_pages }}</span>
+            {% if library_page < library_pages %}<a class="btn btn-light" href="/research?page={{ library_page + 1 }}&q={{ library_query | urlencode }}#library">Next →</a>{% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <p class="empty">{% if library_query %}No records match "{{ library_query }}".{% else %}The library is empty.{% endif %}</p>
+        {% endif %}
+    </div>
+
+    {% if role != 'admin' %}
+    <div class="panel" id="contribute">
+        <h1 style="font-size:19px;">Contribute a resource</h1>
+        <p class="muted">Share an open-access paper or clinical guideline (PDF, DOCX or TXT, up to 15 MB).
+            An administrator reviews every submission before the assistant uses it. You can have up to {{ max_pending }} submissions waiting for review.</p>
+        <form method="POST" action="/research/upload" enctype="multipart/form-data" class="form-grid" id="contribute-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label class="full drop" id="drop">Drop a file here or choose one
+                <input type="file" name="research_file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" required>
+            </label>
+            <label class="full">Title (required)<input type="text" name="title" maxlength="500" required></label>
+            <label>Authors (separate with ;)<input type="text" name="authors" maxlength="2000" placeholder="Smith J; Jones A"></label>
+            <label>Year<input type="text" name="year" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="2024"></label>
+            <label>Journal / issuing body<input type="text" name="journal" maxlength="300"></label>
+            <label>DOI<input type="text" name="doi" maxlength="200" placeholder="10.xxxx/..."></label>
+            <label>Link<input type="url" name="url" maxlength="1000" placeholder="https://..."></label>
+            <label>Type
+                <select name="source_kind">
+                    <option value="literature">Research paper</option>
+                    <option value="guideline">Clinical guideline</option>
+                </select>
+            </label>
+            <label class="full check"><input type="checkbox" name="peer_reviewed" value="1"> Published in a peer-reviewed journal</label>
+            <label class="full check"><input type="checkbox" name="license_confirmed" value="1" required> I confirm this document is open access or I have the right to share it (required)</label>
+            <div class="full row" style="margin-top:0;">
+                <button type="submit" class="btn" id="contribute-submit">Submit for review</button>
+                <span class="loading" id="contribute-loading" role="status"><span class="spinner" aria-hidden="true"></span>Extracting text and indexing…</span>
+            </div>
+        </form>
+
+        {% if my_uploads %}
+        <h2 style="font-size:16px;margin:22px 0 0;color:#144d5e;">My submissions</h2>
+        <table class="mine">
+            <thead><tr><th>Title</th><th>Status</th><th>Submitted</th></tr></thead>
+            <tbody>
+            {% for d in my_uploads %}
+            <tr>
+                <td>{{ d.title }}</td>
+                <td>{% if d.status == 'approved' %}<span class="badge badge-peer">approved</span>{% elif d.status == 'pending' %}<span class="badge badge-pending">waiting for review</span>{% else %}<span class="badge badge-removed">not accepted</span>{% endif %}</td>
+                <td>{{ d.added_at }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+<script>
+(function () {
+    var form = document.getElementById('research-form');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+        var button = document.getElementById('research-submit');
+        button.disabled = true;
+        button.textContent = 'Searching…';
+        document.getElementById('research-loading').classList.add('show');
+    });
+})();
+(function () {
+    var form = document.getElementById('contribute-form');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+        var b = document.getElementById('contribute-submit');
+        b.disabled = true; b.textContent = 'Uploading…';
+        document.getElementById('contribute-loading').classList.add('show');
+    });
+    var drop = document.getElementById('drop'), input = drop.querySelector('input');
+    ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.remove('over'); }); });
+    drop.addEventListener('drop', function (ev) { if (ev.dataTransfer.files.length) input.files = ev.dataTransfer.files; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+[
+  {
+    "check": "patient signup + login",
+    "ok": true,
+    "detail": "http://127.0.0.1:8150/dashboard"
+  },
+  {
+    "check": "password stored hashed",
+    "ok": true,
+    "detail": "scrypt:"
+  },
+  {
+    "check": "default role patient",
+    "ok": true,
+    "detail": "patient"
+  },
+  {
+    "check": "dashboard shows research link",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "dashboard hides clinical link for patient",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "security headers",
+    "ok": true,
+    "detail": "{'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff'}"
+  },
+  {
+    "check": "appointment booked",
+    "ok": true,
+    "detail": "302"
+  },
+  {
+    "check": "slip PDF with QR downloads",
+    "ok": true,
+    "detail": "6102"
+  },
+  {
+    "check": "admin login",
+    "ok": true,
+    "detail": "http://127.0.0.1:8150/admin_dashboard"
+  },
+  {
+    "check": "admin nav has research library",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "admin verifies booking token",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "admin rejects unknown token",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "patient cannot open admin dashboard",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "admin assigns clinician role",
+    "ok": true,
+    "detail": "clinician"
+  },
+  {
+    "check": "patient blocked from /clinical",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "clinician opens /clinical",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "admin research page",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "PubMed search preview",
+    "ok": true,
+    "detail": "importable=['37055566'] already_in_library=4"
+  },
+  {
+    "check": "PubMed records imported into copy",
+    "ok": true,
+    "detail": "10"
+  },
+  {
+    "check": "chat hospital",
+    "ok": true,
+    "detail": "{'status': 200, 'label': 'Hospital document answer', 'sources': 1, 'context_mode': 'condensed'}",
+    "answer": "ICU visiting hours are strictly regulated to maintain a sterile and controlled environment [Source: Hospital_Overview.pdf, p. 7]. The visiting time is from 5:00 PM \u2013 5:30 PM [Source: Hospital_Overview.pdf, p. 7]."
+  },
+  {
+    "check": "chat general",
+    "ok": true,
+    "detail": "{'status': 200, 'label': 'General knowledge answer', 'sources': 0, 'context_mode': 'none'}",
+    "answer": "Hypertension, commonly known as high blood pressure, is a chronic medical condition in which the force of blood pushing against the walls of your arteries is consistently too high. Over time, this extra pressure can damage blood vessels and lead to various health problems, such as heart disease, stroke, and kidney issues. \n\nHere are a few key points about hypertension:\n\n* **How it is measured:** Blood pressure is recorded using two numbers, such as 120/80 mmHg. The top number (systolic) measures"
+  },
+  {
+    "check": "chat research",
+    "ok": true,
+    "detail": "{'status': 200, 'label': 'Research literature answer', 'sources': 3, 'context_mode': 'none'}",
+    "answer": "* Background information from a 2021 study notes that salt substitutes with reduced sodium and increased potassium levels have been shown to lower blood pressure [Source: Neal et al., N Engl J Med 2021 (PMID 34459569)]. \n* A 2023 cluster-randomized trial in elderly care facilities found that a salt substitute (comprising 62.5% NaCl and 25% KCl) compared with usual salt lowered systolic blood pressure by -7.1 mmHg, meeting its primary outcome [Source: Yuan et al., Nat Med 2023 (PMID 37055566)]. \n"
+  },
+  {
+    "check": "chat clinical_as_patient",
+    "ok": true,
+    "detail": "{'status': 200, 'label': None, 'sources': 0, 'context_mode': 'none'}",
+    "answer": "Clinical evidence summaries are available only to clinician accounts, because they are meant to support professional clinical decisions. I can give you general health education on this topic instead - for example, ask \"What is ...?\" or \"How is ... usually treated?\" - and your doctor can discuss what applies to you."
+  },
+  {
+    "check": "chat clinical blocked for patient",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "research page answer with PubMed citation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "clinical summary stored pending review",
+    "ok": true,
+    "detail": "(1, 'pending_review')"
+  },
+  {
+    "check": "clinician approves review",
+    "ok": true,
+    "detail": "('approved', 'smoke.clinician')"
+  },
+  {
+    "check": "logout ends session",
+    "ok": true,
+    "detail": ""
+  }
+]

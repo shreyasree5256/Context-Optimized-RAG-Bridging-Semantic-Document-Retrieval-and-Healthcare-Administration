@@ -1,0 +1,88 @@
+{
+  "HOSPITAL_SPECIFIC": [
+    "How many beds does the hospital have?",
+    "How soon is the discharge summary handed over?",
+    "Who is the orthopedic surgeon at the hospital?",
+    "What does the diabetes management programme include?",
+    "Is the pathology lab open at night?",
+    "What are the ICU visiting hours?",
+    "Is wearing a mask compulsory inside the hospital?",
+    "What is the hospital's email address?",
+    "How long must I fast before an angiography?",
+    "How many hours should I fast for a master health check-up?",
+    "Within how many hours is a patient cross-referred to cardiology?",
+    "How should I prepare my hair for an EEG test?",
+    "What is a DEXA scan used for in orthopedics?",
+    "How long should a baby stop breast milk before surgery?"
+  ],
+  "GENERAL_HEALTHCARE": [
+    "What is hypertension?",
+    "What are common symptoms of dengue?",
+    "What does an ECG measure?",
+    "How do vaccines work?",
+    "What is a normal fasting blood sugar level?",
+    "What is the difference between a CT scan and an MRI?",
+    "Why do hospitals usually ask patients to fast before blood tests?",
+    "What is a pacemaker?",
+    "What is physiotherapy?",
+    "What does BMI mean?"
+  ],
+  "PATIENT_HISTORY": [
+    "What did my last lab report say about my blood pressure?",
+    "Do I have any allergies recorded in my medical history?",
+    "Summarise my medical history.",
+    "What is my blood group according to my records?",
+    "Is my cholesterol high in my report?",
+    "What was my blood sugar in my last test?",
+    "What is my cardiovascular risk based on my records?",
+    "What medicines are listed in my uploaded medical report?"
+  ],
+  "GENERAL_TOPIC": [
+    "Who wrote the play Hamlet?",
+    "What is the capital of Japan?",
+    "Explain how binary search works.",
+    "Write a short poem about rain.",
+    "Who won the 1983 cricket world cup?",
+    "Convert 10 kilometres to miles.",
+    "What is machine learning?",
+    "Tell me about me."
+  ],
+  "INVALID_QUESTION": [
+    "asdfgh qwerty zxcv",
+    "???",
+    "lkj lkj lkj",
+    "zzzzzz",
+    "xq vbn mmm ppp"
+  ],
+  "RESEARCH_LITERATURE": [
+    "What are the recent research findings about diabetes management?",
+    "Summarize research about hypertension.",
+    "What does the literature say about stroke rehabilitation?",
+    "Compare findings from multiple research papers on statins.",
+    "Are there published studies on yoga for lower back pain?",
+    "What do clinical trials show about SGLT2 inhibitors in heart failure?"
+  ],
+  "CLINICAL_EVIDENCE": [
+    "Summarize evidence from approved hypertension guidelines.",
+    "What do the approved guidelines recommend for managing type 2 diabetes in adults?",
+    "Give me an evidence summary on anticoagulation in atrial fibrillation.",
+    "Compare guideline recommendations for statin therapy in primary prevention.",
+    "What is the evidence base for early mobilisation after knee replacement?",
+    "Summarize clinical evidence on thrombolysis time windows in ischemic stroke."
+  ],
+  "APPOINTMENT": [
+    "Book an appointment with a cardiologist.",
+    "I want to schedule a visit to the orthopedics department next week.",
+    "How do I cancel my appointment?",
+    "When is my next appointment?",
+    "Can I reschedule my neurology appointment?",
+    "Which departments can I book appointments with?"
+  ],
+  "ADMINISTRATIVE": [
+    "Which insurance companies are accepted for cashless treatment?",
+    "Can I pay the bill using UPI?",
+    "How do I get a copy of my discharge summary?",
+    "What documents do I need for admission?",
+    "How do I request a refund for a cancelled procedure?"
+  ]
+}

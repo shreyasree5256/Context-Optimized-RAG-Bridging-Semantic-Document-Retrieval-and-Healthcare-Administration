@@ -1,0 +1,17 @@
+/* Sunrise FX: subtle motion layer (fade-in, smooth scroll, count-up). */
+
+/* Hide until fx.js has set initial states (avoids a flash); failsafe reveals anyway. */
+html.fx-js:not(.fx-ready) body { opacity: 0; animation: fx-failsafe 0s linear 1.2s forwards; }
+@keyframes fx-failsafe { to { opacity: 1; } }
+
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Gentle interaction feedback */
+button, .btn, input[type=submit], a { transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.card, .panel { transition: box-shadow .2s ease; }
+.card:hover, .panel:hover { box-shadow: 0 4px 12px rgba(16, 24, 40, .10) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    html.fx-js:not(.fx-ready) body { opacity: 1; animation: none; }
+}

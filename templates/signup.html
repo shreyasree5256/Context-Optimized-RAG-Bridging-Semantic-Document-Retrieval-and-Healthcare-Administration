@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Account</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url("/static/bg.jpg");
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column; 
+            align-items: flex-start; 
+            padding-left: 100px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: left;
+            letter-spacing: -1.5px;
+            
+            background: linear-gradient(90deg, #06171d 0%, #4f67b7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-top: 60px; 
+            margin-bottom: 40px;
+            width: fit-content;
+            
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background: #1f6f8b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #15576e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(31, 111, 139, 0.3);
+        }
+
+        .link {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #4f67b7;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #d93025;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin: 4px 2px 0;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 16px; align-items: stretch; height: auto; min-height: 100vh; }
+            h1 { font-size: 1.8rem; margin-top: 20px; margin-bottom: 20px; }
+            .container { width: 100%; padding: 24px; }
+        }
+    </style>
+{% include "_fx.html" %}
+</head>
+<body>
+
+    <h1>Sunrise Hospital AI Assistant</h1>
+
+    <div class="container">
+        <h2>Create Account</h2>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="text" name="fullname" placeholder="Full Name" maxlength="100" autocomplete="name" required>
+            <input type="text" name="mobile" placeholder="Mobile Number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+            <input type="text" name="username" placeholder="Username" pattern="[a-z0-9][a-z0-9_.\-]{2,31}" maxlength="32" autocomplete="username" autocapitalize="none" required>
+            <p class="hint">3-32 characters: lowercase letters, digits, dot, underscore or hyphen.</p>
+            <input type="password" name="password" placeholder="Password (at least 8 characters)" minlength="8" maxlength="128" autocomplete="new-password" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="link">
+            <p>Already have an account? <a href="/">Login</a></p>
+        </div>
+
+        {% if error %}
+        <p class="error" role="alert">{{error}}</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

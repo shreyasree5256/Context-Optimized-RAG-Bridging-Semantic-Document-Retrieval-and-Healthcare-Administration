@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hospital Knowledge Assistant</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f8fb;
+            overflow: hidden; 
+        }
+
+        
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #4f67b7;
+            color: white;
+            padding: 12px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-links a, .logout a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout a {
+            background: #144d5e;
+            padding: 6px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .logout a:hover {
+            background: #0f3c4a;
+        }
+
+        
+        .header {
+            background: #4f67b7;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .header h1 { margin: 5px 0; font-size: 24px; }
+        .header p { margin: 5px 0; opacity: 0.9; }
+
+        
+        .container {
+            display: flex;
+            height: calc(100vh - 140px); 
+        }
+
+        
+        .sidebar {
+            width: 25%;
+            background: #e7f1ff;
+            padding: 20px;
+            border-right: 2px solid #d0e3ff;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 { color: #0b5ed7; margin-top: 20px; }
+        .sidebar h3:first-child { margin-top: 0; }
+        .sidebar ul { padding-left: 20px; }
+        .sidebar li { margin-bottom: 12px; }
+        .sidebar a { text-decoration: none; color: #0b5ed7; font-weight: 500; }
+
+        
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 40px;
+            background: white;
+        }
+
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .answer {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            border-left: 6px solid;
+        }
+
+        
+.answer.success { 
+    background: #e8f5e9; 
+    color: #2e7d32; 
+    border-left: 6px solid #4caf50; 
+}
+
+
+.answer.error { 
+    background: #ffebee; 
+    color: #c62828; 
+    border-left: 6px solid #ef5350; 
+}
+
+
+.answer.info { 
+    background: #e3f2fd; 
+    color: #1565c0; 
+    border-left: 6px solid #2196f3; 
+}
+
+.answer-content {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+/* Entity highlights (medical_highlighting.py). Clinical categories get a
+   pastel background with their own dark text colour and underline, so they
+   stay readable on the green, red and blue answer bubbles; names, places,
+   dates and contact details stay subtle (bubble text colour, light underline). */
+.answer-content mark.medical-highlight,
+.highlight-legend .medical-highlight {
+    border-radius: 3px;
+    padding: 0 3px;
+    border-bottom: 2px solid transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.answer-content mark.medical-highlight[title] { cursor: help; }
+.medical-highlight.medical-highlight--drug {
+    background: #ede4ff; color: #4c1d95; border-bottom-color: #7c3aed;
+}
+.medical-highlight.medical-highlight--disease {
+    background: #ffe2c6; color: #7c2d12; border-bottom-color: #ea580c;
+}
+.medical-highlight.medical-highlight--symptom {
+    background: #fbd5e8; color: #831843; border-bottom-color: #db2777;
+}
+.medical-highlight.medical-highlight--procedure {
+    background: #ccefe8; color: #134e4a; border-bottom-color: #0d9488;
+}
+.medical-highlight.medical-highlight--test {
+    background: #dfe3ff; color: #312e81; border-bottom-color: #4f46e5;
+}
+.medical-highlight.medical-highlight--body_part {
+    background: #f1e4d3; color: #5b3a1a; border-bottom-color: #a16207;
+}
+.medical-highlight.medical-highlight--dosage {
+    background: #ffffff; color: #1f2937; border: 1px solid #94a3b8;
+    border-bottom: 2px solid #475569; font-variant-numeric: tabular-nums;
+}
+.medical-highlight.medical-highlight--person {
+    background: #d8f1fb; color: #0c4a6e; border-bottom-color: #0284c7;
+}
+.medical-highlight.medical-highlight--patient_id {
+    background: #fff0a8; color: #5c4400; border-bottom-color: #c99a00; font-weight: 600;
+}
+.medical-highlight.medical-highlight--organization {
+    background: rgba(0, 0, 0, .06); color: inherit; border-bottom: 1px dotted rgba(0, 0, 0, .45);
+}
+.medical-highlight.medical-highlight--location {
+    background: rgba(0, 0, 0, .06); color: inherit; border-bottom: 1px dashed rgba(0, 0, 0, .45);
+}
+.medical-highlight.medical-highlight--date_time {
+    background: rgba(255, 255, 255, .7); color: inherit; border-bottom: 1px solid rgba(0, 0, 0, .3);
+}
+.medical-highlight.medical-highlight--contact {
+    background: transparent; color: inherit; border-bottom: 2px dotted currentColor;
+}
+.highlight-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin: -6px 0 12px;
+    color: #556579;
+    font-size: 12px;
+}
+.highlight-legend .medical-highlight { font-size: 12px; color: #1f2937; cursor: help; }
+.highlight-legend .medical-highlight.medical-highlight--drug { color: #4c1d95; }
+.highlight-legend .medical-highlight.medical-highlight--disease { color: #7c2d12; }
+.highlight-legend .medical-highlight.medical-highlight--symptom { color: #831843; }
+.highlight-legend .medical-highlight.medical-highlight--procedure { color: #134e4a; }
+.highlight-legend .medical-highlight.medical-highlight--test { color: #312e81; }
+.highlight-legend .medical-highlight.medical-highlight--body_part { color: #5b3a1a; }
+.highlight-legend .medical-highlight.medical-highlight--person { color: #0c4a6e; }
+.highlight-legend .medical-highlight.medical-highlight--patient_id { color: #5c4400; }
+.highlight-legend-group { font-weight: bold; margin-left: 4px; }
+
+.answer-content > :first-child { margin-top: 0; }
+.answer-content > :last-child { margin-bottom: 0; }
+.answer-content h1, .answer-content h2, .answer-content h3,
+.answer-content h4, .answer-content h5, .answer-content h6 {
+    margin: 16px 0 8px;
+    color: inherit;
+}
+.answer-content p, .answer-content ul, .answer-content ol { margin: 8px 0; }
+.answer-content ul, .answer-content ol { padding-left: 24px; }
+.answer-content li { margin: 4px 0; }
+.answer-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: rgba(255,255,255,.55);
+}
+.answer-content th, .answer-content td {
+    padding: 8px;
+    border: 1px solid #cbd8e8;
+    text-align: left;
+    vertical-align: top;
+}
+.answer-content pre {
+    overflow-x: auto;
+    padding: 12px;
+    border-radius: 6px;
+    background: rgba(0,0,0,.06);
+}
+.answer-content code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(0,0,0,.06);
+}
+.answer-content pre code { padding: 0; background: transparent; }
+.answer-content blockquote {
+    margin: 10px 0;
+    padding-left: 12px;
+    border-left: 3px solid #9ab0ce;
+}
+
+        
+        .input-area {
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .question-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ask-btn {
+            padding: 12px 25px;
+            background: #0b5ed7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .clear-btn {
+            padding: 12px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .ask-btn:hover { background: #084298; }
+        .clear-btn:hover { background: #b02a37; }
+
+        .section-box {
+            background: #eef5ff;
+            border-left: 6px solid #0b5ed7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .attachment-panel {
+            margin: 0 0 12px;
+            padding: 12px;
+            border: 1px solid #dce5f1;
+            border-radius: 8px;
+            background: #f8fbff;
+        }
+
+        .attachment-actions, .file-item, .source-list {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .attachment-actions { flex-wrap: wrap; }
+
+        .attach-btn, .upload-btn, .remove-file-btn, .pending-remove-btn {
+            padding: 8px 12px;
+            border: 1px solid #c9d8ee;
+            border-radius: 6px;
+            background: #fff;
+            color: #174e91;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .upload-btn {
+            border-color: #0b5ed7;
+            background: #0b5ed7;
+            color: #fff;
+        }
+
+        .attach-btn:hover, .remove-file-btn:hover, .pending-remove-btn:hover { background: #edf4ff; }
+        .upload-btn:hover { background: #084298; }
+        .upload-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+        .upload-help, .upload-status {
+            margin: 8px 0 0;
+            color: #556579;
+            font-size: 13px;
+        }
+
+        .upload-status.error { color: #b42318; }
+        .upload-status.success { color: #24733b; }
+
+        .file-list {
+            display: grid;
+            gap: 8px;
+            margin: 10px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .file-item {
+            min-width: 0;
+            padding: 8px;
+            border: 1px solid #e0e8f2;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .file-preview {
+            width: 52px;
+            height: 52px;
+            flex: 0 0 52px;
+            border-radius: 5px;
+            object-fit: cover;
+            background: #eef2f8;
+        }
+
+        .file-details { flex: 1; min-width: 0; }
+        .file-name { overflow-wrap: anywhere; font-weight: 600; color: #29384a; }
+        .file-state { color: #66758a; font-size: 12px; }
+        .file-state.ready { color: #24733b; }
+        .file-state.failed { color: #b42318; }
+        .remove-file-btn, .pending-remove-btn { padding: 6px 9px; color: #a12622; }
+
+        .source-list {
+            flex-wrap: wrap;
+            margin-top: 12px;
+            color: #42526a;
+            font-size: 13px;
+        }
+
+        .source-list strong { color: #234b80; }
+        .source-chip {
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: #edf4ff;
+            overflow-wrap: anywhere;
+        }
+
+        /* Chat History Sidebar */
+        .conversation-panel { margin-bottom: 18px; }
+        .conversation-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+        .conversation-header h3 { margin: 0; }
+        .new-chat-btn { background: #0b5ed7; color: #fff !important; padding: 6px 12px; border-radius: 6px; font-size: 14px; white-space: nowrap; }
+        .new-chat-btn:hover, .new-chat-btn:focus-visible { background: #084298; }
+        .conversation-list { list-style: none; padding: 0 !important; margin: 0; max-height: 38vh; overflow-y: auto; }
+        .conversation-list li { margin-bottom: 6px !important; }
+        .conversation-item { display: block; padding: 8px 10px; border-radius: 6px; border: 1px solid transparent; background: #f5f9ff; }
+        .conversation-item:hover, .conversation-item:focus-visible { border-color: #9ec5fe; background: #fff; outline: none; }
+        .conversation-item.active { background: #fff; border-color: #0b5ed7; box-shadow: inset 3px 0 0 #0b5ed7; }
+        .conversation-title { display: block; color: #1f2d3d; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .conversation-meta { display: block; color: #5c6b7a; font-size: 12px; font-weight: 400; margin-top: 2px; }
+        .conversation-empty { color: #5c6b7a; font-size: 14px; margin: 0; }
+        .conversation-new-note { color: #5c6b7a; font-size: 14px; }
+
+        /* Clickable citations */
+        .citation-link {
+            display: inline-flex; align-items: center; gap: 5px; margin: 0 2px; padding: 1px 8px 1px 2px;
+            border: 1px solid #9ec5fe; border-radius: 12px; background: #edf4ff; color: #0b4fb3;
+            font: inherit; font-size: 13px; line-height: 1.6; cursor: pointer; vertical-align: baseline;
+        }
+        .citation-link:hover, .citation-link:focus-visible { background: #dbe9ff; border-color: #0b5ed7; outline: none; }
+        .citation-link:focus-visible { box-shadow: 0 0 0 3px rgba(11, 94, 215, .25); }
+        .citation-number {
+            display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+            border-radius: 9px; background: #0b5ed7; color: #fff; font-size: 11px; font-weight: 700;
+        }
+        .citation-unlinked { color: #5c6b7a; font-size: 13px; }
+        button.source-chip { border: 1px solid #c9d8ee; font: inherit; font-size: 13px; color: #234b80; cursor: pointer; }
+        button.source-chip:hover, button.source-chip:focus-visible { background: #dbe9ff; border-color: #0b5ed7; outline: none; }
+
+        /* Right-side panel (citations + file preview) */
+        .side-panel-backdrop { position: fixed; inset: 0; background: rgba(15, 30, 50, .25); z-index: 40; }
+        .side-panel {
+            position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); z-index: 50;
+            display: flex; flex-direction: column; background: #fff; box-shadow: -8px 0 24px rgba(15, 30, 50, .18);
+            border-left: 1px solid #d0e3ff;
+        }
+        .side-panel[hidden], .side-panel-backdrop[hidden] { display: none; }
+        .side-panel-header { display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #e3ebf6; background: #f5f9ff; }
+        .side-panel-kicker { margin: 0; color: #5c6b7a; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+        .side-panel-header h2 { margin: 2px 0 0; font-size: 18px; color: #1f2d3d; overflow-wrap: anywhere; }
+        .side-panel-sub { margin: 4px 0 0; color: #42526a; font-size: 13px; }
+        .side-panel-close { flex: 0 0 auto; width: 36px; height: 36px; border: 1px solid #c9d8ee; border-radius: 8px; background: #fff; font-size: 22px; line-height: 1; cursor: pointer; color: #234b80; }
+        .side-panel-close:hover, .side-panel-close:focus-visible { background: #edf4ff; outline: none; }
+        .side-panel-body { flex: 1; overflow-y: auto; padding: 16px 20px 28px; }
+        .panel-section { margin-bottom: 18px; }
+        .panel-section h3 { margin: 0 0 8px; font-size: 14px; color: #0b5ed7; }
+        .panel-text { white-space: pre-wrap; font-size: 14px; line-height: 1.55; color: #29384a; background: #fbfcfe; border: 1px solid #e3ebf6; border-radius: 6px; padding: 10px 12px; max-height: 340px; overflow-y: auto; }
+        .panel-text mark.passage-mark { background: #fff3bf; color: inherit; padding: 0; }
+        .panel-text mark.support-mark { background: #ffd43b; color: inherit; padding: 0; font-weight: 600; outline: 1px solid #e6b800; }
+        .panel-claims { margin: 0; padding-left: 18px; font-size: 14px; color: #29384a; }
+        .panel-note { margin: 0 0 8px; padding: 8px 10px; border-radius: 6px; background: #fff8e6; color: #7a5300; font-size: 13px; }
+        .panel-error { margin: 0; padding: 10px 12px; border-radius: 6px; background: #fdecea; color: #b42318; font-size: 14px; }
+        .panel-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #5c6b7a; margin: 0 0 6px; }
+        .panel-legend mark { padding: 0 4px; border-radius: 3px; color: inherit; }
+        .panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .panel-btn { display: inline-block; padding: 8px 12px; border: 1px solid #c9d8ee; border-radius: 6px; background: #fff; color: #174e91; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+        .panel-btn:hover, .panel-btn:focus-visible { background: #edf4ff; outline: none; }
+        .panel-frame { width: 100%; height: 62vh; border: 1px solid #d0e3ff; border-radius: 6px; margin-top: 10px; background: #f1f4f9; }
+        .panel-image { max-width: 100%; border: 1px solid #d0e3ff; border-radius: 6px; margin-top: 10px; }
+        .panel-frame-note { margin-top: 10px; }
+        .panel-frame-note-text { margin: 0 0 8px; }
+        .panel-loading { display: flex; align-items: center; gap: 10px; color: #42526a; font-size: 14px; }
+
+        /* Uploaded files */
+        #uploaded-files { max-height: 260px; overflow-y: auto; }
+        .file-meta { color: #5c6b7a; font-size: 12px; margin-top: 2px; }
+        .file-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .file-action-btn { padding: 6px 9px; border: 1px solid #c9d8ee; border-radius: 6px; background: #fff; color: #174e91; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .file-action-btn:hover, .file-action-btn:focus-visible { background: #edf4ff; outline: none; }
+        .file-action-btn.danger { color: #a12622; }
+        .uploaded-files-title { margin: 12px 0 0; font-size: 14px; color: #234b80; }
+
+        /* Chat loading indicator */
+        .pending-question { margin-bottom: 8px; font-size: 15px; color: #333; }
+        .answer.typing { border-left-color: #0b5ed7; background: #f5f9ff; }
+        .typing-row { display: flex; align-items: center; gap: 12px; margin-top: 6px; color: #234b80; font-size: 15px; }
+        .typing-dots { display: inline-flex; gap: 4px; }
+        .typing-dots span { width: 8px; height: 8px; border-radius: 50%; background: #0b5ed7; opacity: .3; animation: typing-bounce 1.2s infinite ease-in-out; }
+        .typing-dots span:nth-child(2) { animation-delay: .15s; }
+        .typing-dots span:nth-child(3) { animation-delay: .3s; }
+        @keyframes typing-bounce { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+        .spinner { width: 16px; height: 16px; border: 2px solid #c9d8ee; border-top-color: #0b5ed7; border-radius: 50%; animation: spin .8s linear infinite; flex: 0 0 auto; }
+        .spinner[hidden] { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .stage-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; color: #5c6b7a; }
+        .stage-list li::before { content: "\2713  "; color: #24733b; font-weight: 700; }
+        .ask-btn:disabled { opacity: .6; cursor: not-allowed; }
+        @media (prefers-reduced-motion: reduce) {
+            .typing-dots span, .spinner { animation-duration: 2.4s; }
+        }
+
+        @media (max-width: 760px) {
+            body { overflow: auto; }
+            .container { height: auto; min-height: calc(100vh - 140px); flex-direction: column; }
+            .sidebar { width: auto; max-height: 220px; border-right: 0; border-bottom: 2px solid #d0e3ff; }
+            .main { min-height: 70vh; padding: 16px; }
+            .header h1 { font-size: 20px; }
+            .button-group { gap: 8px; align-items: stretch; flex-wrap: wrap; }
+            .button-group > * { flex: 1; }
+            .ask-btn, .clear-btn { width: 100%; }
+        }
+    </style>
+{% include "_fx.html" %}
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="nav-links">
+        <a href="/dashboard">🡨 Dashboard</a>
+    </div>
+    <div class="logout">
+        <form method="POST" action="/logout" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" style="color: white; background: #144d5e; border: 0; padding: 8px 15px; border-radius: 5px; font-size: 16px; font-family: inherit; cursor: pointer;">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="header">
+    <h1>🏥 Sunrise Hospital Knowledge Assistant</h1>
+    <p>Ask about our departments, treatments and services, or any other topic</p>
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+        <nav class="conversation-panel" aria-label="Your conversations">
+            <div class="conversation-header">
+                <h3>Your Conversations</h3>
+                <a class="new-chat-btn" href="/chat?new=1">+ New chat</a>
+            </div>
+            {% if conversations %}
+                <ul class="conversation-list">
+                    {% for conv in conversations %}
+                        <li>
+                            <a href="/chat?c={{ conv.id }}"
+                               class="conversation-item{% if conv.id == active_conversation_id and not section_content %} active{% endif %}"
+                               {% if conv.id == active_conversation_id and not section_content %}aria-current="page"{% endif %}
+                               title="{{ conv.title }}">
+                                <span class="conversation-title">{{ conv.title }}</span>
+                                <span class="conversation-meta">{{ conv.updated_at | conversation_time }} · {{ conv.messages }} message{{ "" if conv.messages == 1 else "s" }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="conversation-empty">No conversations yet. Ask a question to start one.</p>
+            {% endif %}
+        </nav>
+
+        <hr>
+
+        <h3>Hospital Information</h3>
+        <ul>
+            <li><a href="/chat?section=policies">Hospital Policies</a></li>
+            <li><a href="/chat?section=doctors">Departments & Doctors</a></li>
+            <li><a href="/chat?section=treatments">Treatment Information</a></li>
+            <li><a href="/chat?section=visiting">Visiting Hours</a></li>
+            <li><a href="/chat?section=billing">Billing & Insurance</a></li>
+            <li><a href="/chat?section=guidelines">Patient Guidelines</a></li>
+            <li><a href="/chat?section=emergency">Emergency Services</a></li>
+        </ul>
+
+        <hr>
+
+        <h3>Contact Hospital</h3>
+        <p>
+            📞 Phone: <a href="tel:+919652148690">+91 96521 48690</a><br><br>
+            🚨 Emergency: <a href="tel:112">112</a><br><br>
+            📧 Email: support@sunrisehospital.com<br><br>
+            🏥 Address: Hyderabad, Telangana
+        </p>
+    </div>
+
+    <div class="main">
+        {% if section_content %}
+            <a href="/chat">
+                <button class="ask-btn" style="margin-bottom:10px;">⬅ Back to Chat</button>
+            </a>
+            <div class="section-box">
+                <pre style="white-space:pre-wrap;font-family:Arial;">{{section_content}}</pre>
+            </div>
+        {% else %}
+
+            <div class="chat-history" id="chat-history">
+                <h3 style="color: #4f67b7;">{{ active_conversation.title if active_conversation else "New conversation" }}</h3>
+                {% if not chat_history %}
+                    <p class="conversation-new-note">Ask a question below to start a new conversation. Earlier conversations are listed on the left.</p>
+                {% endif %}
+                {% if chat_history %}
+                    <div class="highlight-legend" aria-label="Highlight colours (hover a highlight for its category)">
+                        <span class="highlight-legend-group">Clinical:</span>
+                        <span class="medical-highlight medical-highlight--drug" title="Drug / medication" tabindex="0">Drug</span>
+                        <span class="medical-highlight medical-highlight--disease" title="Disease / condition" tabindex="0">Disease</span>
+                        <span class="medical-highlight medical-highlight--symptom" title="Symptom / sign" tabindex="0">Symptom</span>
+                        <span class="medical-highlight medical-highlight--procedure" title="Procedure / treatment" tabindex="0">Procedure</span>
+                        <span class="medical-highlight medical-highlight--test" title="Medical test / investigation" tabindex="0">Test</span>
+                        <span class="medical-highlight medical-highlight--body_part" title="Body part" tabindex="0">Body part</span>
+                        <span class="medical-highlight medical-highlight--dosage" title="Dose / measurement" tabindex="0">Dose</span>
+                        <span class="highlight-legend-group">Details:</span>
+                        <span class="medical-highlight medical-highlight--person" title="Person" tabindex="0">Person</span>
+                        <span class="medical-highlight medical-highlight--patient_id" title="Patient ID / token / age" tabindex="0">Patient ID</span>
+                        <span class="medical-highlight medical-highlight--organization" title="Organisation" tabindex="0">Organisation</span>
+                        <span class="medical-highlight medical-highlight--location" title="Location" tabindex="0">Place</span>
+                        <span class="medical-highlight medical-highlight--date_time" title="Date / time" tabindex="0">Date / time</span>
+                        <span class="medical-highlight medical-highlight--contact" title="Contact detail" tabindex="0">Contact</span>
+                    </div>
+                {% endif %}
+                {% for chat in chat_history %}
+                    <div style="margin-bottom: 8px; font-size: 15px; color: #333;" id="message-{{ chat.id }}">
+                        <b>User:</b> {{chat.question}}
+                    </div>
+                    <div class="answer {{ chat.type if chat.type else 'success' }}">
+                        <b>Assistant:</b>
+                        <div class="answer-content">{{ chat | render_chat_answer }}</div>
+                        {% if chat.source_label or chat.sources %}
+                            <div class="source-list">
+                                <strong>{{ chat.source_label or "Hospital document answer" }}</strong>
+                                {% for source in chat.sources %}
+                                    {% if source.citation_index is not none %}
+                                        <button type="button" class="source-chip citation-link-chip"
+                                                data-message-id="{{ chat.id }}" data-citation-index="{{ source.citation_index }}"
+                                                aria-label="View source {{ source.name }}{% if source.page %} page {{ source.page }}{% endif %}">
+                                            📄 {{ source.name }}{% if source.page %} · page {{ source.page }}{% endif %}
+                                        </button>
+                                    {% else %}
+                                        <span class="source-chip">
+                                            {{ source.name }}{% if source.page %} · page {{ source.page }}{% endif %}
+                                        </span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <hr style="border:0; border-top: 1px solid #eee; margin: 15px 0;">
+                {% endfor %}
+            </div>
+
+            <div class="input-area">
+                <form method="POST" id="chat-form" action="/chat">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="conversation_id" value="{{ active_conversation_id or '' }}">
+                    {% if error %}
+                        <p class="upload-status error">{{ error }}</p>
+                    {% endif %}
+                    <textarea 
+                        name="question"
+                        class="question-box"
+                        placeholder="Example: What are the visiting hours for the ICU?"
+                        rows="2"
+                        required
+                    ></textarea>
+
+                    <div class="attachment-panel">
+                        <div class="attachment-actions">
+                            <button type="button" class="attach-btn" id="choose-documents">📎 Add documents</button>
+                            <button type="button" class="attach-btn" id="choose-images">🖼 Add images</button>
+                            <button type="button" class="upload-btn" id="upload-selected" disabled>Upload selected</button>
+                        </div>
+                        <input type="file" id="document-input" accept=".pdf,.docx,.txt,.csv" multiple hidden>
+                        <input type="file" id="image-input" accept=".jpg,.jpeg,.png,.webp" multiple hidden>
+                        <p class="upload-help">PDF, DOCX, TXT, CSV, JPG, PNG, or WEBP · Up to 15 MB each, 10 files per upload. Ready files can be used as private sources in your chat.</p>
+                        <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+                        <progress id="upload-progress" max="100" value="0" hidden style="width:100%;"></progress>
+                        <ul id="pending-files" class="file-list" aria-label="Files selected for upload"></ul>
+                        <h4 class="uploaded-files-title" id="uploaded-files-title" hidden>📁 Your uploaded files</h4>
+                        <ul id="uploaded-files" class="file-list" aria-labelledby="uploaded-files-title"></ul>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="ask-btn">Ask Assistant</button>
+                        <button type="button" class="clear-btn" id="clear-chat">🗑️ Clear Chat History</button>
+                    </div>
+                </form>
+            </div>
+
+        {% endif %}
+    </div>
+</div>
+
+<div class="side-panel-backdrop" id="side-panel-backdrop" hidden></div>
+<aside class="side-panel" id="side-panel" role="dialog" aria-modal="true" aria-labelledby="side-panel-title" hidden>
+    <div class="side-panel-header">
+        <div>
+            <p class="side-panel-kicker" id="side-panel-kicker">Source</p>
+            <h2 id="side-panel-title">Source</h2>
+            <p class="side-panel-sub" id="side-panel-sub"></p>
+        </div>
+        <button type="button" class="side-panel-close" id="side-panel-close" aria-label="Close panel">&times;</button>
+    </div>
+    <div class="side-panel-body" id="side-panel-body" aria-live="polite"></div>
+</aside>
+
+<script>
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+    const MAX_FILE_SIZE = 15 * 1024 * 1024;
+    const pendingFiles = [];
+    let uploadInProgress = false;
+    const uploadStatus = document.getElementById('upload-status');
+    const uploadProgress = document.getElementById('upload-progress');
+    const uploadButton = document.getElementById('upload-selected');
+    const pendingList = document.getElementById('pending-files');
+    const uploadedList = document.getElementById('uploaded-files');
+
+    window.onload = function() {
+        const chatHistory = document.getElementById('chat-history');
+        if (chatHistory) {
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+    };
+
+    const chatForm = document.getElementById('chat-form');
+    if (chatForm) {
+        const questionField = chatForm.querySelector('textarea[name="question"]');
+        const conversationId = chatForm.querySelector('input[name="conversation_id"]').value;
+        const submitButton = chatForm.querySelector('button[type="submit"]');
+        let submissionInProgress = false;
+
+        questionField.addEventListener('keydown', function(event) {
+            if (event.key !== 'Enter' || event.shiftKey) return;
+            event.preventDefault();
+            if (submissionInProgress || submitButton.disabled) return;
+            chatForm.requestSubmit(submitButton);
+        });
+
+        const ASK_TIMEOUT_MS = 160000;
+        const chatHistoryBox = document.getElementById('chat-history');
+
+        function showPendingExchange(question) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'pending-exchange';
+            const user = document.createElement('div');
+            user.className = 'pending-question';
+            const userLabel = document.createElement('b');
+            userLabel.textContent = 'User: ';
+            user.append(userLabel, document.createTextNode(question));
+            const reply = document.createElement('div');
+            reply.className = 'answer typing';
+            reply.setAttribute('role', 'status');
+            reply.setAttribute('aria-live', 'polite');
+            const replyLabel = document.createElement('b');
+            replyLabel.textContent = 'Assistant:';
+            const row = document.createElement('div');
+            row.className = 'typing-row';
+            const dots = document.createElement('span');
+            dots.className = 'typing-dots';
+            dots.setAttribute('aria-hidden', 'true');
+            dots.append(document.createElement('span'), document.createElement('span'), document.createElement('span'));
+            const spinner = document.createElement('span');
+            spinner.className = 'spinner';
+            spinner.hidden = true;
+            spinner.setAttribute('aria-hidden', 'true');
+            const stageText = document.createElement('span');
+            stageText.className = 'stage-text';
+            stageText.textContent = 'Sending your question...';
+            row.append(dots, spinner, stageText);
+            const done = document.createElement('ul');
+            done.className = 'stage-list';
+            reply.append(replyLabel, row, done);
+            wrapper.append(user, reply);
+            if (chatHistoryBox) {
+                chatHistoryBox.appendChild(wrapper);
+                chatHistoryBox.scrollTop = chatHistoryBox.scrollHeight;
+            }
+            let current = null;
+            return {
+                stage(message, key) {
+                    if (current) {
+                        const item = document.createElement('li');
+                        item.textContent = current.replace(/\.\.\.$/, '');
+                        done.appendChild(item);
+                    }
+                    current = message;
+                    stageText.textContent = message;
+                    // Spinner while documents are searched and evidence is prepared.
+                    spinner.hidden = !(key === 'searching' || key === 'evidence');
+                },
+                fail(message) {
+                    reply.className = 'answer error';
+                    reply.removeAttribute('aria-live');
+                    reply.setAttribute('role', 'alert');
+                    row.replaceChildren(document.createTextNode(message));
+                    done.remove();
+                },
+                remove() { wrapper.remove(); }
+            };
+        }
+
+        function friendlyError(status, detail) {
+            if (detail) return detail;
+            if (status === 401) return 'Your session has ended. Please sign in again.';
+            if (status === 403) return 'Your session expired. Refresh the page and try again.';
+            if (status === 504) return 'The assistant took too long to respond. Please try again shortly.';
+            if (status === 503) return 'The AI service (Gemini, with Groq as fallback) is unavailable right now. Please try again in a minute.';
+            return 'The assistant could not answer this question. Please try again.';
+        }
+
+        async function askWithProgress(question, pending) {
+            const controller = new AbortController();
+            const timer = setTimeout(function() { controller.abort(); }, ASK_TIMEOUT_MS);
+            try {
+                const response = await fetch('/api/ask/stream', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'text/event-stream',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify({
+                        question: question,
+                        conversation_id: conversationId ? Number(conversationId) : null
+                    }),
+                    signal: controller.signal
+                });
+                if (!response.ok || !response.body) {
+                    let detail = '';
+                    try { detail = (await response.json()).detail || ''; } catch (ignored) {}
+                    if (Array.isArray(detail)) detail = 'Please enter a question of up to 2,000 characters.';
+                    throw new Error(friendlyError(response.status, detail));
+                }
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+                while (true) {
+                    const chunk = await reader.read();
+                    if (chunk.done) break;
+                    buffer += decoder.decode(chunk.value, { stream: true });
+                    let boundary;
+                    while ((boundary = buffer.indexOf('\n\n')) >= 0) {
+                        const raw = buffer.slice(0, boundary);
+                        buffer = buffer.slice(boundary + 2);
+                        let eventName = 'message';
+                        let dataText = '';
+                        raw.split('\n').forEach(function(line) {
+                            if (line.startsWith('event:')) eventName = line.slice(6).trim();
+                            else if (line.startsWith('data:')) dataText += line.slice(5).trim();
+                        });
+                        let data = {};
+                        try { data = dataText ? JSON.parse(dataText) : {}; } catch (ignored) {}
+                        if (eventName === 'stage') pending.stage(data.message, data.stage);
+                        else if (eventName === 'result') return data;
+                        else if (eventName === 'error') throw new Error(friendlyError(data.status, data.detail));
+                    }
+                }
+                throw new Error('The connection closed before the answer arrived. Please try again.');
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    throw new Error('The request timed out. Gemini and Groq may be busy; please try again shortly.');
+                }
+                if (error instanceof TypeError) {
+                    throw new Error('Could not reach the server. Check your connection and try again.');
+                }
+                throw error;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        chatForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const question = questionField.value.trim();
+            if (!question || submissionInProgress) return;
+
+            submissionInProgress = true;
+            submitButton.disabled = true;
+            questionField.readOnly = true;
+            setUploadMessage('', '');
+            const pending = showPendingExchange(question);
+            try {
+                const data = await askWithProgress(question, pending);
+                pending.stage('Answer ready. Loading...', 'done');
+                questionField.value = '';
+                // Open the conversation the answer was saved in (a new one for a new chat).
+                const target = new URL((data.conversation_id
+                    ? '/chat?c=' + encodeURIComponent(data.conversation_id)
+                    : '/chat') + (data.message_id ? '#message-' + data.message_id : ''), window.location.href);
+                if (target.pathname === window.location.pathname && target.search === window.location.search) {
+                    // Same conversation page: a hash-only change would not reload, so force it.
+                    history.replaceState(null, '', target.href);
+                    window.location.reload();
+                } else {
+                    window.location.assign(target.href);
+                }
+            } catch (error) {
+                pending.fail(error.message);
+                setUploadMessage(error.message, 'error');
+                submissionInProgress = false;
+                submitButton.disabled = false;
+                questionField.readOnly = false;
+                questionField.focus();
+            }
+        });
+    }
+
+    // Browsers report an unreachable server as a bare "Failed to fetch" TypeError.
+    function readableError(error, fallback) {
+        if (error instanceof TypeError) {
+            return 'Could not reach the server. Make sure the application is running, then refresh this page and try again.';
+        }
+        return (error && error.message) || fallback;
+    }
+
+    function setUploadMessage(message, type) {
+        if (!uploadStatus) return;
+        uploadStatus.textContent = message || '';
+        uploadStatus.className = 'upload-status' + (type ? ' ' + type : '');
+    }
+
+    function renderPendingFiles() {
+        if (!pendingList) return;
+        pendingList.replaceChildren();
+        pendingFiles.forEach(function(item, index) {
+            const row = document.createElement('li');
+            row.className = 'file-item';
+            if (item.previewUrl) {
+                const image = document.createElement('img');
+                image.className = 'file-preview';
+                image.src = item.previewUrl;
+                image.alt = 'Preview of ' + item.file.name;
+                row.appendChild(image);
+            } else {
+                const icon = document.createElement('span');
+                icon.className = 'file-preview';
+                icon.style.display = 'grid';
+                icon.style.placeItems = 'center';
+                icon.textContent = '📄';
+                row.appendChild(icon);
+            }
+
+            const details = document.createElement('div');
+            details.className = 'file-details';
+            const name = document.createElement('div');
+            name.className = 'file-name';
+            name.textContent = item.file.name;
+            const state = document.createElement('div');
+            state.className = 'file-state';
+            state.textContent = item.status || 'Ready to upload';
+            details.append(name, state);
+            row.appendChild(details);
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'pending-remove-btn';
+            remove.textContent = 'Remove';
+            remove.setAttribute('aria-label', 'Remove ' + item.file.name);
+            remove.disabled = item.status === 'Uploading' || item.status === 'Processing and indexing';
+            remove.addEventListener('click', function() {
+                if (remove.disabled) return;
+                if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+                pendingFiles.splice(index, 1);
+                renderPendingFiles();
+            });
+            row.appendChild(remove);
+            pendingList.appendChild(row);
+        });
+        uploadButton.disabled = uploadInProgress || pendingFiles.length === 0;
+    }
+
+    function addSelectedFiles(fileList) {
+        const supported = /\.(pdf|docx|txt|csv|jpg|jpeg|png|webp)$/i;
+        Array.from(fileList).forEach(function(file) {
+            if (pendingFiles.length >= 10) {
+                setUploadMessage('Upload no more than 10 files at a time.', 'error');
+                return;
+            }
+            if (!supported.test(file.name)) {
+                setUploadMessage(file.name + ': unsupported file type.', 'error');
+                return;
+            }
+            if (file.size === 0 || file.size > MAX_FILE_SIZE) {
+                setUploadMessage(file.name + ': choose a non-empty file no larger than 15 MB.', 'error');
+                return;
+            }
+            const isImage = /\.(jpg|jpeg|png|webp)$/i.test(file.name);
+            pendingFiles.push({
+                file: file,
+                previewUrl: isImage ? URL.createObjectURL(file) : '',
+                status: 'Ready to upload'
+            });
+        });
+        renderPendingFiles();
+        if (pendingFiles.length) setUploadMessage('Review the selected files, then upload them.', '');
+    }
+
+    function formatBytes(size) {
+        if (typeof size !== 'number') return 'size unknown';
+        if (size < 1024) return size + ' B';
+        if (size < 1024 * 1024) return (size / 1024).toFixed(1) + ' KB';
+        return (size / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function formatUploadDate(value) {
+        if (!value) return '';
+        const parsed = new Date(String(value).replace(' ', 'T') + 'Z');
+        return isNaN(parsed) ? String(value) : parsed.toLocaleString([], {
+            day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+    }
+
+    function fileActionButton(text, label, handler, extraClass) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'file-action-btn' + (extraClass ? ' ' + extraClass : '');
+        button.textContent = text;
+        button.setAttribute('aria-label', label);
+        button.addEventListener('click', handler);
+        return button;
+    }
+
+    function renderUploadedFiles(uploads) {
+        if (!uploadedList) return;
+        uploadedList.replaceChildren();
+        const title = document.getElementById('uploaded-files-title');
+        if (title) title.hidden = uploads.length === 0;
+        uploads.forEach(function(upload) {
+            const row = document.createElement('li');
+            row.className = 'file-item';
+            const icon = document.createElement('span');
+            icon.className = 'file-preview';
+            icon.style.display = 'grid';
+            icon.style.placeItems = 'center';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = /\.(jpg|jpeg|png|webp)$/i.test(upload.name) ? '🖼' : '📄';
+            row.appendChild(icon);
+
+            const details = document.createElement('div');
+            details.className = 'file-details';
+            const name = document.createElement('div');
+            name.className = 'file-name';
+            name.textContent = upload.name;
+            const meta = document.createElement('div');
+            meta.className = 'file-meta';
+            meta.textContent = [
+                String(upload.type || '').replace('.', '').toUpperCase() || 'FILE',
+                formatBytes(upload.size),
+                'Uploaded ' + formatUploadDate(upload.created_at)
+            ].join(' · ');
+            const state = document.createElement('div');
+            state.className = 'file-state ' + upload.status;
+            state.textContent = upload.status === 'ready' ? 'Ready for chat' :
+                (upload.status === 'processing' ? 'Processing' : 'Failed');
+            details.append(name, meta, state);
+            if (upload.error) {
+                const error = document.createElement('div');
+                error.className = 'file-state failed';
+                error.textContent = upload.error;
+                details.appendChild(error);
+            }
+            if (upload.removable === false) {
+                const note = document.createElement('div');
+                note.className = 'file-state';
+                note.textContent = 'Added by hospital';
+                details.appendChild(note);
+            }
+            row.appendChild(details);
+
+            const actions = document.createElement('div');
+            actions.className = 'file-actions';
+            if (upload.available !== false) {
+                actions.appendChild(fileActionButton('View', 'View ' + upload.name, function() {
+                    openFilePreview(upload);
+                }));
+                const download = document.createElement('a');
+                download.className = 'file-action-btn';
+                download.href = '/api/uploads/' + encodeURIComponent(upload.id) + '/file?download=1';
+                download.textContent = 'Download';
+                download.setAttribute('aria-label', 'Download ' + upload.name);
+                actions.appendChild(download);
+            }
+            if (upload.removable !== false) {
+                actions.appendChild(fileActionButton('Delete', 'Delete uploaded file ' + upload.name, function() {
+                    removeUploadedFile(upload);
+                }, 'danger'));
+            }
+            row.appendChild(actions);
+            uploadedList.appendChild(row);
+        });
+    }
+
+    async function refreshUploadedFiles() {
+        try {
+            const response = await fetch('/api/uploads');
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Could not load uploaded files.');
+            renderUploadedFiles(data.uploads || []);
+        } catch (error) {
+            setUploadMessage(readableError(error, 'Could not load uploaded files.'), 'error');
+        }
+    }
+
+    async function removeUploadedFile(upload) {
+        const confirmed = window.confirm(
+            'Delete "' + upload.name + '"?\n\nThe file and its searchable content will be ' +
+            'permanently removed, so the assistant can no longer use it. Your other files, ' +
+            'chats and appointments are not affected.'
+        );
+        if (!confirmed) return;
+        setUploadMessage('Deleting ' + upload.name + '...', '');
+        try {
+            const response = await fetch('/api/uploads/' + encodeURIComponent(upload.id), {
+                method: 'DELETE',
+                headers: { 'X-CSRF-Token': csrfToken }
+            });
+            let data = {};
+            try { data = await response.json(); } catch (ignored) {}
+            if (!response.ok) throw new Error(data.error || 'Could not delete the file. Please try again.');
+            setUploadMessage('"' + upload.name + '" was deleted and removed from search.', 'success');
+            await refreshUploadedFiles();
+        } catch (error) {
+            setUploadMessage(readableError(error, 'Could not delete the file. Please try again.'), 'error');
+        }
+    }
+
+    function uploadSelectedFiles() {
+        if (uploadInProgress || !pendingFiles.length) return;
+        uploadInProgress = true;
+        const batch = pendingFiles.slice();
+        batch.forEach(function(item) { item.status = 'Uploading'; });
+        renderPendingFiles();
+        uploadButton.disabled = true;
+        uploadProgress.hidden = false;
+        uploadProgress.value = 0;
+        setUploadMessage('Uploading files...');
+
+        const formData = new FormData();
+        batch.forEach(function(item) { formData.append('files', item.file); });
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/uploads');
+        xhr.setRequestHeader('X-CSRF-Token', csrfToken);
+        xhr.upload.addEventListener('progress', function(event) {
+            if (!event.lengthComputable) return;
+            uploadProgress.value = Math.round((event.loaded / event.total) * 100);
+        });
+        xhr.upload.addEventListener('load', function() {
+            batch.forEach(function(item) { item.status = 'Processing and indexing'; });
+            renderPendingFiles();
+            setUploadMessage('Upload complete. Extracting text and indexing files...');
+        });
+        xhr.addEventListener('load', async function() {
+            let data = {};
+            try { data = JSON.parse(xhr.responseText); } catch (error) {}
+            if (xhr.status < 200 || xhr.status >= 300) {
+                setUploadMessage(data.error || 'The upload failed. Please try again.', 'error');
+                batch.forEach(function(item) { item.status = 'Upload failed'; });
+                uploadInProgress = false;
+                renderPendingFiles();
+                uploadProgress.hidden = true;
+                return;
+            }
+
+            const failed = (data.results || []).filter(function(result) {
+                return result.status === 'failed';
+            });
+            const complete = batch.length - failed.length;
+            setUploadMessage(
+                failed.length ? complete + ' file(s) processed; ' + failed.length + ' failed. Check each file for details.' :
+                    complete + ' file(s) are ready for chat.',
+                failed.length ? 'error' : 'success'
+            );
+            batch.forEach(function(item) {
+                if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+                const index = pendingFiles.indexOf(item);
+                if (index >= 0) pendingFiles.splice(index, 1);
+            });
+            uploadInProgress = false;
+            renderPendingFiles();
+            uploadProgress.hidden = true;
+            await refreshUploadedFiles();
+        });
+        xhr.addEventListener('error', function() {
+            setUploadMessage('Could not reach the server while uploading. Make sure the application is running, then refresh this page and try again.', 'error');
+            batch.forEach(function(item) { item.status = 'Upload failed'; });
+            uploadInProgress = false;
+            renderPendingFiles();
+            uploadProgress.hidden = true;
+        });
+        xhr.send(formData);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const documentInput = document.getElementById('document-input');
+        const imageInput = document.getElementById('image-input');
+        if (documentInput && imageInput) {
+            document.getElementById('choose-documents').addEventListener('click', function() {
+                documentInput.click();
+            });
+            document.getElementById('choose-images').addEventListener('click', function() {
+                imageInput.click();
+            });
+            documentInput.addEventListener('change', function() {
+                addSelectedFiles(documentInput.files);
+                documentInput.value = '';
+            });
+            imageInput.addEventListener('change', function() {
+                addSelectedFiles(imageInput.files);
+                imageInput.value = '';
+            });
+            uploadButton.addEventListener('click', uploadSelectedFiles);
+            refreshUploadedFiles();
+        }
+        const clearChatButton = document.getElementById('clear-chat');
+        if (clearChatButton) {
+            clearChatButton.addEventListener('click', async function() {
+                if (!window.confirm('Are you sure you want to permanently delete all chat history?')) return;
+                clearChatButton.disabled = true;
+                try {
+                    const response = await fetch('/clear_chat', {
+                        method: 'POST',
+                        headers: { 'X-CSRF-Token': csrfToken }
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error || 'Could not clear chat history. Please refresh and try again.');
+                    window.location.assign('/chat');
+                } catch (error) {
+                    clearChatButton.disabled = false;
+                    setUploadMessage(readableError(error, 'Could not clear chat history.'), 'error');
+                }
+            });
+        }
+    });
+
+
+    // ------------------------------------------------------------------
+    // Right-side panel: citation evidence + uploaded file preview
+    // ------------------------------------------------------------------
+    const sidePanel = document.getElementById('side-panel');
+    const sidePanelBackdrop = document.getElementById('side-panel-backdrop');
+    const sidePanelBody = document.getElementById('side-panel-body');
+    let panelReturnFocus = null;
+    let panelRequest = 0;
+
+    function openPanel(kicker, title, subtitle) {
+        document.getElementById('side-panel-kicker').textContent = kicker;
+        document.getElementById('side-panel-title').textContent = title;
+        document.getElementById('side-panel-sub').textContent = subtitle || '';
+        sidePanelBody.replaceChildren();
+        panelReturnFocus = document.activeElement;
+        sidePanel.hidden = false;
+        sidePanelBackdrop.hidden = false;
+        document.getElementById('side-panel-close').focus();
+        return ++panelRequest;
+    }
+
+    function closePanel() {
+        sidePanel.hidden = true;
+        sidePanelBackdrop.hidden = true;
+        sidePanelBody.replaceChildren();
+        panelRequest++;
+        if (panelReturnFocus && typeof panelReturnFocus.focus === 'function') panelReturnFocus.focus();
+    }
+
+    document.getElementById('side-panel-close').addEventListener('click', closePanel);
+    sidePanelBackdrop.addEventListener('click', closePanel);
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && !sidePanel.hidden) closePanel();
+    });
+
+    function panelElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
+
+    function panelSection(title) {
+        const section = panelElement('section', 'panel-section');
+        section.appendChild(panelElement('h3', '', title));
+        sidePanelBody.appendChild(section);
+        return section;
+    }
+
+    function panelLoading(message) {
+        const row = panelElement('div', 'panel-loading');
+        const spinner = panelElement('span', 'spinner');
+        spinner.setAttribute('aria-hidden', 'true');
+        row.append(spinner, document.createTextNode(message));
+        sidePanelBody.appendChild(row);
+        return row;
+    }
+
+    // Text with highlighted spans (support wins over passage); built from text nodes only.
+    function highlightedText(text, passageSpans, supportSpans) {
+        const container = panelElement('div', 'panel-text');
+        const points = new Set([0, text.length]);
+        (passageSpans || []).concat(supportSpans || []).forEach(function(span) {
+            points.add(Math.max(0, Math.min(text.length, span[0])));
+            points.add(Math.max(0, Math.min(text.length, span[1])));
+        });
+        const sorted = Array.from(points).sort(function(a, b) { return a - b; });
+        const inside = function(spans, start, end) {
+            return (spans || []).some(function(span) { return span[0] <= start && end <= span[1]; });
+        };
+        for (let i = 0; i < sorted.length - 1; i++) {
+            const start = sorted[i];
+            const end = sorted[i + 1];
+            if (end <= start) continue;
+            const piece = text.slice(start, end);
+            if (inside(supportSpans, start, end)) {
+                container.appendChild(panelElement('mark', 'support-mark', piece));
+            } else if (inside(passageSpans, start, end)) {
+                container.appendChild(panelElement('mark', 'passage-mark', piece));
+            } else {
+                container.appendChild(document.createTextNode(piece));
+            }
+        }
+        return container;
+    }
+
+    function addLegend(section, withPassage) {
+        const legend = panelElement('p', 'panel-legend');
+        if (withPassage) {
+            const passage = panelElement('span');
+            passage.append(panelElement('mark', 'passage-mark', 'Retrieved passage'));
+            legend.appendChild(passage);
+        }
+        const support = panelElement('span');
+        support.append(panelElement('mark', 'support-mark', 'Supports the answer'));
+        legend.appendChild(support);
+        section.appendChild(legend);
+    }
+
+    function embedPreview(section, url, extension, page) {
+        const existing = section.querySelector('.panel-frame, .panel-image, .panel-frame-note');
+        if (existing) { existing.scrollIntoView({ block: 'nearest' }); return; }
+        if (/^\.(png|jpe?g|webp)$/i.test(extension)) {
+            const image = panelElement('img', 'panel-image');
+            image.src = url;
+            image.alt = 'Preview of the original file';
+            section.appendChild(image);
+            return;
+        }
+        const isPdf = /^\.pdf$/i.test(extension);
+        if (isPdf && navigator.pdfViewerEnabled === false) {
+            // Phones (e.g. Chrome on Android) have no inline PDF viewer and show
+            // "This content is blocked" inside a frame, so offer the file instead.
+            const note = panelElement('div', 'panel-note panel-frame-note');
+            note.appendChild(panelElement('p', 'panel-frame-note-text',
+                'This browser cannot show PDFs inside the page.' + (page ? ' The passage is on page ' + page + '.' : '')));
+            const link = panelElement('a', 'panel-btn', 'Open PDF' + (page ? ' at page ' + page : ''));
+            link.href = url + (page ? '#page=' + page : '');
+            link.target = '_blank';
+            link.rel = 'noopener';
+            note.appendChild(link);
+            section.appendChild(note);
+            return;
+        }
+        const frame = panelElement('iframe', 'panel-frame');
+        frame.title = 'Original document preview';
+        frame.src = url + (page && isPdf ? '#page=' + page : '');
+        section.appendChild(frame);
+    }
+
+    async function openCitation(messageId, index) {
+        const request = openPanel('Source', 'Loading source...', '');
+        panelLoading('Loading the cited passage...');
+        try {
+            const response = await fetch('/api/citations/' + encodeURIComponent(messageId) + '/' + encodeURIComponent(index));
+            let data = {};
+            try { data = await response.json(); } catch (ignored) {}
+            if (request !== panelRequest) return;
+            if (!response.ok) throw new Error(data.error || 'This source could not be loaded.');
+            renderCitation(data);
+        } catch (error) {
+            if (request !== panelRequest) return;
+            sidePanelBody.replaceChildren(panelElement('p', 'panel-error', readableError(error, 'This source could not be loaded.')));
+        }
+    }
+
+    function renderCitation(data) {
+        document.getElementById('side-panel-title').textContent = data.name || data.label || 'Source';
+        const parts = [];
+        if (data.page) parts.push('Page ' + data.page + (data.page_count ? ' of ' + data.page_count : ''));
+        if (data.section) parts.push(data.section);
+        if (data.doc_type === 'research') parts.push('Research library');
+        else if (data.doc_type === 'patient_upload' || data.doc_type === 'patient_report') parts.push('Your document');
+        else if (data.doc_type === 'hospital') parts.push('Hospital document');
+        document.getElementById('side-panel-sub').textContent = parts.join(' · ');
+        sidePanelBody.replaceChildren();
+
+        (data.notes || []).forEach(function(note) {
+            sidePanelBody.appendChild(panelElement('p', 'panel-note', note));
+        });
+
+        if ((data.claims || []).length) {
+            const claims = panelSection('Answer statement citing this source');
+            const list = panelElement('ul', 'panel-claims');
+            data.claims.forEach(function(claim) { list.appendChild(panelElement('li', '', claim)); });
+            claims.appendChild(list);
+        }
+
+        (data.passages || []).forEach(function(passage, i) {
+            const section = panelSection(data.passages.length > 1
+                ? 'Retrieved passage ' + (i + 1) + ' given to the AI'
+                : 'Exact retrieved passage given to the AI');
+            const spans = (data.passage_highlights || [])[i] || [];
+            if (spans.length) addLegend(section, false);
+            section.appendChild(highlightedText(passage, [], spans));
+        });
+
+        if (data.page_text) {
+            const heading = data.page_text_kind === 'page'
+                ? 'Extracted text of page ' + data.page
+                : 'Extracted document text';
+            const section = panelSection(heading);
+            const highlights = data.highlights || {};
+            addLegend(section, (highlights.passage || []).length > 0);
+            const textBox = highlightedText(data.page_text, highlights.passage, highlights.support);
+            section.appendChild(textBox);
+            const first = textBox.querySelector('.support-mark') || textBox.querySelector('.passage-mark');
+            if (first) setTimeout(function() { first.scrollIntoView({ block: 'center' }); }, 0);
+        }
+
+        if (data.file_url || data.external_url) {
+            const section = panelSection('Original document');
+            const actions = panelElement('div', 'panel-actions');
+            if (data.file_url) {
+                const extension = (String(data.name || '').match(/\.[a-z0-9]+$/i) || ['.pdf'])[0];
+                const isPdf = /^\.pdf$/i.test(extension);
+                const preview = panelElement('button', 'panel-btn',
+                    isPdf && data.page ? 'Preview PDF at page ' + data.page : 'Preview original file');
+                preview.type = 'button';
+                preview.addEventListener('click', function() {
+                    embedPreview(section, data.file_url, extension, data.page);
+                });
+                const open = panelElement('a', 'panel-btn', 'Open in new tab');
+                open.href = data.file_url + (isPdf && data.page ? '#page=' + data.page : '');
+                open.target = '_blank';
+                open.rel = 'noopener';
+                actions.append(preview, open);
+            }
+            if (data.external_url) {
+                const external = panelElement('a', 'panel-btn', data.pmid ? 'View on PubMed' : 'Open source website');
+                external.href = data.external_url;
+                external.target = '_blank';
+                external.rel = 'noopener noreferrer';
+                actions.appendChild(external);
+            }
+            section.appendChild(actions);
+        }
+        if (!sidePanelBody.childElementCount) {
+            sidePanelBody.appendChild(panelElement('p', 'panel-note', 'No further details are stored for this source.'));
+        }
+    }
+
+    async function openFilePreview(upload) {
+        const extension = String(upload.type || '').toLowerCase();
+        const request = openPanel('Uploaded file', upload.name,
+            [extension.replace('.', '').toUpperCase(), formatBytes(upload.size), 'Uploaded ' + formatUploadDate(upload.created_at)].join(' · '));
+        const fileUrl = '/api/uploads/' + encodeURIComponent(upload.id) + '/file';
+        const section = panelSection('Preview');
+        const actions = panelElement('div', 'panel-actions');
+        const download = panelElement('a', 'panel-btn', 'Download');
+        download.href = fileUrl + '?download=1';
+        actions.appendChild(download);
+        if (extension !== '.docx') {
+            const open = panelElement('a', 'panel-btn', 'Open in new tab');
+            open.href = fileUrl;
+            open.target = '_blank';
+            open.rel = 'noopener';
+            actions.appendChild(open);
+        }
+        section.appendChild(actions);
+        if (extension === '.docx') {
+            const loading = panelLoading('Extracting document text...');
+            section.appendChild(loading);
+            try {
+                const response = await fetch('/api/uploads/' + encodeURIComponent(upload.id) + '/text');
+                let data = {};
+                try { data = await response.json(); } catch (ignored) {}
+                if (request !== panelRequest) return;
+                loading.remove();
+                if (!response.ok) throw new Error(data.error || 'Preview is not available for this file.');
+                section.appendChild(highlightedText(data.text || '(No text found in this document.)', [], []));
+            } catch (error) {
+                if (request !== panelRequest) return;
+                section.appendChild(panelElement('p', 'panel-error', readableError(error, 'Preview is not available for this file.')));
+            }
+        } else {
+            embedPreview(section, fileUrl, extension, null);
+        }
+    }
+
+    document.addEventListener('click', function(event) {
+        const trigger = event.target.closest('.citation-link, .citation-link-chip');
+        if (!trigger) return;
+        event.preventDefault();
+        openCitation(trigger.dataset.messageId, trigger.dataset.citationIndex);
+    });
+</script>
+
+</body>
+</html>

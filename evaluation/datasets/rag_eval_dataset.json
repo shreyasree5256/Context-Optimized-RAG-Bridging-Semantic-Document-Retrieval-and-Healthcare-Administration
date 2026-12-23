@@ -1,0 +1,1233 @@
+{
+  "name": "Sunrise Multispecialty Hospital RAG evaluation set",
+  "version": 1,
+  "created": "2026-12-07",
+  "description": "Hand-written questions over the six indexed hospital PDFs in data/documents. Every expected passage was copied programmatically from pypdf page text (whitespace collapsed) between two anchors and is re-verified by tests/test_evaluation.py and at every evaluation run. Pages are 1-based. expected_sources are the pages required to answer; alternative_sources are other pages that state the same fact (counted as relevant for hit/precision/MRR/citations, not required for recall). key_facts: each inner list is one fact; the answer must contain at least one alternative of every fact.",
+  "corpus_gaps": [
+    "fees: the corpus contains no fee or price amounts (no consultation fees, room tariffs or package prices); the fees_billing category therefore covers billing, cost-estimate, payment and insurance policies only.",
+    "contact numbers: every phone number in the corpus is a masked placeholder (XXX-XXX-XXXX, +91-XXXXXXXXXX); the expected answer is the placeholder itself, which the app should report as masked. Only the email is a real value.",
+    "appointment information: the PDFs describe OPD hours, OPD intake and the support desk but not the booking procedure; booking questions are answered by the app's appointment module from appointments.db, not by RAG, so they are excluded."
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "hospital_information",
+      "question": "How many beds does Sunrise Multispecialty Hospital have?",
+      "expected_answer": "350 beds.",
+      "key_facts": [
+        [
+          "350"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Capacity: 350 beds"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Capacity: 350 beds",
+      "multi_passage": false
+    },
+    {
+      "id": "Q02",
+      "category": "hospital_information",
+      "question": "Where is Sunrise Multispecialty Hospital located?",
+      "expected_answer": "Hyderabad, Telangana.",
+      "key_facts": [
+        [
+          "Hyderabad"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Location: Hyderabad, Telangana"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Location: Hyderabad, Telangana",
+      "multi_passage": false
+    },
+    {
+      "id": "Q03",
+      "category": "hospital_information",
+      "question": "Which accreditation does Sunrise Multispecialty Hospital hold?",
+      "expected_answer": "NABH certified.",
+      "key_facts": [
+        [
+          "NABH"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Accreditations: NABH Certified"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Accreditations: NABH Certified",
+      "multi_passage": false
+    },
+    {
+      "id": "Q04",
+      "category": "hospital_information",
+      "question": "What is the vision of Sunrise Multispecialty Hospital?",
+      "expected_answer": "To provide accessible, affordable, and world-class healthcare services.",
+      "key_facts": [
+        [
+          "accessible"
+        ],
+        [
+          "affordable"
+        ],
+        [
+          "world-class",
+          "world class"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "To provide accessible, affordable, and world-class healthcare services."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "To provide accessible, affordable, and world-class healthcare services.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q05",
+      "category": "hospital_information",
+      "question": "What type of hospital is Sunrise Multispecialty Hospital?",
+      "expected_answer": "A private multispecialty hospital.",
+      "key_facts": [
+        [
+          "private"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Type: Private Multispecialty Hospital"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Type: Private Multispecialty Hospital",
+      "multi_passage": false
+    },
+    {
+      "id": "Q06",
+      "category": "department_details",
+      "question": "Which doctor at Sunrise specialises in diabetes care and metabolic disorders?",
+      "expected_answer": "Dr. Anitha Rao (MD, General Medicine).",
+      "key_facts": [
+        [
+          "Anitha Rao"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 2,
+          "passage": "Dr. Anitha Rao is a specialist in diabetes care and metabolic disorders."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Dr. Anitha Rao is a specialist in diabetes care and metabolic disorders.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q07",
+      "category": "department_details",
+      "question": "Who is the pediatrician at Sunrise Multispecialty Hospital?",
+      "expected_answer": "Dr. Sneha Patel.",
+      "key_facts": [
+        [
+          "Sneha Patel"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 4,
+          "passage": "Dr. Sneha Patel is dedicated to providing compassionate care for children."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Dr. Sneha Patel is dedicated to providing compassionate care for children.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q08",
+      "category": "department_details",
+      "question": "Which cardiologist at Sunrise focuses on preventive cardiology?",
+      "expected_answer": "Dr. Kavitha Sharma (MD Cardiology).",
+      "key_facts": [
+        [
+          "Kavitha Sharma"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 3,
+          "passage": "Dr. Kavitha Sharma focuses on preventive cardiology, early detection of heart disease"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Dr. Kavitha Sharma focuses on preventive cardiology, early detection of heart disease",
+      "multi_passage": false
+    },
+    {
+      "id": "Q09",
+      "category": "department_details",
+      "question": "What specialised units does the Orthopedics Department at Sunrise have?",
+      "expected_answer": "Joint Replacement Center, Trauma & Fracture Unit, Arthroscopy & Sports Medicine, and Pediatric Orthopedics.",
+      "key_facts": [
+        [
+          "Joint Replacement"
+        ],
+        [
+          "Trauma"
+        ],
+        [
+          "Arthroscopy"
+        ],
+        [
+          "Pediatric Orthopedics",
+          "Paediatric Orthopaedics",
+          "Pediatric Orthopaedics"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "orthopedics.pdf",
+          "page": 1,
+          "passage": "Joint Replacement Center: Dedicated to Total Knee Replacement (TKR) and Total Hip Replacement (THR) using advanced computer navigation and high-performance implants. • Trauma & Fracture Unit: A 24/7 unit capable of handling complex road traffic accidents, pelvic fractures, and multi-organ trauma in coordination with the general surgery and anesthesia teams. • Arthroscopy & Sports Medicine: Specializing in \"keyhole\" surgeries for ACL Reconstruction, meniscus repairs, and rotator cuff injuries, allowing for faster recovery and minimal scarring. • Pediatric Orthopedics: Managing congenital deformities such as clubfoot (CTEV), knock knees (Genu Valgum), and pediatric fractures."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Joint Replacement Center: Dedicated to Total Knee Replacement (TKR) and Total Hip Replacement (THR) using advanced computer navigation and high-performance implants. • Trauma & Fracture Unit: A 24/7 unit capable of handling complex road traffic accidents, pelvic fractures, and multi-organ trauma in coordination with the general surgery and anesthesia teams. • Arthroscopy & Sports Medicine: Specializing in \"keyhole\" surgeries for ACL Reconstruction, meniscus repairs, and rotator cuff injuries, allowing for faster recovery and minimal scarring. • Pediatric Orthopedics: Managing congenital deformities such as clubfoot (CTEV), knock knees (Genu Valgum), and pediatric fractures.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q10",
+      "category": "department_details",
+      "question": "Which tests are used by the Sunrise Neurology Department to diagnose epilepsy?",
+      "expected_answer": "Electroencephalogram (EEG), which records the electrical activity of the brain.",
+      "key_facts": [
+        [
+          "EEG",
+          "Electroencephalogram"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "neurology.pdf",
+          "page": 1,
+          "passage": "Electroencephalogram (EEG): A non-invasive test used to record the electrical activity of the brain, essential for diagnosing epilepsy and seizure disorders."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Electroencephalogram (EEG): A non-invasive test used to record the electrical activity of the brain, essential for diagnosing epilepsy and seizure disorders.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q11",
+      "category": "department_details",
+      "question": "What imaging services does the Sunrise diagnostic department provide?",
+      "expected_answer": "MRI, CT scan and X-ray.",
+      "key_facts": [
+        [
+          "MRI"
+        ],
+        [
+          "CT"
+        ],
+        [
+          "X-Ray",
+          "X ray",
+          "Xray"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 6,
+          "passage": "Advanced imaging facilities including MRI, CT Scan, and X-Ray"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Advanced imaging facilities including MRI, CT Scan, and X-Ray",
+      "multi_passage": false
+    },
+    {
+      "id": "Q12",
+      "category": "department_details",
+      "question": "What level of facility is the NICU in the Sunrise Pediatrics Department?",
+      "expected_answer": "A Level-III facility for newborns (0-28 days).",
+      "key_facts": [
+        [
+          "Level-III",
+          "Level III",
+          "Level 3"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "pediatric.pdf",
+          "page": 1,
+          "passage": "A Level-III facility for newborns (0– 28 days) requiring intensive support."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "A Level-III facility for newborns (0– 28 days) requiring intensive support.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q13",
+      "category": "hospital_policies",
+      "question": "What identity document is required for admission at Sunrise Hospital?",
+      "expected_answer": "A government-approved ID proof is mandatory.",
+      "key_facts": [
+        [
+          "ID proof",
+          "government-approved ID",
+          "government approved ID",
+          "identity proof"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Government-approved ID proof is mandatory."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Government-approved ID proof is mandatory.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q14",
+      "category": "hospital_policies",
+      "question": "What conditions must be met before a patient is discharged from Sunrise Hospital?",
+      "expected_answer": "Discharge happens after doctor approval, and the final bill must be settled before discharge.",
+      "key_facts": [
+        [
+          "doctor approval",
+          "doctor's approval",
+          "approval of the doctor",
+          "approved by the doctor",
+          "doctor approves"
+        ],
+        [
+          "bill"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Discharge is done after doctor approval. • Final bill must be settled before discharge."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Discharge is done after doctor approval. • Final bill must be settled before discharge.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q15",
+      "category": "hospital_policies",
+      "question": "Is outside food allowed in patient wards at Sunrise Hospital?",
+      "expected_answer": "No. Food from outside the hospital is not permitted inside patient wards.",
+      "key_facts": [
+        [
+          "not permitted",
+          "not allowed",
+          "prohibited",
+          "no outside food",
+          "is not allowed"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 8,
+          "passage": "Food from outside the hospital is not permitted inside patient wards."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Food from outside the hospital is not permitted inside patient wards.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q16",
+      "category": "hospital_policies",
+      "question": "Who must accompany minors admitted to Sunrise Hospital?",
+      "expected_answer": "A guardian.",
+      "key_facts": [
+        [
+          "guardian"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Minors must be accompanied by a guardian."
+        }
+      ],
+      "alternative_sources": [
+        {
+          "document": "pediatric.pdf",
+          "page": 2,
+          "passage": "At least one parent or legal guardian must stay with the child throughout the duration of the hospital stay."
+        }
+      ],
+      "expected_passage": "Minors must be accompanied by a guardian.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q17",
+      "category": "hospital_policies",
+      "question": "Is wearing a mask compulsory at Sunrise Hospital?",
+      "expected_answer": "Yes. Masks are compulsory in all clinical and patient-care areas.",
+      "key_facts": [
+        [
+          "compulsory",
+          "mandatory",
+          "required"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 8,
+          "passage": "Wearing masks is compulsory in all clinical and patient-care areas."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Wearing masks is compulsory in all clinical and patient-care areas.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q18",
+      "category": "hospital_policies",
+      "question": "With whom are patient medical records shared at Sunrise Hospital?",
+      "expected_answer": "Medical records are shared only with patient consent.",
+      "key_facts": [
+        [
+          "consent"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Medical records are shared only with patient consent."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Medical records are shared only with patient consent.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q19",
+      "category": "contact_numbers",
+      "question": "What is the emergency helpline number of Sunrise Hospital?",
+      "expected_answer": "The document lists the emergency helpline only as a masked placeholder (XXX-XXX-XXXX); no real number is given.",
+      "key_facts": [
+        [
+          "XXX-XXX-XXXX"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 10,
+          "passage": "Emergency Helpline: XXX-XXX-XXXX"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Emergency Helpline: XXX-XXX-XXXX",
+      "multi_passage": false
+    },
+    {
+      "id": "Q20",
+      "category": "contact_numbers",
+      "question": "What is the ambulance contact number of Sunrise Hospital?",
+      "expected_answer": "The document lists the ambulance contact only as a masked placeholder (XXX-XXX-XXXX).",
+      "key_facts": [
+        [
+          "XXX-XXX-XXXX"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 10,
+          "passage": "Ambulance Contact: XXX-XXX-XXXX"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Ambulance Contact: XXX-XXX-XXXX",
+      "multi_passage": false
+    },
+    {
+      "id": "Q21",
+      "category": "contact_numbers",
+      "question": "What is the phone number of Sunrise Hospital?",
+      "expected_answer": "The document lists the phone number only as a masked placeholder (+91-XXXXXXXXXX).",
+      "key_facts": [
+        [
+          "XXXXXXXXXX"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 11,
+          "passage": "Phone: +91-XXXXXXXXXX"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Phone: +91-XXXXXXXXXX",
+      "multi_passage": false
+    },
+    {
+      "id": "Q22",
+      "category": "contact_numbers",
+      "question": "What is the support email address of Sunrise Hospital?",
+      "expected_answer": "support@sunrisehospital.com",
+      "key_facts": [
+        [
+          "support@sunrisehospital.com"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 11,
+          "passage": "Email: support@sunrisehospital.com"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Email: support@sunrisehospital.com",
+      "multi_passage": false
+    },
+    {
+      "id": "Q23",
+      "category": "fees_billing",
+      "question": "Which insurance providers does Sunrise Hospital support for cashless treatment?",
+      "expected_answer": "Star Health Insurance, HDFC ERGO Health Insurance and ICICI Lombard General Insurance.",
+      "key_facts": [
+        [
+          "Star Health"
+        ],
+        [
+          "HDFC ERGO"
+        ],
+        [
+          "ICICI Lombard"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 9,
+          "passage": "Star Health Insurance • HDFC ERGO Health Insurance • ICICI Lombard General Insurance"
+        }
+      ],
+      "alternative_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 2,
+          "passage": "pre- authorization for Star Health, HDFC ERGO, and ICICI Lombard to facilitate cashless cardiac treatments."
+        },
+        {
+          "document": "general.pdf",
+          "page": 2,
+          "passage": "through Star Health, HDFC ERGO, and ICICI Lombard."
+        },
+        {
+          "document": "neurology.pdf",
+          "page": 2,
+          "passage": "through Star Health, HDFC ERGO, and ICICI Lombard."
+        },
+        {
+          "document": "orthopedics.pdf",
+          "page": 2,
+          "passage": "coordinates with Star Health, HDFC ERGO, and ICICI Lombard for pre-authorization of implants and surgical costs."
+        },
+        {
+          "document": "pediatric.pdf",
+          "page": 2,
+          "passage": "through Star Health, HDFC ERGO, and ICICI Lombard."
+        }
+      ],
+      "expected_passage": "Star Health Insurance • HDFC ERGO Health Insurance • ICICI Lombard General Insurance",
+      "multi_passage": false
+    },
+    {
+      "id": "Q24",
+      "category": "fees_billing",
+      "question": "What payment methods does Sunrise Hospital accept?",
+      "expected_answer": "Cash, debit and credit cards, UPI-based payments, and net banking / online transfers.",
+      "key_facts": [
+        [
+          "cash"
+        ],
+        [
+          "card"
+        ],
+        [
+          "UPI"
+        ],
+        [
+          "net banking",
+          "online transfer"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 9,
+          "passage": "the hospital accepts multiple payment methods, including: • Cash payments • Debit and credit cards • UPI-based payments • Net banking and online transfers"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "the hospital accepts multiple payment methods, including: • Cash payments • Debit and credit cards • UPI-based payments • Net banking and online transfers",
+      "multi_passage": false
+    },
+    {
+      "id": "Q25",
+      "category": "fees_billing",
+      "question": "What items are listed on an itemized bill at Sunrise Hospital?",
+      "expected_answer": "Consultation charges, diagnostic tests, procedures, room charges, medications and any additional services.",
+      "key_facts": [
+        [
+          "consultation"
+        ],
+        [
+          "room"
+        ],
+        [
+          "medication"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 8,
+          "passage": "Each bill clearly lists consultation charges, diagnostic tests, procedures, room charges, medications, and any additional services availed during treatment."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Each bill clearly lists consultation charges, diagnostic tests, procedures, room charges, medications, and any additional services availed during treatment.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q26",
+      "category": "fees_billing",
+      "question": "Does Sunrise Hospital give cost estimates in advance for planned procedures and surgeries?",
+      "expected_answer": "Yes. Cost estimates are provided in advance for planned procedures and surgeries.",
+      "key_facts": [
+        [
+          "in advance"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 8,
+          "passage": "For planned procedures and surgeries, cost estimates are provided in advance."
+        }
+      ],
+      "alternative_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 2,
+          "passage": "Billing Transparency: For all elective procedures like Pacemaker implantation or planned Angioplasty, a Cost Estimate is provided 24 hours in advance."
+        }
+      ],
+      "expected_passage": "For planned procedures and surgeries, cost estimates are provided in advance.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q27",
+      "category": "appointment_information",
+      "question": "What are the OPD timings at Sunrise Hospital?",
+      "expected_answer": "The Outpatient Department operates from 9:00 AM to 6:00 PM.",
+      "key_facts": [
+        [
+          "9:00 am",
+          "9 am",
+          "9:00am",
+          "9am"
+        ],
+        [
+          "6:00 pm",
+          "6 pm",
+          "6:00pm",
+          "6pm"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 7,
+          "passage": "The Outpatient Department operates from 9:00 AM to 6:00 PM. During these hours, patients can consult doctors, attend follow-up visits, and access outpatient medical services. Appointments are managed to minimize waiting time and ensure smooth patient flow."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "The Outpatient Department operates from 9:00 AM to 6:00 PM. During these hours, patients can consult doctors, attend follow-up visits, and access outpatient medical services. Appointments are managed to minimize waiting time and ensure smooth patient flow.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q28",
+      "category": "appointment_information",
+      "question": "What does a new General Medicine OPD patient go through before seeing the doctor at Sunrise?",
+      "expected_answer": "A comprehensive vitals check (BP, pulse, SpO2, temperature and BMI) by a nursing officer.",
+      "key_facts": [
+        [
+          "vital"
+        ],
+        [
+          "nursing officer",
+          "nurse"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "general.pdf",
+          "page": 2,
+          "passage": "Initial Assessment Time: Every new patient in the OPD receives a comprehensive vitals check (BP, Pulse, SpO2, Temperature, and BMI) by a nursing officer before seeing the doctor."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Initial Assessment Time: Every new patient in the OPD receives a comprehensive vitals check (BP, Pulse, SpO2, Temperature, and BMI) by a nursing officer before seeing the doctor.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q29",
+      "category": "appointment_information",
+      "question": "What should patients bring to a General Medicine visit for drug reconciliation at Sunrise?",
+      "expected_answer": "All current medication strips/bottles.",
+      "key_facts": [
+        [
+          "strips",
+          "bottles"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "general.pdf",
+          "page": 2,
+          "passage": "Medication Review: Patients are instructed to bring all current medication strips/bottles for a \"Drug Reconciliation\" to prevent harmful drug-to-drug interactions."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Medication Review: Patients are instructed to bring all current medication strips/bottles for a \"Drug Reconciliation\" to prevent harmful drug-to-drug interactions.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q30",
+      "category": "appointment_information",
+      "question": "What can the Sunrise Hospital support team help patients with?",
+      "expected_answer": "Appointment queries, treatment information, billing and insurance assistance, and general hospital services.",
+      "key_facts": [
+        [
+          "appointment"
+        ],
+        [
+          "billing"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 11,
+          "passage": "The hospital’s support team is available to assist with: • Appointment queries • Treatment information • Billing and insurance assistance • General hospital services"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "The hospital’s support team is available to assist with: • Appointment queries • Treatment information • Billing and insurance assistance • General hospital services",
+      "multi_passage": false
+    },
+    {
+      "id": "Q31",
+      "category": "numerical_date",
+      "question": "In which year was Sunrise Multispecialty Hospital established?",
+      "expected_answer": "2012.",
+      "key_facts": [
+        [
+          "2012"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Established: 2012"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Established: 2012",
+      "multi_passage": false
+    },
+    {
+      "id": "Q32",
+      "category": "numerical_date",
+      "question": "How soon is the discharge summary provided at Sunrise Hospital?",
+      "expected_answer": "Within 2 hours.",
+      "key_facts": [
+        [
+          "2 hours",
+          "two hours"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 1,
+          "passage": "Discharge summary is provided within 2 hours."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Discharge summary is provided within 2 hours.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q33",
+      "category": "numerical_date",
+      "question": "What are the ICU visiting hours at Sunrise Hospital?",
+      "expected_answer": "5:00 PM to 5:30 PM, one visitor per patient.",
+      "key_facts": [
+        [
+          "5:00 pm",
+          "5 pm",
+          "5:00pm",
+          "5pm"
+        ],
+        [
+          "5:30"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 7,
+          "passage": "Visiting Time: 5:00 PM – 5:30 PM"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Visiting Time: 5:00 PM – 5:30 PM",
+      "multi_passage": false
+    },
+    {
+      "id": "Q34",
+      "category": "numerical_date",
+      "question": "What are the inpatient visiting hours at Sunrise Hospital?",
+      "expected_answer": "4:00 PM to 6:00 PM.",
+      "key_facts": [
+        [
+          "4:00 pm",
+          "4 pm",
+          "4:00pm",
+          "4pm"
+        ],
+        [
+          "6:00 pm",
+          "6 pm",
+          "6:00pm",
+          "6pm"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 7,
+          "passage": "visiting hours are scheduled from 4:00 PM to 6:00 PM."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "visiting hours are scheduled from 4:00 PM to 6:00 PM.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q35",
+      "category": "numerical_date",
+      "question": "Within how many minutes does a chest-pain patient in the Sunrise Emergency Department receive an ECG?",
+      "expected_answer": "Within 10 minutes of registration.",
+      "key_facts": [
+        [
+          "10 minutes",
+          "ten minutes",
+          "10-minute",
+          "10 min"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 1,
+          "passage": "Door-to-ECG Time: Every patient presenting with chest pain in the Emergency Department receives an ECG within 10 minutes of registration."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Door-to-ECG Time: Every patient presenting with chest pain in the Emergency Department receives an ECG within 10 minutes of registration.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q36",
+      "category": "numerical_date",
+      "question": "What is the door-to-balloon time target for Primary PCI at Sunrise?",
+      "expected_answer": "A strict 90-minute target.",
+      "key_facts": [
+        [
+          "90-minute",
+          "90 minute",
+          "90 minutes",
+          "90 min"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 1,
+          "passage": "Door-to-Balloon Time: The department maintains a strict 90-minute target for Primary PCI"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Door-to-Balloon Time: The department maintains a strict 90-minute target for Primary PCI",
+      "multi_passage": false
+    },
+    {
+      "id": "Q37",
+      "category": "numerical_date",
+      "question": "How quickly does a suspected stroke patient receive a CT scan at Sunrise?",
+      "expected_answer": "A non-contrast CT scan within 25 minutes of arrival.",
+      "key_facts": [
+        [
+          "25 minutes",
+          "25-minute",
+          "25 min"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "neurology.pdf",
+          "page": 1,
+          "passage": "Door-to-CT Time: Any patient presenting with symptoms of a stroke (facial drooping, arm weakness, speech difficulty) receives a non-contrast CT scan within 25 minutes of arrival."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Door-to-CT Time: Any patient presenting with symptoms of a stroke (facial drooping, arm weakness, speech difficulty) receives a non-contrast CT scan within 25 minutes of arrival.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q38",
+      "category": "numerical_date",
+      "question": "How long must patients fast before angiography or angioplasty at Sunrise?",
+      "expected_answer": "6 hours (mandatory 6-hour fasting).",
+      "key_facts": [
+        [
+          "6-hour",
+          "6 hour",
+          "6 hours",
+          "six hours",
+          "six-hour"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 2,
+          "passage": "Pre-Procedure (Angiography/Angioplasty): Mandatory 6-hour fasting;"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Pre-Procedure (Angiography/Angioplasty): Mandatory 6-hour fasting;",
+      "multi_passage": false
+    },
+    {
+      "id": "Q39",
+      "category": "numerical_date",
+      "question": "How long are patients monitored in the Cardiac ICU after an interventional cardiac procedure at Sunrise?",
+      "expected_answer": "A minimum of 24 hours.",
+      "key_facts": [
+        [
+          "24 hours",
+          "24-hour",
+          "24 hrs"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 2,
+          "passage": "All interventional patients are monitored in the Cardiac ICU for a minimum of 24 hours to check for access-site bleeding or rhythm stability."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "All interventional patients are monitored in the Cardiac ICU for a minimum of 24 hours to check for access-site bleeding or rhythm stability.",
+      "multi_passage": false
+    },
+    {
+      "id": "Q40",
+      "category": "numerical_date",
+      "question": "How long is the cardiac rehabilitation programme for post-stent patients at Sunrise?",
+      "expected_answer": "4 weeks.",
+      "key_facts": [
+        [
+          "4-week",
+          "4 week",
+          "4 weeks",
+          "four weeks",
+          "four-week"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 2,
+          "passage": "Discharge Guidance: Post-stent patients are enrolled in a 4-week Cardiac Rehabilitation Program"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Discharge Guidance: Post-stent patients are enrolled in a 4-week Cardiac Rehabilitation Program",
+      "multi_passage": false
+    },
+    {
+      "id": "M01",
+      "category": "multi_passage",
+      "question": "What is the door-to-ECG time in Sunrise Cardiology and the door-to-CT time in Sunrise Neurology?",
+      "expected_answer": "ECG within 10 minutes of registration (Cardiology); non-contrast CT within 25 minutes of arrival (Neurology).",
+      "key_facts": [
+        [
+          "10 minutes",
+          "10-minute",
+          "10 min"
+        ],
+        [
+          "25 minutes",
+          "25-minute",
+          "25 min"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 1,
+          "passage": "Door-to-ECG Time: Every patient presenting with chest pain in the Emergency Department receives an ECG within 10 minutes of registration."
+        },
+        {
+          "document": "neurology.pdf",
+          "page": 1,
+          "passage": "Door-to-CT Time: Any patient presenting with symptoms of a stroke (facial drooping, arm weakness, speech difficulty) receives a non-contrast CT scan within 25 minutes of arrival."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Door-to-ECG Time: Every patient presenting with chest pain in the Emergency Department receives an ECG within 10 minutes of registration.",
+      "multi_passage": true
+    },
+    {
+      "id": "M02",
+      "category": "multi_passage",
+      "question": "How long must patients fast before an angioplasty, and how long before elective orthopedic surgery, at Sunrise?",
+      "expected_answer": "6 hours before angiography/angioplasty; 8 hours before elective orthopedic surgery.",
+      "key_facts": [
+        [
+          "6-hour",
+          "6 hour",
+          "6 hours",
+          "six hours",
+          "six-hour"
+        ],
+        [
+          "8 hours",
+          "8-hour",
+          "8 hour",
+          "eight hours"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "cardiology.pdf",
+          "page": 2,
+          "passage": "Pre-Procedure (Angiography/Angioplasty): Mandatory 6-hour fasting;"
+        },
+        {
+          "document": "orthopedics.pdf",
+          "page": 2,
+          "passage": "Pre-Surgery Guidelines: For elective surgeries, patients must undergo a dental check-up (to rule out hidden infections) and fast for 8 hours prior to the procedure."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Pre-Procedure (Angiography/Angioplasty): Mandatory 6-hour fasting;",
+      "multi_passage": true
+    },
+    {
+      "id": "M03",
+      "category": "multi_passage",
+      "question": "What level is the Sunrise NICU, and what is the nurse-to-patient ratio in the Cardiac ICU?",
+      "expected_answer": "The NICU is a Level-III facility; the Cardiac ICU has a 1:2 nurse-to-patient ratio.",
+      "key_facts": [
+        [
+          "Level-III",
+          "Level III",
+          "Level 3"
+        ],
+        [
+          "1:2"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "pediatric.pdf",
+          "page": 1,
+          "passage": "A Level-III facility for newborns (0– 28 days) requiring intensive support."
+        },
+        {
+          "document": "cardiology.pdf",
+          "page": 2,
+          "passage": "1:2 nurse-to-patient ratio in the Cardiac ICU (CICU)."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "A Level-III facility for newborns (0– 28 days) requiring intensive support.",
+      "multi_passage": true
+    },
+    {
+      "id": "M04",
+      "category": "multi_passage",
+      "question": "What are the ICU visiting hours at Sunrise, and what equipment does the ICU have for critically ill adults?",
+      "expected_answer": "Visiting 5:00 PM to 5:30 PM (one visitor); the ICU is equipped with advanced life-support systems for continuous monitoring.",
+      "key_facts": [
+        [
+          "5:00 pm",
+          "5 pm",
+          "5:00pm",
+          "5pm"
+        ],
+        [
+          "life-support",
+          "life support"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 7,
+          "passage": "Visiting Time: 5:00 PM – 5:30 PM"
+        },
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 10,
+          "passage": "ICU (Intensive Care Unit): Equipped with advanced life-support systems for critically ill adults requiring continuous monitoring."
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Visiting Time: 5:00 PM – 5:30 PM",
+      "multi_passage": true
+    },
+    {
+      "id": "M05",
+      "category": "multi_passage",
+      "question": "Within what time window can clot-busting thrombolytic therapy be given for an ischemic stroke at Sunrise?",
+      "expected_answer": "Within the critical 4.5-hour window from the onset of symptoms.",
+      "key_facts": [
+        [
+          "4.5"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "neurology.pdf",
+          "page": 2,
+          "passage": "medication) within the critical 4.5-hour window from the onset of symptoms."
+        },
+        {
+          "document": "neurology.pdf",
+          "page": 1,
+          "passage": "Thrombolysis Window: For Ischemic strokes, the department is equipped to administer Thrombolytic therapy (\"Clot-busting\""
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "medication) within the critical 4.5-hour window from the onset of symptoms.",
+      "multi_passage": true
+    },
+    {
+      "id": "M06",
+      "category": "multi_passage",
+      "question": "Which doctor specialises in joint replacement at Sunrise, and how soon after joint replacement surgery are patients encouraged to take their first steps?",
+      "expected_answer": "Dr. Anita Sharma; patients typically stand or take first steps within 24 hours of surgery.",
+      "key_facts": [
+        [
+          "Anita Sharma"
+        ],
+        [
+          "24 hours",
+          "24-hour",
+          "24 hrs"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "Hospital_Overview.pdf",
+          "page": 3,
+          "passage": "Dr. Anita Sharma is an experienced orthopedic surgeon known for her expertise in joint replacement and trauma care."
+        },
+        {
+          "document": "orthopedics.pdf",
+          "page": 2,
+          "passage": "Early Mobilization Protocol: Patients undergoing joint replacements are typically encouraged to stand or take their first steps within 24 hours of surgery"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Dr. Anita Sharma is an experienced orthopedic surgeon known for her expertise in joint replacement and trauma care.",
+      "multi_passage": true
+    },
+    {
+      "id": "M07",
+      "category": "multi_passage",
+      "question": "What fasting is required before a Master Health Check-up, and what are the pediatric pre-surgery fasting times at Sunrise?",
+      "expected_answer": "A 10-12 hour fast for Master Health Check-ups; for children, e.g. 4 hours for breast milk and 6 hours for solid food.",
+      "key_facts": [
+        [
+          "10-12",
+          "10 to 12",
+          "10–12"
+        ],
+        [
+          "4 hours"
+        ],
+        [
+          "6 hours"
+        ]
+      ],
+      "expected_sources": [
+        {
+          "document": "general.pdf",
+          "page": 2,
+          "passage": "Fasting Requirements: For Master Health Check-ups and Diabetes screening, patients must maintain a 10-12 hour fast."
+        },
+        {
+          "document": "pediatric.pdf",
+          "page": 2,
+          "passage": "Pre-Procedure Fasting: For pediatric surgeries, fasting times are strictly calculated based on the child's age (e.g., 4 hours for breast milk, 6 hours for solid food)"
+        }
+      ],
+      "alternative_sources": [],
+      "expected_passage": "Fasting Requirements: For Master Health Check-ups and Diabetes screening, patients must maintain a 10-12 hour fast.",
+      "multi_passage": true
+    }
+  ]
+}

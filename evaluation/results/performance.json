@@ -1,0 +1,211 @@
+{
+  "machine": {
+    "cpu_count": 12,
+    "python": "3.12.10"
+  },
+  "server_memory_mb_start": 1449.8,
+  "embedding_ingestion": {
+    "model_load_s": 6.93,
+    "batch_embedding": {
+      "chunks": 91,
+      "seconds": 0.888,
+      "chunks_per_s": 102.5
+    },
+    "single_query_embedding_ms": 11.11,
+    "ingestion_per_pdf": [
+      {
+        "file": "cardiology.pdf",
+        "kb": 141.3,
+        "chunks": 10,
+        "extract_chunk_s": 0.074,
+        "embed_index_s": 0.094
+      },
+      {
+        "file": "general.pdf",
+        "kb": 143.0,
+        "chunks": 11,
+        "extract_chunk_s": 0.053,
+        "embed_index_s": 0.11
+      },
+      {
+        "file": "Hospital_Overview.pdf",
+        "kb": 219.7,
+        "chunks": 55,
+        "extract_chunk_s": 0.233,
+        "embed_index_s": 0.402
+      },
+      {
+        "file": "neurology.pdf",
+        "kb": 144.5,
+        "chunks": 9,
+        "extract_chunk_s": 0.044,
+        "embed_index_s": 0.085
+      },
+      {
+        "file": "orthopedics.pdf",
+        "kb": 144.8,
+        "chunks": 12,
+        "extract_chunk_s": 0.058,
+        "embed_index_s": 0.104
+      },
+      {
+        "file": "pediatric.pdf",
+        "kb": 144.9,
+        "chunks": 11,
+        "extract_chunk_s": 0.129,
+        "embed_index_s": 0.101
+      }
+    ]
+  },
+  "retrieval_concurrency": {
+    "threads_1": {
+      "n": 80,
+      "median_ms": 6.99,
+      "p95_ms": 8.41,
+      "max_ms": 26.16,
+      "queries": 80,
+      "throughput_qps": 136.0
+    },
+    "threads_4": {
+      "n": 80,
+      "median_ms": 36.83,
+      "p95_ms": 44.7,
+      "max_ms": 51.34,
+      "queries": 80,
+      "throughput_qps": 102.5
+    },
+    "threads_8": {
+      "n": 80,
+      "median_ms": 77.32,
+      "p95_ms": 85.16,
+      "max_ms": 87.57,
+      "queries": 80,
+      "throughput_qps": 101.8
+    },
+    "threads_16": {
+      "n": 80,
+      "median_ms": 170.55,
+      "p95_ms": 188.46,
+      "max_ms": 190.26,
+      "queries": 80,
+      "throughput_qps": 90.4
+    }
+  },
+  "sqlite": {
+    "chat_history_for_user": {
+      "median_ms": 0.01,
+      "p95_ms": 0.01
+    },
+    "user_lookup": {
+      "median_ms": 0.01,
+      "p95_ms": 0.01
+    },
+    "upcoming_appointments": {
+      "median_ms": 0.01,
+      "p95_ms": 0.01
+    },
+    "slot_check": {
+      "median_ms": 0.01,
+      "p95_ms": 0.01
+    }
+  },
+  "http_no_llm": {
+    "dashboard@1": {
+      "n": 50,
+      "median_ms": 2.72,
+      "p95_ms": 3.49,
+      "max_ms": 4.15,
+      "rps": 346.7,
+      "errors": 0
+    },
+    "chat_page@1": {
+      "n": 50,
+      "median_ms": 11.31,
+      "p95_ms": 14.75,
+      "max_ms": 17.52,
+      "rps": 83.1,
+      "errors": 0
+    },
+    "chat_history_api@1": {
+      "n": 50,
+      "median_ms": 1.95,
+      "p95_ms": 2.95,
+      "max_ms": 5.21,
+      "rps": 452.8,
+      "errors": 0
+    },
+    "appointment_page@1": {
+      "n": 50,
+      "median_ms": 2.29,
+      "p95_ms": 2.79,
+      "max_ms": 20.34,
+      "rps": 365.6,
+      "errors": 0
+    },
+    "dashboard@10": {
+      "n": 50,
+      "median_ms": 16.8,
+      "p95_ms": 33.13,
+      "max_ms": 44.2,
+      "rps": 413.3,
+      "errors": 0
+    },
+    "chat_page@10": {
+      "n": 50,
+      "median_ms": 114.01,
+      "p95_ms": 147.32,
+      "max_ms": 203.02,
+      "rps": 87.8,
+      "errors": 0
+    },
+    "chat_history_api@10": {
+      "n": 50,
+      "median_ms": 11.18,
+      "p95_ms": 35.72,
+      "max_ms": 53.34,
+      "rps": 515.8,
+      "errors": 0
+    },
+    "appointment_page@10": {
+      "n": 50,
+      "median_ms": 12.09,
+      "p95_ms": 39.72,
+      "max_ms": 54.01,
+      "rps": 461.7,
+      "errors": 0
+    },
+    "dashboard@25": {
+      "n": 50,
+      "median_ms": 42.75,
+      "p95_ms": 55.9,
+      "max_ms": 64.79,
+      "rps": 433.3,
+      "errors": 0
+    },
+    "chat_page@25": {
+      "n": 50,
+      "median_ms": 257.46,
+      "p95_ms": 317.72,
+      "max_ms": 365.86,
+      "rps": 88.0,
+      "errors": 0
+    },
+    "chat_history_api@25": {
+      "n": 50,
+      "median_ms": 26.44,
+      "p95_ms": 41.77,
+      "max_ms": 67.53,
+      "rps": 475.2,
+      "errors": 0
+    },
+    "appointment_page@25": {
+      "n": 50,
+      "median_ms": 35.31,
+      "p95_ms": 54.28,
+      "max_ms": 65.36,
+      "rps": 443.8,
+      "errors": 0
+    }
+  },
+  "server_memory_mb_after_http": 1497.3
+}

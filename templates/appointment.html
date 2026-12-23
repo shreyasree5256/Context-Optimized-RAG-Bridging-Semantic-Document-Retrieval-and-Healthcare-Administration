@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Appointment</title>
+<meta name="csrf-token" content="{{ csrf_token }}">
+
+<style>
+body{
+font-family: Arial;
+background-image: url("/static/appointbook.jpg");
+background-size:cover;
+background-position:center;
+min-height:100vh;
+margin:0;
+display:flex;
+align-items:center;
+padding-left:80px;
+box-sizing:border-box;
+}
+
+.container{
+width:400px;
+margin:auto;
+background:rgba(255,255,255,0.9);
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+box-sizing:border-box;
+}
+
+button{
+margin-top:15px;
+padding:10px;
+background:#1f6f8b;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.note{
+font-size:12px;
+color:#555;
+margin-top:8px;
+}
+
+@media (max-width: 600px) {
+    body { padding: 16px; }
+    .container { width: 100%; padding: 20px; }
+}
+
+</style>
+
+{% include "_fx.html" %}
+</head>
+
+<body>
+
+<div class="container">
+<a href="/dashboard" style="text-decoration: none; font-size: 14px; color: #1f6f8b; display: block; margin-bottom: 15px;">
+        🡨 Dashboard
+    </a>
+<h2>Book Appointment</h2>
+
+<form method="POST" action="/appointment">
+
+<select name="doctor" required>
+    <option value="">Select Department</option>
+    {% for department in departments %}
+    <option value="{{ department }}" {% if selected_department == department %}selected{% endif %}>{{ department }}</option>
+    {% endfor %}
+</select>
+
+<input type="date" name="date" id="appointment_date" value="{{ selected_date }}" min="{{ min_date }}" max="{{ max_date }}" required>
+<p class="note">Open Monday to Saturday. Book up to {{ horizon_days }} days ahead; at most {{ max_active }} upcoming appointments per patient.</p>
+
+<button type="submit">Check Available Slots</button>
+
+</form>
+
+{% if slots %}
+
+<h3>Available Slots</h3>
+
+<form method="POST" action="/book_slot" id="booking-form">
+
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="hidden" name="doctor" value="{{ selected_department }}">
+<input type="hidden" name="date" value="{{ selected_date }}">
+
+<select name="time" required>
+{% for slot in slots %}
+<option value="{{ slot }}">{{ slot }}</option>
+{% endfor %}
+</select>
+
+<button type="submit">Book Appointment</button>
+
+</form>
+
+{% endif %}
+
+<p id="booking-status" role="status" aria-live="polite"></p>
+
+{% if message %}
+<p role="alert">{{ message }}</p>
+{% endif %}
+
+</div>
+    <script>
+    const dateInput = document.getElementById('appointment_date');
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    const bookingForm = document.getElementById('booking-form');
+
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const formData = new FormData(bookingForm);
+            const status = document.getElementById('booking-status');
+            const button = bookingForm.querySelector('button[type="submit"]');
+            button.disabled = true;
+            status.textContent = 'Confirming your appointment…';
+            try {
+                const response = await fetch('/api/book_appointment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify({
+                        department: formData.get('doctor'),
+                        appointment_date: formData.get('date'),
+                        time_slot: formData.get('time')
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    const detail = Array.isArray(result.detail)
+                        ? 'Please check the department, date and time.'
+                        : result.detail;
+                    throw new Error(detail || 'The appointment could not be booked.');
+                }
+                // The dashboard only shows the confirmation if this token is yours.
+                window.location.href = '/dashboard?booked_token=' +
+                    encodeURIComponent(result.token_number);
+            } catch (error) {
+                status.textContent = error.message;
+                button.disabled = false;
+            }
+        });
+    }
+
+    // Disable Sundays (the server enforces this too)
+    dateInput.addEventListener('input', function(e) {
+        const day = new Date(this.value).getUTCDay();
+        if (day === 0) { // 0 is Sunday
+            e.preventDefault();
+            this.value = '';
+            alert('Sorry, the hospital is closed on Sundays. Please select another date.');
+        }
+    });
+</script>
+</body>
+</html>

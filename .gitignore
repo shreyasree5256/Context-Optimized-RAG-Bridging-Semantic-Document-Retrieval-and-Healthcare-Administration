@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+data/vectorstore/
+__pycache__/
+venv/
+.venv/
+instance/
+backups/

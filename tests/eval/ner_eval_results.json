@@ -1,0 +1,1026 @@
+{
+  "generated_at": "2026-12-07T06:48:17+00:00",
+  "gold_file": "tests\\eval\\ner_gold.jsonl",
+  "sentences": 112,
+  "gold_spans": 357,
+  "gold_spans_per_category": {
+    "body_part": 22,
+    "contact": 3,
+    "date_time": 26,
+    "disease": 93,
+    "dosage": 31,
+    "drug": 43,
+    "location": 3,
+    "organization": 7,
+    "patient_id": 7,
+    "person": 4,
+    "procedure": 34,
+    "symptom": 33,
+    "test": 51
+  },
+  "sentences_per_source": {
+    "general_health": 21,
+    "hospital_doc": 40,
+    "patient_report": 33,
+    "trap": 18
+  },
+  "trained_model_available": true,
+  "systems": {
+    "a_lexicon_regex_general": {
+      "exact": {
+        "body_part": {
+          "precision": 0.9545454545454546,
+          "recall": 0.9545454545454546,
+          "f1": 0.9545454545454546,
+          "tp": 21,
+          "fp": 1,
+          "fn": 1,
+          "support": 22
+        },
+        "contact": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "date_time": {
+          "precision": 0.9166666666666666,
+          "recall": 0.8461538461538461,
+          "f1": 0.8799999999999999,
+          "tp": 22,
+          "fp": 2,
+          "fn": 4,
+          "support": 26
+        },
+        "disease": {
+          "precision": 0.9615384615384616,
+          "recall": 0.8064516129032258,
+          "f1": 0.8771929824561403,
+          "tp": 75,
+          "fp": 3,
+          "fn": 18,
+          "support": 93
+        },
+        "dosage": {
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1": 0.9836065573770492,
+          "tp": 30,
+          "fp": 0,
+          "fn": 1,
+          "support": 31
+        },
+        "drug": {
+          "precision": 1.0,
+          "recall": 0.627906976744186,
+          "f1": 0.7714285714285715,
+          "tp": 27,
+          "fp": 0,
+          "fn": 16,
+          "support": 43
+        },
+        "location": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "support": 3
+        },
+        "organization": {
+          "precision": 0.5454545454545454,
+          "recall": 0.8571428571428571,
+          "f1": 0.6666666666666665,
+          "tp": 6,
+          "fp": 5,
+          "fn": 1,
+          "support": 7
+        },
+        "patient_id": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7
+        },
+        "person": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "support": 4
+        },
+        "procedure": {
+          "precision": 0.9705882352941176,
+          "recall": 0.9705882352941176,
+          "f1": 0.9705882352941176,
+          "tp": 33,
+          "fp": 1,
+          "fn": 1,
+          "support": 34
+        },
+        "symptom": {
+          "precision": 0.8857142857142857,
+          "recall": 0.9393939393939394,
+          "f1": 0.9117647058823529,
+          "tp": 31,
+          "fp": 4,
+          "fn": 2,
+          "support": 33
+        },
+        "test": {
+          "precision": 0.96,
+          "recall": 0.9411764705882353,
+          "f1": 0.9504950495049505,
+          "tp": 48,
+          "fp": 2,
+          "fn": 3,
+          "support": 51
+        },
+        "micro": {
+          "precision": 0.9365558912386707,
+          "recall": 0.8683473389355743,
+          "f1": 0.9011627906976744,
+          "tp": 310,
+          "fp": 21,
+          "fn": 47,
+          "support": 357
+        }
+      },
+      "relaxed": {
+        "body_part": {
+          "precision": 0.9545454545454546,
+          "recall": 0.9545454545454546,
+          "f1": 0.9545454545454546,
+          "tp": 21,
+          "fp": 1,
+          "fn": 1,
+          "support": 22
+        },
+        "contact": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "date_time": {
+          "precision": 1.0,
+          "recall": 0.9230769230769231,
+          "f1": 0.9600000000000001,
+          "tp": 24,
+          "fp": 0,
+          "fn": 2,
+          "support": 26
+        },
+        "disease": {
+          "precision": 1.0,
+          "recall": 0.8387096774193549,
+          "f1": 0.9122807017543859,
+          "tp": 78,
+          "fp": 0,
+          "fn": 15,
+          "support": 93
+        },
+        "dosage": {
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1": 0.9836065573770492,
+          "tp": 30,
+          "fp": 0,
+          "fn": 1,
+          "support": 31
+        },
+        "drug": {
+          "precision": 1.0,
+          "recall": 0.627906976744186,
+          "f1": 0.7714285714285715,
+          "tp": 27,
+          "fp": 0,
+          "fn": 16,
+          "support": 43
+        },
+        "location": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "support": 3
+        },
+        "organization": {
+          "precision": 0.5454545454545454,
+          "recall": 0.8571428571428571,
+          "f1": 0.6666666666666665,
+          "tp": 6,
+          "fp": 5,
+          "fn": 1,
+          "support": 7
+        },
+        "patient_id": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7
+        },
+        "person": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "support": 4
+        },
+        "procedure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 34,
+          "fp": 0,
+          "fn": 0,
+          "support": 34
+        },
+        "symptom": {
+          "precision": 0.8857142857142857,
+          "recall": 0.9393939393939394,
+          "f1": 0.9117647058823529,
+          "tp": 31,
+          "fp": 4,
+          "fn": 2,
+          "support": 33
+        },
+        "test": {
+          "precision": 0.98,
+          "recall": 0.9607843137254902,
+          "f1": 0.9702970297029702,
+          "tp": 49,
+          "fp": 1,
+          "fn": 2,
+          "support": 51
+        },
+        "micro": {
+          "precision": 0.9577039274924471,
+          "recall": 0.8879551820728291,
+          "f1": 0.9215116279069766,
+          "tp": 317,
+          "fp": 14,
+          "fn": 40,
+          "support": 357
+        }
+      },
+      "micro_f1_by_source": {
+        "general_health": {
+          "exact": 0.8245614035087719,
+          "relaxed": 0.8421052631578947
+        },
+        "hospital_doc": {
+          "exact": 0.948051948051948,
+          "relaxed": 0.9740259740259739
+        },
+        "patient_report": {
+          "exact": 0.882591093117409,
+          "relaxed": 0.8987854251012146
+        },
+        "trap": {
+          "exact": 0.8421052631578948,
+          "relaxed": 0.8421052631578948
+        }
+      },
+      "by_subset": {
+        "core": {
+          "exact": {
+            "disease": {
+              "precision": 0.9866666666666667,
+              "recall": 0.9736842105263158,
+              "f1": 0.9801324503311258,
+              "tp": 74,
+              "fp": 1,
+              "fn": 2,
+              "support": 76
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "support": 24
+            },
+            "micro": {
+              "precision": 0.9573770491803278,
+              "recall": 0.9636963696369637,
+              "f1": 0.9605263157894738,
+              "tp": 292,
+              "fp": 13,
+              "fn": 11,
+              "support": 303
+            }
+          },
+          "relaxed": {
+            "disease": {
+              "precision": 1.0,
+              "recall": 0.9868421052631579,
+              "f1": 0.9933774834437086,
+              "tp": 75,
+              "fp": 0,
+              "fn": 1,
+              "support": 76
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "support": 24
+            },
+            "micro": {
+              "precision": 0.9737704918032787,
+              "recall": 0.9801980198019802,
+              "f1": 0.9769736842105264,
+              "tp": 297,
+              "fp": 8,
+              "fn": 6,
+              "support": 303
+            }
+          }
+        },
+        "out_of_lexicon": {
+          "exact": {
+            "disease": {
+              "precision": 0.3333333333333333,
+              "recall": 0.058823529411764705,
+              "f1": 0.1,
+              "tp": 1,
+              "fp": 2,
+              "fn": 16,
+              "support": 17
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 0.15789473684210525,
+              "f1": 0.2727272727272727,
+              "tp": 3,
+              "fp": 0,
+              "fn": 16,
+              "support": 19
+            },
+            "micro": {
+              "precision": 0.6923076923076923,
+              "recall": 0.3333333333333333,
+              "f1": 0.45,
+              "tp": 18,
+              "fp": 8,
+              "fn": 36,
+              "support": 54
+            }
+          },
+          "relaxed": {
+            "disease": {
+              "precision": 1.0,
+              "recall": 0.17647058823529413,
+              "f1": 0.3,
+              "tp": 3,
+              "fp": 0,
+              "fn": 14,
+              "support": 17
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 0.15789473684210525,
+              "f1": 0.2727272727272727,
+              "tp": 3,
+              "fp": 0,
+              "fn": 16,
+              "support": 19
+            },
+            "micro": {
+              "precision": 0.7692307692307693,
+              "recall": 0.37037037037037035,
+              "f1": 0.5,
+              "tp": 20,
+              "fp": 6,
+              "fn": 34,
+              "support": 54
+            }
+          }
+        }
+      }
+    },
+    "b_full_layered": {
+      "exact": {
+        "body_part": {
+          "precision": 0.9545454545454546,
+          "recall": 0.9545454545454546,
+          "f1": 0.9545454545454546,
+          "tp": 21,
+          "fp": 1,
+          "fn": 1,
+          "support": 22
+        },
+        "contact": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "date_time": {
+          "precision": 0.9166666666666666,
+          "recall": 0.8461538461538461,
+          "f1": 0.8799999999999999,
+          "tp": 22,
+          "fp": 2,
+          "fn": 4,
+          "support": 26
+        },
+        "disease": {
+          "precision": 0.9148936170212766,
+          "recall": 0.9247311827956989,
+          "f1": 0.9197860962566845,
+          "tp": 86,
+          "fp": 8,
+          "fn": 7,
+          "support": 93
+        },
+        "dosage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 31,
+          "fp": 0,
+          "fn": 0,
+          "support": 31
+        },
+        "drug": {
+          "precision": 1.0,
+          "recall": 0.9302325581395349,
+          "f1": 0.963855421686747,
+          "tp": 40,
+          "fp": 0,
+          "fn": 3,
+          "support": 43
+        },
+        "location": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "organization": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "tp": 6,
+          "fp": 3,
+          "fn": 1,
+          "support": 7
+        },
+        "patient_id": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7
+        },
+        "person": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "support": 4
+        },
+        "procedure": {
+          "precision": 0.9705882352941176,
+          "recall": 0.9705882352941176,
+          "f1": 0.9705882352941176,
+          "tp": 33,
+          "fp": 1,
+          "fn": 1,
+          "support": 34
+        },
+        "symptom": {
+          "precision": 0.9393939393939394,
+          "recall": 0.9393939393939394,
+          "f1": 0.9393939393939394,
+          "tp": 31,
+          "fp": 2,
+          "fn": 2,
+          "support": 33
+        },
+        "test": {
+          "precision": 0.96,
+          "recall": 0.9411764705882353,
+          "f1": 0.9504950495049505,
+          "tp": 48,
+          "fp": 2,
+          "fn": 3,
+          "support": 51
+        },
+        "micro": {
+          "precision": 0.9436619718309859,
+          "recall": 0.938375350140056,
+          "f1": 0.9410112359550562,
+          "tp": 335,
+          "fp": 20,
+          "fn": 22,
+          "support": 357
+        }
+      },
+      "relaxed": {
+        "body_part": {
+          "precision": 0.9545454545454546,
+          "recall": 0.9545454545454546,
+          "f1": 0.9545454545454546,
+          "tp": 21,
+          "fp": 1,
+          "fn": 1,
+          "support": 22
+        },
+        "contact": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "date_time": {
+          "precision": 1.0,
+          "recall": 0.9230769230769231,
+          "f1": 0.9600000000000001,
+          "tp": 24,
+          "fp": 0,
+          "fn": 2,
+          "support": 26
+        },
+        "disease": {
+          "precision": 0.9787234042553191,
+          "recall": 0.989247311827957,
+          "f1": 0.983957219251337,
+          "tp": 92,
+          "fp": 2,
+          "fn": 1,
+          "support": 93
+        },
+        "dosage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 31,
+          "fp": 0,
+          "fn": 0,
+          "support": 31
+        },
+        "drug": {
+          "precision": 1.0,
+          "recall": 0.9302325581395349,
+          "f1": 0.963855421686747,
+          "tp": 40,
+          "fp": 0,
+          "fn": 3,
+          "support": 43
+        },
+        "location": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "organization": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "tp": 6,
+          "fp": 3,
+          "fn": 1,
+          "support": 7
+        },
+        "patient_id": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7
+        },
+        "person": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "support": 4
+        },
+        "procedure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 34,
+          "fp": 0,
+          "fn": 0,
+          "support": 34
+        },
+        "symptom": {
+          "precision": 0.9393939393939394,
+          "recall": 0.9393939393939394,
+          "f1": 0.9393939393939394,
+          "tp": 31,
+          "fp": 2,
+          "fn": 2,
+          "support": 33
+        },
+        "test": {
+          "precision": 0.98,
+          "recall": 0.9607843137254902,
+          "f1": 0.9702970297029702,
+          "tp": 49,
+          "fp": 1,
+          "fn": 2,
+          "support": 51
+        },
+        "micro": {
+          "precision": 0.971830985915493,
+          "recall": 0.9663865546218487,
+          "f1": 0.9691011235955056,
+          "tp": 345,
+          "fp": 10,
+          "fn": 12,
+          "support": 357
+        }
+      },
+      "micro_f1_by_source": {
+        "general_health": {
+          "exact": 0.9677419354838709,
+          "relaxed": 0.9677419354838709
+        },
+        "hospital_doc": {
+          "exact": 0.9385113268608415,
+          "relaxed": 0.970873786407767
+        },
+        "patient_report": {
+          "exact": 0.9384615384615385,
+          "relaxed": 0.9769230769230769
+        },
+        "trap": {
+          "exact": 0.8421052631578948,
+          "relaxed": 0.8421052631578948
+        }
+      },
+      "by_subset": {
+        "core": {
+          "exact": {
+            "disease": {
+              "precision": 0.9605263157894737,
+              "recall": 0.9605263157894737,
+              "f1": 0.9605263157894737,
+              "tp": 73,
+              "fp": 3,
+              "fn": 3,
+              "support": 76
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "support": 24
+            },
+            "micro": {
+              "precision": 0.9509803921568627,
+              "recall": 0.9603960396039604,
+              "f1": 0.9556650246305418,
+              "tp": 291,
+              "fp": 15,
+              "fn": 12,
+              "support": 303
+            }
+          },
+          "relaxed": {
+            "disease": {
+              "precision": 0.9868421052631579,
+              "recall": 0.9868421052631579,
+              "f1": 0.9868421052631579,
+              "tp": 75,
+              "fp": 1,
+              "fn": 1,
+              "support": 76
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "support": 24
+            },
+            "micro": {
+              "precision": 0.9705882352941176,
+              "recall": 0.9801980198019802,
+              "f1": 0.9753694581280787,
+              "tp": 297,
+              "fp": 9,
+              "fn": 6,
+              "support": 303
+            }
+          }
+        },
+        "out_of_lexicon": {
+          "exact": {
+            "disease": {
+              "precision": 0.7222222222222222,
+              "recall": 0.7647058823529411,
+              "f1": 0.7428571428571428,
+              "tp": 13,
+              "fp": 5,
+              "fn": 4,
+              "support": 17
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 0.8421052631578947,
+              "f1": 0.9142857142857143,
+              "tp": 16,
+              "fp": 0,
+              "fn": 3,
+              "support": 19
+            },
+            "micro": {
+              "precision": 0.8979591836734694,
+              "recall": 0.8148148148148148,
+              "f1": 0.8543689320388349,
+              "tp": 44,
+              "fp": 5,
+              "fn": 10,
+              "support": 54
+            }
+          },
+          "relaxed": {
+            "disease": {
+              "precision": 0.9444444444444444,
+              "recall": 1.0,
+              "f1": 0.9714285714285714,
+              "tp": 17,
+              "fp": 1,
+              "fn": 0,
+              "support": 17
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 0.8421052631578947,
+              "f1": 0.9142857142857143,
+              "tp": 16,
+              "fp": 0,
+              "fn": 3,
+              "support": 19
+            },
+            "micro": {
+              "precision": 0.9795918367346939,
+              "recall": 0.8888888888888888,
+              "f1": 0.9320388349514563,
+              "tp": 48,
+              "fp": 1,
+              "fn": 6,
+              "support": 54
+            }
+          }
+        }
+      }
+    },
+    "c_bc5cdr_only": {
+      "exact": {
+        "disease": {
+          "precision": 0.5148514851485149,
+          "recall": 0.5591397849462365,
+          "f1": 0.5360824742268041,
+          "tp": 52,
+          "fp": 49,
+          "fn": 41,
+          "support": 93
+        },
+        "drug": {
+          "precision": 0.6976744186046512,
+          "recall": 0.6976744186046512,
+          "f1": 0.6976744186046512,
+          "tp": 30,
+          "fp": 13,
+          "fn": 13,
+          "support": 43
+        },
+        "micro": {
+          "precision": 0.5694444444444444,
+          "recall": 0.6029411764705882,
+          "f1": 0.5857142857142857,
+          "tp": 82,
+          "fp": 62,
+          "fn": 54,
+          "support": 136
+        }
+      },
+      "relaxed": {
+        "disease": {
+          "precision": 0.6435643564356436,
+          "recall": 0.6989247311827957,
+          "f1": 0.6701030927835052,
+          "tp": 65,
+          "fp": 36,
+          "fn": 28,
+          "support": 93
+        },
+        "drug": {
+          "precision": 0.7441860465116279,
+          "recall": 0.7441860465116279,
+          "f1": 0.7441860465116278,
+          "tp": 32,
+          "fp": 11,
+          "fn": 11,
+          "support": 43
+        },
+        "micro": {
+          "precision": 0.6736111111111112,
+          "recall": 0.7132352941176471,
+          "f1": 0.6928571428571428,
+          "tp": 97,
+          "fp": 47,
+          "fn": 39,
+          "support": 136
+        }
+      },
+      "micro_f1_by_source": {
+        "general_health": {
+          "exact": 0.675,
+          "relaxed": 0.75
+        },
+        "hospital_doc": {
+          "exact": 0.44897959183673475,
+          "relaxed": 0.5510204081632653
+        },
+        "patient_report": {
+          "exact": 0.6599999999999999,
+          "relaxed": 0.7999999999999999
+        },
+        "trap": {
+          "exact": 0.0,
+          "relaxed": 0.0
+        }
+      },
+      "by_subset": {
+        "core": {
+          "exact": {
+            "disease": {
+              "precision": 0.4875,
+              "recall": 0.5131578947368421,
+              "f1": 0.5,
+              "tp": 39,
+              "fp": 41,
+              "fn": 37,
+              "support": 76
+            },
+            "drug": {
+              "precision": 0.5185185185185185,
+              "recall": 0.5833333333333334,
+              "f1": 0.5490196078431373,
+              "tp": 14,
+              "fp": 13,
+              "fn": 10,
+              "support": 24
+            },
+            "micro": {
+              "precision": 0.4953271028037383,
+              "recall": 0.53,
+              "f1": 0.5120772946859904,
+              "tp": 53,
+              "fp": 54,
+              "fn": 47,
+              "support": 100
+            }
+          },
+          "relaxed": {
+            "disease": {
+              "precision": 0.6,
+              "recall": 0.631578947368421,
+              "f1": 0.6153846153846154,
+              "tp": 48,
+              "fp": 32,
+              "fn": 28,
+              "support": 76
+            },
+            "drug": {
+              "precision": 0.5925925925925926,
+              "recall": 0.6666666666666666,
+              "f1": 0.627450980392157,
+              "tp": 16,
+              "fp": 11,
+              "fn": 8,
+              "support": 24
+            },
+            "micro": {
+              "precision": 0.5981308411214953,
+              "recall": 0.64,
+              "f1": 0.6183574879227053,
+              "tp": 64,
+              "fp": 43,
+              "fn": 36,
+              "support": 100
+            }
+          }
+        },
+        "out_of_lexicon": {
+          "exact": {
+            "disease": {
+              "precision": 0.6190476190476191,
+              "recall": 0.7647058823529411,
+              "f1": 0.6842105263157895,
+              "tp": 13,
+              "fp": 8,
+              "fn": 4,
+              "support": 17
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 0.8421052631578947,
+              "f1": 0.9142857142857143,
+              "tp": 16,
+              "fp": 0,
+              "fn": 3,
+              "support": 19
+            },
+            "micro": {
+              "precision": 0.7837837837837838,
+              "recall": 0.8055555555555556,
+              "f1": 0.7945205479452055,
+              "tp": 29,
+              "fp": 8,
+              "fn": 7,
+              "support": 36
+            }
+          },
+          "relaxed": {
+            "disease": {
+              "precision": 0.8095238095238095,
+              "recall": 1.0,
+              "f1": 0.8947368421052632,
+              "tp": 17,
+              "fp": 4,
+              "fn": 0,
+              "support": 17
+            },
+            "drug": {
+              "precision": 1.0,
+              "recall": 0.8421052631578947,
+              "f1": 0.9142857142857143,
+              "tp": 16,
+              "fp": 0,
+              "fn": 3,
+              "support": 19
+            },
+            "micro": {
+              "precision": 0.8918918918918919,
+              "recall": 0.9166666666666666,
+              "f1": 0.9041095890410958,
+              "tp": 33,
+              "fp": 4,
+              "fn": 3,
+              "support": 36
+            }
+          }
+        }
+      }
+    }
+  }
+}

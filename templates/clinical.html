@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical Evidence | Sunrise AI</title>
+<style>
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f8fb; color: #1a202c; }
+.header { background: #2a89ac; color: white; padding: 15px 25px; font-size: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.header nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.header nav a, .header nav button { color: white; text-decoration: none; background: #144d5e; padding: 8px 15px; border-radius: 5px; font-size: 15px; border: 0; font-family: inherit; cursor: pointer; }
+.header nav a:hover, .header nav button:hover, .header nav a.current { background: #0f3c4a; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+.panel { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 22px 24px; margin-bottom: 20px; }
+.panel h1 { margin: 0 0 6px; font-size: 22px; color: #144d5e; }
+.muted { color: #4a5568; font-size: 14px; line-height: 1.5; }
+textarea { width: 100%; box-sizing: border-box; min-height: 80px; padding: 12px; border: 1px solid #cbd5e0; border-radius: 8px; font: inherit; font-size: 15px; resize: vertical; }
+.btn { background: #1f6f8b; color: white; border: 0; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
+.btn:hover { background: #15576e; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn-danger { background: #c53030; }
+.btn-danger:hover { background: #9b2c2c; }
+.row { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.loading { display: none; color: #1f6f8b; font-size: 14px; }
+.loading.show { display: inline-flex; align-items: center; gap: 8px; }
+.spinner { width: 16px; height: 16px; border: 3px solid #bee3f8; border-top-color: #1f6f8b; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { background: #fdecea; color: #8a1c12; border: 1px solid #f5c2bd; padding: 12px 16px; border-radius: 8px; font-size: 14px; }
+.warning { background: #fff8e1; color: #744210; border: 1px solid #f6e05e; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin: 6px 0 0; }
+.notice { background: #fdecea; color: #8a1c12; border-left: 4px solid #c53030; padding: 10px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+.label { display: inline-block; background: #144d5e; color: white; border-radius: 4px; padding: 4px 10px; font-size: 12px; font-weight: bold; }
+.summary { font-size: 14px; line-height: 1.6; }
+.summary blockquote { margin: 8px 0; padding: 8px 12px; background: #fdecea; border-left: 4px solid #c53030; color: #742a2a; }
+.summary h2 { font-size: 18px; color: #144d5e; margin: 12px 0 4px; }
+.summary h3 { font-size: 15px; color: #144d5e; margin: 14px 0 4px; }
+.summary a { color: #1f6f8b; }
+.badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap; }
+.badge-pending_review { background: #feebc8; color: #7b341e; }
+.badge-approved { background: #c6f6d5; color: #22543d; }
+.badge-rejected { background: #fed7d7; color: #822727; }
+.review { border-top: 1px solid #edf2f7; padding: 14px 0; }
+.review summary { cursor: pointer; color: #1f6f8b; font-size: 14px; margin-top: 6px; }
+.filters a { color: #1f6f8b; margin-right: 12px; font-size: 14px; }
+.filters a.current { font-weight: bold; text-decoration: none; color: #1a202c; }
+.decide { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; margin-top: 10px; }
+.decide textarea { min-height: 44px; flex: 1; min-width: 220px; }
+.empty { color: #718096; font-style: italic; font-size: 14px; }
+@media (max-width: 700px) { .header { font-size: 16px; padding: 12px 15px; } .panel { padding: 16px; } }
+</style>
+{% include "_fx.html" %}
+</head>
+<body>
+<div class="header">
+    <span>🩺 Clinical Evidence</span>
+    <nav>
+        <a href="/clinical" class="{{ 'current' if view == 'request' else '' }}">New summary</a>
+        <a href="/clinical/reviews" class="{{ 'current' if view == 'reviews' else '' }}">Review queue</a>
+        <a href="/research">Research library</a>
+        <a href="/dashboard">Back</a>
+        <form method="POST" action="/logout" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+</div>
+
+<div class="wrap">
+    {% include "_flash.html" %}
+    <p class="notice">Not a diagnosis or prescription; the clinician remains responsible for every clinical decision. Summaries stay "pending review" until a clinician approves them.</p>
+
+    {% if view == 'request' %}
+    <div class="panel">
+        <h1>Request an evidence summary</h1>
+        <p class="muted">The summary uses only literature and guidelines in the hospital research library (PubMed abstracts and admin-uploaded open-access documents). It is not a systematic review. Patient-specific dosing or diagnosis requests are not answered.</p>
+        <form method="POST" action="/clinical" id="clinical-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="question" class="muted">Clinical question</label>
+            <textarea id="question" name="question" maxlength="1000" required placeholder="e.g. What is the evidence for potassium-enriched salt substitutes in adults with hypertension?">{{ question }}</textarea>
+            <div class="row">
+                <button type="submit" class="btn" id="clinical-submit">Build summary</button>
+                <span class="loading" id="clinical-loading" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span>Retrieving evidence and drafting the summary…</span>
+            </div>
+        </form>
+    </div>
+
+    {% if error %}<div class="panel"><p class="error" role="alert">{{ error }}</p></div>{% endif %}
+
+    {% if summary %}
+    <div class="panel" aria-live="polite">
+        <span class="label">{{ summary.label }}</span>
+        <span class="badge badge-pending_review">pending review</span>
+        <span class="muted">Saved as summary #{{ summary.id }}</span>
+        {% for warning in summary.warnings %}<p class="warning">⚠ {{ warning }}</p>{% endfor %}
+        <div class="summary">{{ summary.summary_markdown | research_markdown }}</div>
+        <p><a href="/clinical/reviews">Open the review queue</a> to approve or reject it.</p>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if view == 'reviews' %}
+    <div class="panel">
+        <h1>Review queue</h1>
+        <div class="filters">
+            {% for key, text in [('pending_review', 'Pending'), ('approved', 'Approved'), ('rejected', 'Rejected'), ('all', 'All')] %}
+            <a href="/clinical/reviews?status={{ key }}" class="{{ 'current' if status_filter == key else '' }}">{{ text }}</a>
+            {% endfor %}
+        </div>
+        {% if not reviews %}
+        <p class="empty">No summaries in this list.</p>
+        {% endif %}
+        {% for r in reviews %}
+        <div class="review">
+            <div><span class="badge badge-{{ r.status }}">{{ r.status | replace('_', ' ') }}</span>
+                <strong>#{{ r.id }}</strong> {{ r.question }}</div>
+            <div class="muted">Requested by {{ r.created_by }} on {{ r.created_at }} UTC{% if r.reviewer %} · {{ r.status | replace('_', ' ') }} by {{ r.reviewer }} on {{ r.reviewed_at }} UTC{% endif %}</div>
+            {% if r.reviewer_notes %}<div class="muted">Reviewer notes: {{ r.reviewer_notes }}</div>{% endif %}
+            {% for warning in r.warnings %}<p class="warning">⚠ {{ warning }}</p>{% endfor %}
+            <details {% if r.status == 'pending_review' %}open{% endif %}>
+                <summary>Show summary</summary>
+                <div class="summary">{{ r.summary_markdown | research_markdown }}</div>
+            </details>
+            {% if r.status == 'pending_review' %}
+            <form method="POST" action="/clinical/reviews/{{ r.id }}" class="decide">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <textarea name="notes" maxlength="2000" placeholder="Reviewer notes (required when rejecting)" aria-label="Reviewer notes for summary {{ r.id }}"></textarea>
+                <button type="submit" name="decision" value="approve" class="btn">Approve</button>
+                <button type="submit" name="decision" value="reject" class="btn btn-danger">Reject</button>
+            </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+<script>
+(function () {
+    var form = document.getElementById('clinical-form');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+        var button = document.getElementById('clinical-submit');
+        button.disabled = true;
+        button.textContent = 'Working…';
+        document.getElementById('clinical-loading').classList.add('show');
+    });
+})();
+</script>
+</body>
+</html>

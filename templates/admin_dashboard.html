@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Panel | Sunrise AI</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; }
+
+        /* Sidebar */
+        .sidebar { width: 250px; height: 100vh; background: #144d5e; color: white; padding: 20px; position: fixed; box-sizing: border-box; overflow-y: auto; }
+        .sidebar h2 { font-size: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 20px; }
+        .nav-item { padding: 15px; cursor: pointer; border-radius: 8px; margin-bottom: 5px; transition: 0.3s; color: #cbd5e0; text-decoration: none; display: block; }
+        .nav-item:hover { background: rgba(255,255,255,0.1); color: white; }
+        .active { background: #1f6f8b; color: white; }
+        .logout-button { width: 100%; text-align: left; background: none; border: 0; font: inherit; font-size: 16px; color: #feb2b2; }
+
+        /* Main Content */
+        .main-content { margin-left: 250px; flex: 1; padding: 40px; min-width: 0; }
+        .admin-section { scroll-margin-top: 24px; }
+        .admin-section[hidden] { display: none; }
+        .admin-section:target > .table-container:first-child { outline: 3px solid #1f6f8b; outline-offset: 2px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 12px; flex-wrap: wrap; }
+
+        /* Stats Cards */
+        .stats-container { display: flex; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
+        .card { background: white; flex: 1; min-width: 180px; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .card h3 { margin: 0; color: #718096; font-size: 14px; text-transform: uppercase; }
+        .card p { margin: 10px 0 0; font-size: 28px; font-weight: bold; color: #1a202c; }
+        .health-list { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; line-height: 1.8; color: #2d3748; }
+        .ok { color: #2f855a; font-weight: bold; }
+        .bad { color: #c53030; font-weight: bold; }
+
+        /* Table Styling */
+        .table-container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { text-align: left; padding: 12px; border-bottom: 2px solid #edf2f7; color: #4a5568; }
+        td { padding: 12px; border-bottom: 1px solid #edf2f7; color: #2d3748; font-size: 14px; vertical-align: middle; }
+        tr:hover { background: #f7fafc; }
+        .empty { color: #718096; font-style: italic; }
+
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap; }
+        .badge-active, .badge-booked { background: #c6f6d5; color: #22543d; }
+        .badge-checked_in { background: #bee3f8; color: #2a4365; }
+        .badge-completed { background: #e2e8f0; color: #2d3748; }
+        .badge-cancelled { background: #fed7d7; color: #822727; }
+        .badge-no_show { background: #feebc8; color: #7b341e; }
+        .badge-clinician { background: #e9d8fd; color: #44337a; }
+
+        .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; align-items: center; }
+        .filters input, .filters select, .inline-form select { padding: 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+        .btn { background: #144d5e; color: white; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; text-decoration: none; display: inline-block; }
+        .btn-light { background: #edf2f7; color: #2d3748; }
+        .btn-danger { background: #c53030; }
+        .inline-form { display: inline-flex; gap: 6px; align-items: center; margin: 2px 0; }
+        .pager { display: flex; gap: 10px; align-items: center; margin-top: 15px; font-size: 13px; color: #4a5568; }
+        .upload-form { display:flex;gap:15px;margin-top:15px;align-items:center;flex-wrap:wrap; }
+        .upload-form input[type=file], .upload-form input[type=text] { flex:1; min-width: 200px; padding:8px;border:1px solid #ddd;border-radius:6px;background:#f9f9f9; }
+
+        @media (max-width: 900px) {
+            body { display: block; }
+            .sidebar { position: static; width: 100%; height: auto; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+            .sidebar h2 { width: 100%; margin: 0 0 8px; padding-bottom: 8px; }
+            .nav-item { padding: 8px 10px; margin: 0; }
+            .sidebar-bottom { margin-top: 0 !important; }
+            .main-content { margin-left: 0; padding: 16px; }
+        }
+    </style>
+{% include "_fx.html" %}
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Sunrise Admin</h2>
+        <a href="/admin_dashboard#dashboard" class="nav-item active">📊 Dashboard</a>
+        <a href="/admin_dashboard#appointments" class="nav-item">📅 Appointments</a>
+        <a href="/admin_dashboard#patients" class="nav-item">👥 Patients</a>
+        <a href="/admin_dashboard#analytics" class="nav-item">🤖 AI Analytics</a>
+        <a href="/admin_dashboard#audit" class="nav-item">🛡️ Audit Log</a>
+        <a href="/admin/verify" class="nav-item">🔎 Verify / Check-in</a>
+        <a href="/admin/research" class="nav-item">📚 Research Library</a>
+        <a href="/admin/evaluation" class="nav-item">🧪 RAG Evaluation</a>
+        <div class="sidebar-bottom" style="margin-top: 50px;">
+            <form method="POST" action="/logout" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="nav-item logout-button">🚪 Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% include "_flash.html" %}
+        <p id="admin-upload-status" role="status" aria-live="polite" hidden style="background:#e3f2fd;color:#164b5f;padding:12px 16px;border-radius:8px;"></p>
+
+        <section class="admin-section" id="dashboard">
+        <div class="header">
+            <h1 style="margin:0; color: #1a202c;">Hospital Overview</h1>
+            <div style="color: #718096;">Hospital administration</div>
+        </div>
+
+        <div class="stats-container">
+            <div class="card">
+                <h3>Total Registered Patients</h3>
+                <p>{{ total_patients }}</p>
+            </div>
+            <div class="card">
+                <h3>Today's Appointments</h3>
+                <p>{{ today_count }}</p>
+            </div>
+            <div class="card">
+                <h3>System Health</h3>
+                <p style="font-size: 18px;" class="{{ 'ok' if health.ok else 'bad' }}">● {{ 'All checks passing' if health.ok else 'Attention needed' }}</p>
+                <ul class="health-list">
+                    <li>Search index (FAISS): <span class="{{ 'ok' if health.faiss_loaded else 'bad' }}">{{ 'loaded' if health.faiss_loaded else 'not loaded' }}</span> · {{ health.vector_count }} vectors</li>
+                    <li>LLM keys: Gemini <span class="{{ 'ok' if health.gemini_configured else 'bad' }}">{{ 'yes' if health.gemini_configured else 'no' }}</span>, Groq <span class="{{ 'ok' if health.groq_configured else 'bad' }}">{{ 'yes' if health.groq_configured else 'no' }}</span>{% if health.llm_primary %} · primary {{ health.llm_primary }}, fallback {{ 'on' if health.llm_fallback else 'off' }}{% endif %}{% if health.llm_cooldowns %} · <span class="bad">cooling down: {{ health.llm_cooldowns | join(', ') }}</span>{% endif %}</li>
+                    <li>Users DB: <span class="{{ 'ok' if health.users_db else 'bad' }}">{{ 'reachable' if health.users_db else 'unreachable' }}</span> · Appointments DB: <span class="{{ 'ok' if health.appointments_db else 'bad' }}">{{ 'reachable' if health.appointments_db else 'unreachable' }}</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="table-container" style="margin-bottom: 30px; border-top: 4px solid #144d5e;">
+            <h2 style="margin:0; font-size: 18px; color: #144d5e;">📚 Hospital Policies</h2>
+            <p style="font-size: 13px; color: #666;">Upload a PDF policy to make it searchable by the patient assistant.</p>
+            <form action="/admin_upload" method="POST" enctype="multipart/form-data" data-upload-endpoint="/api/upload_policy" data-file-field="policy_file" data-anchor="dashboard" class="upload-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="file" name="policy_file" accept=".pdf,application/pdf" required>
+                <button type="submit" class="btn" style="padding:10px 25px;">Upload Policy</button>
+            </form>
+            <table>
+                <thead><tr><th>Document</th><th>Status</th><th>Uploaded</th><th>Actions</th></tr></thead>
+                <tbody>
+                {% for document in policy_documents %}
+                    <tr>
+                        <td>{{ document.original_name }}</td>
+                        <td>{{ document.status }}{% if document.error %} — {{ document.error }}{% endif %}</td>
+                        <td>{{ document.created_at }}</td>
+                        <td>
+                            <form method="POST" action="/admin/documents/{{ document.id }}/reindex" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="next" value="/admin_dashboard#dashboard">
+                                <button type="submit" class="btn btn-light">Re-index</button>
+                            </form>
+                            <form method="POST" action="/admin/documents/{{ document.id }}/delete" class="inline-form" onsubmit="return confirm('Delete this policy and remove it from search?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="next" value="/admin_dashboard#dashboard">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4" class="empty">No hospital policies uploaded through the admin panel yet. The base hospital index is still searchable.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container" style="margin-bottom: 30px;">
+            <h2 style="margin:0; font-size: 18px; color: #144d5e;">🗂️ Legacy Patient Record Files</h2>
+            <p style="font-size: 13px; color: #666;">Files in <code>patient_records/</code> are shown to a patient only after you link them to that account here.</p>
+            <table>
+                <thead><tr><th>File</th><th>Linked account</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for filename, owner in legacy_files %}
+                    <tr>
+                        <td>{{ filename }}</td>
+                        <td>{% if owner %}<a href="/admin/patients/{{ owner }}">{{ owner }}</a>{% else %}<span class="empty">Not linked</span>{% endif %}</td>
+                        <td>
+                            {% if owner %}
+                            <form method="POST" action="/admin/legacy/unlink" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="filename" value="{{ filename }}">
+                                <input type="hidden" name="next" value="/admin_dashboard#dashboard">
+                                <button type="submit" class="btn btn-light">Unlink</button>
+                            </form>
+                            {% else %}
+                            <form method="POST" action="/admin/legacy/link" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="filename" value="{{ filename }}">
+                                <input type="hidden" name="next" value="/admin_dashboard#dashboard">
+                                <input type="text" name="username" list="patient-usernames" placeholder="Patient username" required style="padding:6px;border:1px solid #ddd;border-radius:6px;">
+                                <button type="submit" class="btn">Link</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="3" class="empty">No legacy record files found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        </section>
+
+        <section class="admin-section" id="patients">
+        <div class="table-container" style="margin-bottom:30px;">
+            <h2 style="margin:0; font-size:18px;">Registered Patients</h2>
+            <form method="GET" action="/admin_dashboard#patients" class="filters">
+                <input type="search" name="q" value="{{ patient_query }}" placeholder="Search name or username">
+                <button type="submit" class="btn">Search</button>
+                {% if patient_query %}<a href="/admin_dashboard#patients" class="btn btn-light">Clear</a>{% endif %}
+            </form>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.fullname or 'Name not provided' }}</td>
+                        <td>{{ patient.username }}</td>
+                        <td>{% if patient.role == 'clinician' %}<span class="badge badge-clinician">Clinician</span>{% else %}Patient{% endif %}</td>
+                        <td>
+                            <a href="/admin/patients/{{ patient.username }}" class="btn btn-light">Records</a>
+                            <form method="POST" action="/admin/users/{{ patient.username }}/role" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="next" value="{{ admin_url('patients') }}">
+                                {% if patient.role == 'clinician' %}
+                                <input type="hidden" name="role" value="patient">
+                                <button type="submit" class="btn btn-light">Demote to patient</button>
+                                {% else %}
+                                <input type="hidden" name="role" value="clinician">
+                                <button type="submit" class="btn btn-light">Promote to clinician</button>
+                                {% endif %}
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="empty">{% if patient_query %}No patients match “{{ patient_query }}”.{% else %}No patient accounts registered yet.{% endif %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="pager">
+                {% if patients_pagination.has_prev %}<a class="btn btn-light" href="{{ admin_url('patients', patients_page=patients_pagination.page - 1) }}">‹ Previous</a>{% endif %}
+                <span>Page {{ patients_pagination.page }} of {{ patients_pagination.pages }} · {{ patients_pagination.total }} patient(s)</span>
+                {% if patients_pagination.has_next %}<a class="btn btn-light" href="{{ admin_url('patients', patients_page=patients_pagination.page + 1) }}">Next ›</a>{% endif %}
+            </div>
+        </div>
+        <div class="table-container" style="margin-bottom:30px;border-top:4px solid #2a89ac;">
+            <h2 style="margin:0;font-size:18px;color:#144d5e;">📤 Patient Medical Reports</h2>
+            <p style="font-size:13px;color:#666;">Select an existing patient account and upload their report. Text is stored in SQLite and indexed privately for that patient.</p>
+            <form action="/admin_upload" method="POST" enctype="multipart/form-data" data-upload-endpoint="/api/upload_report" data-file-field="report_file" data-anchor="patients" class="upload-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="text" name="patient_username" list="patient-usernames" placeholder="Patient Username" autocomplete="off" required>
+                <input type="file" name="report_file" accept=".pdf,.docx,.txt,.csv" required>
+                <button type="submit" class="btn" style="padding:10px 25px;">Upload Report</button>
+            </form>
+            <datalist id="patient-usernames">
+                {% for username in patient_usernames %}<option value="{{ username }}">{% endfor %}
+            </datalist>
+        </div>
+        </section>
+
+        <section class="admin-section" id="appointments">
+        <div class="table-container" style="margin-bottom:30px;">
+            <h2 style="margin:0; font-size: 18px;">All Appointments</h2>
+            <form method="GET" action="/admin_dashboard#appointments" class="filters">
+                <input type="date" name="apt_date" value="{{ apt_filters.date }}" aria-label="Date">
+                <select name="apt_department" aria-label="Department">
+                    <option value="">All departments</option>
+                    {% for department in departments %}<option value="{{ department }}" {% if apt_filters.department == department %}selected{% endif %}>{{ department }}</option>{% endfor %}
+                </select>
+                <select name="apt_status" aria-label="Status">
+                    <option value="">All statuses</option>
+                    {% for status in statuses %}<option value="{{ status }}" {% if apt_filters.status == status %}selected{% endif %}>{{ status_labels[status] }}</option>{% endfor %}
+                </select>
+                <input type="search" name="apt_q" value="{{ apt_filters.q }}" placeholder="Username or token">
+                <button type="submit" class="btn">Filter</button>
+                <a href="/admin_dashboard#appointments" class="btn btn-light">Reset</a>
+                <a href="/admin/verify" class="btn btn-light">Verify a slip</a>
+            </form>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient Username</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Token</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for apt in appointments %}
+                    <tr>
+                        <td>{{ apt.id }}</td>
+                        <td><strong>{{ apt.username }}</strong></td>
+                        <td>{{ apt.department }}</td>
+                        <td>{{ apt.date }}</td>
+                        <td>{{ apt.time }}</td>
+                        <td>{{ apt.token }}</td>
+                        <td><span class="badge badge-{{ apt.status }}">{{ apt.status_label }}</span></td>
+                        <td>
+                            {% if apt.status != 'cancelled' %}
+                            <form method="POST" action="/admin/appointments/{{ apt.id }}/status" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="next" value="{{ admin_url('appointments') }}">
+                                <select name="status" aria-label="New status for {{ apt.token }}">
+                                    {% for status in statuses if status != 'cancelled' %}<option value="{{ status }}" {% if apt.status == status %}selected{% endif %}>{{ status_labels[status] }}</option>{% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-light">Update</button>
+                            </form>
+                            {% if apt.status in ('booked', 'checked_in') %}
+                            <form method="POST" action="/admin/appointments/{{ apt.id }}/cancel" class="inline-form" onsubmit="return confirm('Cancel appointment {{ apt.token }} and release the slot?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="next" value="{{ admin_url('appointments') }}">
+                                <button type="submit" class="btn btn-danger">Cancel</button>
+                            </form>
+                            {% endif %}
+                            {% else %}
+                            <span class="empty">Cancelled {{ apt.cancelled_at or '' }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8" class="empty">No appointments match these filters.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="pager">
+                {% if apt_pagination.has_prev %}<a class="btn btn-light" href="{{ admin_url('appointments', apt_page=apt_pagination.page - 1) }}">‹ Previous</a>{% endif %}
+                <span>Page {{ apt_pagination.page }} of {{ apt_pagination.pages }} · {{ apt_pagination.total }} appointment(s)</span>
+                {% if apt_pagination.has_next %}<a class="btn btn-light" href="{{ admin_url('appointments', apt_page=apt_pagination.page + 1) }}">Next ›</a>{% endif %}
+            </div>
+        </div>
+        </section>
+
+        <section class="admin-section" id="analytics">
+        <div class="table-container">
+            <h2 style="margin:0; font-size:18px;">AI Assistant Analytics</h2>
+            <p style="font-size:13px;color:#666;">Aggregated chat activity only; patient message contents are not shown here.</p>
+            <div class="stats-container" style="margin:20px 0 0;">
+                <div class="card">
+                    <h3>Total Chat Responses</h3>
+                    <p>{{ chat_metrics[0] }}</p>
+                </div>
+                <div class="card">
+                    <h3>Successful Answers</h3>
+                    <p>{{ chat_metrics[1] }}</p>
+                </div>
+                <div class="card">
+                    <h3>Information Responses</h3>
+                    <p>{{ chat_metrics[2] }}</p>
+                </div>
+                <div class="card">
+                    <h3>Errors</h3>
+                    <p>{{ chat_metrics[3] }}</p>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <section class="admin-section" id="audit">
+        <div class="table-container">
+            <h2 style="margin:0; font-size:18px;">Audit Log</h2>
+            <p style="font-size:13px;color:#666;">Sign-ins, bookings, cancellations, uploads, deletions, role changes and record access. Newest first.</p>
+            <table>
+                <thead><tr><th>Time (UTC)</th><th>Actor</th><th>Role</th><th>Action</th><th>Target</th><th>Outcome</th><th>IP</th><th>Detail</th></tr></thead>
+                <tbody>
+                {% for entry in audit_entries %}
+                    <tr>
+                        <td style="white-space:nowrap;">{{ entry.ts }}</td>
+                        <td>{{ entry.actor or '—' }}</td>
+                        <td>{{ entry.role or '—' }}</td>
+                        <td>{{ entry.action }}</td>
+                        <td>{{ entry.target or '—' }}</td>
+                        <td><span class="badge {{ 'badge-booked' if entry.outcome == 'success' else 'badge-cancelled' }}">{{ entry.outcome }}</span></td>
+                        <td>{{ entry.ip or '—' }}</td>
+                        <td>{{ entry.detail or '' }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="8" class="empty">No audit events recorded yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div class="pager">
+                {% if audit_pagination.has_prev %}<a class="btn btn-light" href="{{ admin_url('audit', audit_page=audit_pagination.page - 1) }}">‹ Newer</a>{% endif %}
+                <span>Page {{ audit_pagination.page }} of {{ audit_pagination.pages }} · {{ audit_pagination.total }} event(s)</span>
+                {% if audit_pagination.has_next %}<a class="btn btn-light" href="{{ admin_url('audit', audit_page=audit_pagination.page + 1) }}">Older ›</a>{% endif %}
+            </div>
+        </div>
+        </section>
+    </div>
+
+    <script>
+        const uploadStatus = document.getElementById('admin-upload-status');
+        document.querySelectorAll('form[data-upload-endpoint]').forEach(function(form) {
+            form.addEventListener('submit', async function(event) {
+                event.preventDefault();
+                const fileField = form.dataset.fileField;
+                const file = form.querySelector('[name="' + fileField + '"]').files[0];
+                const csrfToken = form.querySelector('[name="csrf_token"]').value;
+                const payload = new FormData();
+                payload.append('file', file);
+                if (fileField === 'report_file') {
+                    payload.append(
+                        'patient_username',
+                        form.querySelector('[name="patient_username"]').value.trim()
+                    );
+                }
+
+                const button = form.querySelector('button[type="submit"]');
+                button.disabled = true;
+                uploadStatus.hidden = false;
+                uploadStatus.textContent = 'Extracting, embedding, and indexing the document…';
+                try {
+                    const response = await fetch(form.dataset.uploadEndpoint, {
+                        method: 'POST',
+                        headers: {'X-CSRF-Token': csrfToken},
+                        body: payload
+                    });
+                    const result = await response.json();
+                    if (!response.ok) {
+                        throw new Error(result.detail || 'The document could not be uploaded.');
+                    }
+                    window.location.href = '/admin_dashboard?uploaded=' +
+                        encodeURIComponent(result.id) + '#' + (form.dataset.anchor || 'dashboard');
+                } catch (error) {
+                    uploadStatus.textContent = error.message;
+                    button.disabled = false;
+                }
+            });
+        });
+
+        const sectionLinks = document.querySelectorAll('.sidebar .nav-item[href*="#"]');
+        const adminSections = document.querySelectorAll('.admin-section');
+        function updateActiveSection() {
+            let activeSection = window.location.hash.slice(1) || 'dashboard';
+            if (!Array.from(adminSections).some(function(section) {
+                return section.id === activeSection;
+            })) {
+                activeSection = 'dashboard';
+            }
+            adminSections.forEach(function(section) {
+                section.hidden = section.id !== activeSection;
+            });
+            sectionLinks.forEach(function(link) {
+                const isActive = link.hash.slice(1) === activeSection;
+                link.classList.toggle('active', isActive);
+                if (isActive) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+        window.addEventListener('hashchange', updateActiveSection);
+        window.addEventListener('popstate', updateActiveSection);
+        updateActiveSection();
+    </script>
+
+</body>
+</html>

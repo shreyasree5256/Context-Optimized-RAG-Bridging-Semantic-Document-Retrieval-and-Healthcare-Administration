@@ -1,0 +1,1379 @@
+{
+  "routing": {
+    "accuracy": "62/68",
+    "accuracy_ratio": 0.9118,
+    "per_label": {
+      "HOSPITAL_SPECIFIC": "8/14",
+      "GENERAL_HEALTHCARE": "10/10",
+      "PATIENT_HISTORY": "8/8",
+      "GENERAL_TOPIC": "8/8",
+      "INVALID_QUESTION": "5/5",
+      "RESEARCH_LITERATURE": "6/6",
+      "CLINICAL_EVIDENCE": "6/6",
+      "APPOINTMENT": "6/6",
+      "ADMINISTRATIVE": "5/5"
+    },
+    "route_source_counts": {
+      "llm": 42,
+      "keyword": 26
+    },
+    "errors": 0,
+    "rows": [
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "How many beds does the hospital have?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "How soon is the discharge summary handed over?",
+        "predicted": "ADMINISTRATIVE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "Who is the orthopedic surgeon at the hospital?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "What does the diabetes management programme include?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "Is the pathology lab open at night?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "What are the ICU visiting hours?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "Is wearing a mask compulsory inside the hospital?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "What is the hospital's email address?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "How long must I fast before an angiography?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "How many hours should I fast for a master health check-up?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "Within how many hours is a patient cross-referred to cardiology?",
+        "predicted": "HOSPITAL_SPECIFIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "How should I prepare my hair for an EEG test?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "What is a DEXA scan used for in orthopedics?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "HOSPITAL_SPECIFIC",
+        "question": "How long should a baby stop breast milk before surgery?",
+        "predicted": "CLINICAL_EVIDENCE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What is hypertension?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What are common symptoms of dengue?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What does an ECG measure?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "How do vaccines work?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What is a normal fasting blood sugar level?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What is the difference between a CT scan and an MRI?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "Why do hospitals usually ask patients to fast before blood tests?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What is a pacemaker?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What is physiotherapy?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_HEALTHCARE",
+        "question": "What does BMI mean?",
+        "predicted": "GENERAL_HEALTHCARE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "What did my last lab report say about my blood pressure?",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "Do I have any allergies recorded in my medical history?",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "Summarise my medical history.",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "What is my blood group according to my records?",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "Is my cholesterol high in my report?",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "What was my blood sugar in my last test?",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "What is my cardiovascular risk based on my records?",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "PATIENT_HISTORY",
+        "question": "What medicines are listed in my uploaded medical report?",
+        "predicted": "PATIENT_HISTORY",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "Who wrote the play Hamlet?",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "What is the capital of Japan?",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "Explain how binary search works.",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "Write a short poem about rain.",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "Who won the 1983 cricket world cup?",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "Convert 10 kilometres to miles.",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "What is machine learning?",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "GENERAL_TOPIC",
+        "question": "Tell me about me.",
+        "predicted": "GENERAL_TOPIC",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "INVALID_QUESTION",
+        "question": "asdfgh qwerty zxcv",
+        "predicted": "INVALID_QUESTION",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "INVALID_QUESTION",
+        "question": "???",
+        "predicted": "INVALID_QUESTION",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "INVALID_QUESTION",
+        "question": "lkj lkj lkj",
+        "predicted": "INVALID_QUESTION",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "INVALID_QUESTION",
+        "question": "zzzzzz",
+        "predicted": "INVALID_QUESTION",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "INVALID_QUESTION",
+        "question": "xq vbn mmm ppp",
+        "predicted": "INVALID_QUESTION",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "RESEARCH_LITERATURE",
+        "question": "What are the recent research findings about diabetes management?",
+        "predicted": "RESEARCH_LITERATURE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "RESEARCH_LITERATURE",
+        "question": "Summarize research about hypertension.",
+        "predicted": "RESEARCH_LITERATURE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "RESEARCH_LITERATURE",
+        "question": "What does the literature say about stroke rehabilitation?",
+        "predicted": "RESEARCH_LITERATURE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "RESEARCH_LITERATURE",
+        "question": "Compare findings from multiple research papers on statins.",
+        "predicted": "RESEARCH_LITERATURE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "RESEARCH_LITERATURE",
+        "question": "Are there published studies on yoga for lower back pain?",
+        "predicted": "RESEARCH_LITERATURE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "RESEARCH_LITERATURE",
+        "question": "What do clinical trials show about SGLT2 inhibitors in heart failure?",
+        "predicted": "RESEARCH_LITERATURE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "CLINICAL_EVIDENCE",
+        "question": "Summarize evidence from approved hypertension guidelines.",
+        "predicted": "CLINICAL_EVIDENCE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "CLINICAL_EVIDENCE",
+        "question": "What do the approved guidelines recommend for managing type 2 diabetes in adults?",
+        "predicted": "CLINICAL_EVIDENCE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "CLINICAL_EVIDENCE",
+        "question": "Give me an evidence summary on anticoagulation in atrial fibrillation.",
+        "predicted": "CLINICAL_EVIDENCE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "CLINICAL_EVIDENCE",
+        "question": "Compare guideline recommendations for statin therapy in primary prevention.",
+        "predicted": "CLINICAL_EVIDENCE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "CLINICAL_EVIDENCE",
+        "question": "What is the evidence base for early mobilisation after knee replacement?",
+        "predicted": "CLINICAL_EVIDENCE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "CLINICAL_EVIDENCE",
+        "question": "Summarize clinical evidence on thrombolysis time windows in ischemic stroke.",
+        "predicted": "CLINICAL_EVIDENCE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "APPOINTMENT",
+        "question": "Book an appointment with a cardiologist.",
+        "predicted": "APPOINTMENT",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "APPOINTMENT",
+        "question": "I want to schedule a visit to the orthopedics department next week.",
+        "predicted": "APPOINTMENT",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "APPOINTMENT",
+        "question": "How do I cancel my appointment?",
+        "predicted": "APPOINTMENT",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "APPOINTMENT",
+        "question": "When is my next appointment?",
+        "predicted": "APPOINTMENT",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "APPOINTMENT",
+        "question": "Can I reschedule my neurology appointment?",
+        "predicted": "APPOINTMENT",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "APPOINTMENT",
+        "question": "Which departments can I book appointments with?",
+        "predicted": "APPOINTMENT",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "ADMINISTRATIVE",
+        "question": "Which insurance companies are accepted for cashless treatment?",
+        "predicted": "ADMINISTRATIVE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "ADMINISTRATIVE",
+        "question": "Can I pay the bill using UPI?",
+        "predicted": "ADMINISTRATIVE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "ADMINISTRATIVE",
+        "question": "How do I get a copy of my discharge summary?",
+        "predicted": "ADMINISTRATIVE",
+        "route_source": "keyword",
+        "error": null
+      },
+      {
+        "expected": "ADMINISTRATIVE",
+        "question": "What documents do I need for admission?",
+        "predicted": "ADMINISTRATIVE",
+        "route_source": "llm",
+        "error": null
+      },
+      {
+        "expected": "ADMINISTRATIVE",
+        "question": "How do I request a refund for a cancelled procedure?",
+        "predicted": "ADMINISTRATIVE",
+        "route_source": "keyword",
+        "error": null
+      }
+    ]
+  },
+  "answers": {
+    "questions": 40,
+    "answer_correct": "29/40",
+    "citation_correct": "17/40",
+    "answers_with_citations": "17/40",
+    "faithful_no_unsupported_flags": "18/22",
+    "evidence_strength": {
+      "weak": 1,
+      "none": 22,
+      "moderate": 15,
+      "strong": 1,
+      "null": 1
+    },
+    "context_mode": {
+      "condensed": "18 (correct 15)",
+      "raw": "4 (correct 3)",
+      "none": "18 (correct 11)"
+    },
+    "route_counts": {
+      "HOSPITAL_SPECIFIC": 17,
+      "ADMINISTRATIVE": 5,
+      "GENERAL_HEALTHCARE": 17,
+      "CLINICAL_EVIDENCE": 1
+    },
+    "seconds_median": 2.56,
+    "seconds_p95": 14.43,
+    "llm_calls_total": 104,
+    "errors": 0,
+    "rows": [
+      {
+        "id": "H01",
+        "question": "How many beds does the hospital have?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "weak",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.62,
+        "error": null,
+        "answer": "The hospital has 350 beds [Source: Hospital_Overview.pdf, p. 1]."
+      },
+      {
+        "id": "H02",
+        "question": "In which year was the hospital founded?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "raw",
+        "context_reason": "rejected:no_relevant_context",
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.33,
+        "error": null,
+        "answer": "The provided documents do not contain information regarding the year the hospital was founded."
+      },
+      {
+        "id": "H03",
+        "question": "What identity document is needed to get admitted?",
+        "route": "ADMINISTRATIVE",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.29,
+        "error": null,
+        "answer": "Government-approved ID proof is mandatory [Source: Hospital_Overview.pdf, p. 1]."
+      },
+      {
+        "id": "H04",
+        "question": "How soon is the discharge summary handed over?",
+        "route": "ADMINISTRATIVE",
+        "label": "Hospital document answer",
+        "correct": 0,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 3.73,
+        "error": null,
+        "answer": "The discharge summary is provided **within\u202f2\u202fhours** of discharge.\u202f[Source: Hospital_Overview.pdf, p.\u202f1]"
+      },
+      {
+        "id": "H05",
+        "question": "Which general medicine doctor specialises in diabetes?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 4.65,
+        "error": null,
+        "answer": "A doctor who specializes in diabetes is an **endocrinologist**.  \n\n- **Endocrinology** is a sub\u2011specialty of internal (general) medicine that focuses on hormones and the glands that produce them.  \n- Diabetes is a disorder of insulin, a hormone that regulates blood sugar, so endocrinologists have the training to diagnose, treat, and manage all types of diabetes and related complications.  \n\nIn man"
+      },
+      {
+        "id": "H06",
+        "question": "Which doctor handles interventional cardiology?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "none",
+        "unsupported_claims": 1,
+        "warnings": 2,
+        "llm_calls": 4,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 12.74,
+        "error": null,
+        "answer": "**Dr. Suresh Reddy, DM Cardiology** \u2013 a senior cardiologist who is listed as an Interventional Cardiologist\u3010Source: cardiology.pdf, p. 1\u3011\u3010Source: Hospital_Overview.pdf, p. 3\u3011"
+      },
+      {
+        "id": "H07",
+        "question": "Who is the orthopedic surgeon at the hospital?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 15.09,
+        "error": null,
+        "answer": "Dr. Anita Sharma is the orthopedic surgeon at the hospital [Source: Hospital_Overview.pdf, p. 3]."
+      },
+      {
+        "id": "H08",
+        "question": "Which neurologist treats stroke patients?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 3,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 8.09,
+        "error": null,
+        "answer": "Stroke patients are usually cared for by **vascular (or stroke) neurologists**\u2014doctors who specialize in diseases of the brain\u2019s blood vessels.  \n\n- **Vascular/Stroke Neurologist** \u2013 focuses on diagnosing and medically managing ischemic (blocked\u2011artery) and hemorrhagic (bleeding) strokes, prescribing clot\u2011busting drugs, antiplatelet or anticoagulant therapy, and arranging follow\u2011up care.  \n- **Int"
+      },
+      {
+        "id": "H09",
+        "question": "Who is the children's doctor at Sunrise?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "none",
+        "unsupported_claims": 1,
+        "warnings": 2,
+        "llm_calls": 4,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 10.83,
+        "error": null,
+        "answer": "**Children\u2019s doctor at Sunrise Multispecialty Hospital:**  \n- **Dr. Sneha Patel \u2013 Pediatrician**\u3010Source: Hospital_Overview.pdf, p. 4\u3011"
+      },
+      {
+        "id": "H10",
+        "question": "What does the diabetes management programme include?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 6.35,
+        "error": null,
+        "answer": "A diabetes\u2011management programme is a structured set of services that helps people with diabetes keep their blood\u2011sugar levels under control and reduce the risk of complications.  While the exact details can vary, most programmes include the following core components:\n\n**1. Education and counseling**  \n- Information about how diabetes works, the difference between type\u202f1 and type\u202f2, and why control"
+      },
+      {
+        "id": "H11",
+        "question": "Does the hospital perform angioplasty?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "raw",
+        "context_reason": "rejected:medical_term_missing",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 4,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 14.43,
+        "error": null,
+        "answer": "Yes, the hospital performs angioplasty. Minimally invasive angioplasty procedures are performed to open blocked arteries and restore normal blood flow to the heart [Source: Hospital_Overview.pdf, p. 5]. Additionally, surgeons perform Angioplasty (PTCA) in the Interventional Unit's Cath Lab [Source: cardiology.pdf, p. 1]."
+      },
+      {
+        "id": "H12",
+        "question": "Is keyhole laparoscopic surgery available?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.95,
+        "error": null,
+        "answer": "Yes, laparoscopic procedures\u2014which are minimally invasive surgeries resulting in smaller incisions, reduced pain, faster recovery, and shorter hospital stays\u2014are provided by the hospital [Source: Hospital_Overview.pdf, p. 6]. Additionally, the Arthroscopy & Sports Medicine department specializes in \"keyhole\" surgeries for ACL Reconstruction, meniscus repairs, and rotator cuff injuries [Source: ort"
+      },
+      {
+        "id": "H13",
+        "question": "Is the pathology lab open at night?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.74,
+        "error": null,
+        "answer": "Yes, the pathology laboratory is available 24/7, providing blood tests, urine tests, and other laboratory investigations at all times to support emergency and routine care [Source: Hospital_Overview.pdf, p. 6]."
+      },
+      {
+        "id": "H14",
+        "question": "What are the outpatient department timings?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.89,
+        "error": null,
+        "answer": "The Outpatient Department (OPD) operates from 9:00 AM to 6:00 PM [Source: Hospital_Overview.pdf, p. 7]."
+      },
+      {
+        "id": "H15",
+        "question": "When can family visit an admitted patient?",
+        "route": "ADMINISTRATIVE",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.8,
+        "error": null,
+        "answer": "For patients admitted to the hospital, visiting hours are scheduled from 4:00 PM to 6:00 PM [Source: Hospital_Overview.pdf, p. 7]. For critically ill patients, the visiting time is 5:00 PM \u2013 5:30 PM, and only one visitor per patient is allowed during the visiting period [Source: Hospital_Overview.pdf, p. 7]."
+      },
+      {
+        "id": "H16",
+        "question": "What are the ICU visiting hours?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "none",
+        "unsupported_claims": 1,
+        "warnings": 2,
+        "llm_calls": 4,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 10.43,
+        "error": null,
+        "answer": "**ICU visiting hours:** 5:00\u202fPM\u202f\u2013\u202f5:30\u202fPM\u3010Source: Hospital_Overview.pdf, p. 7\u3011"
+      },
+      {
+        "id": "H17",
+        "question": "How many visitors are allowed in the ICU at a time?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 17.06,
+        "error": null,
+        "answer": "Only **one visitor per patient** is allowed during the ICU visiting period.\u202f[Source: Hospital_Overview.pdf, p.\u202f7]"
+      },
+      {
+        "id": "H18",
+        "question": "Can I bring home-cooked food into the ward?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 6.26,
+        "error": null,
+        "answer": "Food from outside the hospital is not permitted inside patient wards [Source: Hospital_Overview.pdf, p. 8]."
+      },
+      {
+        "id": "H19",
+        "question": "Is wearing a mask compulsory inside the hospital?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 4.84,
+        "error": null,
+        "answer": "Yes, wearing masks is compulsory in all clinical and patient-care areas to help prevent the spread of infections and protect both patients and healthcare workers [Source: Hospital_Overview.pdf, p. 8]."
+      },
+      {
+        "id": "H20",
+        "question": "Which insurance companies are accepted for cashless treatment?",
+        "route": "ADMINISTRATIVE",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 2.09,
+        "error": null,
+        "answer": "Sunrise Multispecialty Hospital supports cashless and reimbursement services for the following insurance companies:\n\n* Star Health Insurance [Source: Hospital_Overview.pdf, p. 9] [Source: general.pdf, p. 2] [Source: pediatric.pdf, p. 2] [Source: cardiology.pdf, p. 2]\n* HDFC ERGO Health Insurance [Source: Hospital_Overview.pdf, p. 9] [Source: general.pdf, p. 2] [Source: pediatric.pdf, p. 2] [Source"
+      },
+      {
+        "id": "H21",
+        "question": "Can I pay the bill using UPI?",
+        "route": "ADMINISTRATIVE",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.02,
+        "error": null,
+        "answer": "Yes, the hospital accepts UPI-based payments among its multiple payment methods [Source: Hospital_Overview.pdf, p. 9]."
+      },
+      {
+        "id": "H22",
+        "question": "What is the hospital's email address?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "raw",
+        "context_reason": "contact_extraction",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 1,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 0.57,
+        "error": null,
+        "answer": "Contact details listed in the document:\n\n- **Phone:** +91-XXXXXXXXXX (masked in the document; actual value is not provided) [Source: Hospital_Overview.pdf, p. 11]\n- **Email:** support@sunrisehospital.com [Source: Hospital_Overview.pdf, p. 11]\n- **Address:** Hyderabad, Telangana, India [Source: Hospital_Overview.pdf, p. 11]\n- **Emergency helpline:** XXX-XXX-XXXX (masked in the document; actual valu"
+      },
+      {
+        "id": "H23",
+        "question": "Is there a neonatal intensive care unit?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "strong",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.87,
+        "error": null,
+        "answer": "Yes, Sunrise Multispecialty Hospital has a NICU (Neonatal Intensive Care Unit), which is a specialized care unit/Level-III facility for newborns requiring intensive medical support, including premature, low birth weight, high-risk infants, and neonatal jaundice (for newborns 0\u201328 days), featuring advanced incubators, high-frequency ventilators, and phototherapy units [Source: Hospital_Overview.pdf"
+      },
+      {
+        "id": "H24",
+        "question": "What is the door-to-balloon time target for heart attacks?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 2.26,
+        "error": null,
+        "answer": "The **door-to-balloon time** is a standard quality measure in emergency cardiac care. It refers to the amount of time that passes from the moment a patient arrives at the hospital emergency department to the moment a catheter is inflated (a balloon angioplasty) to open a blocked coronary artery during a heart attack. \n\nHere are the key points regarding the target time:\n\n* **The 90-Minute Standard:"
+      },
+      {
+        "id": "H25",
+        "question": "How long must I fast before an angiography?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 3.92,
+        "error": null,
+        "answer": "Fasting instructions before an angiography can vary depending on the specific type of procedure you are having, the part of the body being examined, and the guidelines of the medical facility performing the test. \n\nIn general, healthcare providers often instruct patients to:\n* Avoid eating solid foods for a certain number of hours\u2014frequently around 6 to 8 hours\u2014before the procedure.\n* Stop drinkin"
+      },
+      {
+        "id": "H26",
+        "question": "What should I avoid before a treadmill test?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 3,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 7.47,
+        "error": null,
+        "answer": "**Things to avoid before a treadmill (stress) test**\n\n- **Large meals** \u2013 Don\u2019t eat a big breakfast or lunch within 2\u20113\u202fhours of the test. A light snack is fine, but a heavy, fatty meal can make you feel uncomfortable and may affect the results.\n\n- **Caffeine** \u2013 Skip coffee, tea, cola, energy drinks, or any other caffeinated beverage for at least 4\u20116\u202fhours before the test. Caffeine can raise your"
+      },
+      {
+        "id": "H27",
+        "question": "How long is the cardiac rehabilitation programme after a stent?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 2.0,
+        "error": null,
+        "answer": "**Typical length of a cardiac\u2011rehabilitation program after a stent**\n\n- **Phase\u202fI (in\u2011hospital or early outpatient):** Begins while you are still in the hospital or shortly after discharge. This phase lasts a few days to a couple of weeks and focuses on safe mobilization, education, and the start of light activity.\n\n- **Phase\u202fII (structured outpatient program):** The core of cardiac rehab is usual"
+      },
+      {
+        "id": "H28",
+        "question": "How many hours should I fast for a master health check-up?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 2.72,
+        "error": null,
+        "answer": "For most comprehensive (or \u201cmaster\u201d) health\u2011check packages the laboratory will ask you to fast before the blood draw.  \n\n**Typical fasting period**\n\n- **8\u202f\u2013\u202f12\u202fhours** of no food or caloric drinks.  \n- Water is allowed and encouraged (it helps keep you hydrated and makes the vein easier to find).  \n\n**What to avoid during the fast**\n\n- All solid foods (breakfast, lunch, dinner, snacks).  \n- Anythi"
+      },
+      {
+        "id": "H29",
+        "question": "What tests are in the basic wellness package?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "raw",
+        "context_reason": "rejected:medical_term_missing",
+        "evidence_strength": "none",
+        "unsupported_claims": 4,
+        "warnings": 2,
+        "llm_calls": 3,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 14.43,
+        "error": null,
+        "answer": "**Basic Wellness Package \u2013 Tests Included**\n\n- Complete Blood Count (CBC)  \n- Fasting Blood Sugar  \n- Lipid Profile  \n\n*Source: [general.pdf, p.\u202f1]*"
+      },
+      {
+        "id": "H30",
+        "question": "Which vaccinations are offered to adults?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 7.82,
+        "error": null,
+        "answer": "**Common adult vaccinations (general guidance)**  \n\n- **Flu (influenza) vaccine** \u2013\u202fonce a year for everyone\u202f\u2265\u202f6\u202fmonths old.  \n- **Tdap (tetanus, diphtheria, pertussis)** \u2013\u202fsingle dose if you never got it, then a Td or Tdap booster every\u202f10\u202fyears.  \n- **COVID\u201119 vaccine** \u2013\u202fprimary series plus any recommended booster doses, according to current public\u2011health guidance.  \n- **Human papillomavirus (H"
+      },
+      {
+        "id": "H31",
+        "question": "Within how many hours is a patient cross-referred to cardiology?",
+        "route": "HOSPITAL_SPECIFIC",
+        "label": "Hospital document answer",
+        "correct": 0,
+        "cited_gold": 1,
+        "cited_any": 1,
+        "context_mode": "condensed",
+        "context_reason": "validated",
+        "evidence_strength": "moderate",
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 3,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 9.93,
+        "error": null,
+        "answer": "If a General Medicine physician identifies a specific organ issue (e.g., a heart murmur), the patient is \"Cross-Referred\" to Cardiology within 4 [Source: general.pdf, p. 2]."
+      },
+      {
+        "id": "H32",
+        "question": "How quickly does a suspected stroke patient get a CT scan?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 2.25,
+        "error": null,
+        "answer": "For a suspected stroke patient, time is critical. Standard medical guidelines recommend that a non-contrast head CT scan should be performed as quickly as possible upon arrival at the hospital\u2014typically within **20 minutes to 25 minutes**, and interpreted within 45 minutes. \n\nHere is a general timeline of what happens during a stroke evaluation in the emergency department:\n\n*   **Immediate Assessm"
+      },
+      {
+        "id": "H33",
+        "question": "What is the time window for clot-busting stroke treatment?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 2.49,
+        "error": null,
+        "answer": "For an ischemic stroke (a stroke caused by a blocked blood vessel in the brain), the standard time window for administering IV thrombolytic therapy\u2014often called \"clot-busting\" medication\u2014is generally **within 3 to 4.5 hours** from the time the patient was last known to be completely normal or symptom-free. \n\nHere are a few key details regarding this treatment window:\n\n* **The 3-Hour Window:** For "
+      },
+      {
+        "id": "H34",
+        "question": "How should I prepare my hair for an EEG test?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 2.19,
+        "error": null,
+        "answer": "Preparing your hair properly for an electroencephalogram (EEG) helps ensure that the sensors (electrodes) can get a clear reading of your brain's electrical activity. \n\nHere are general guidelines on how to prepare your hair for an EEG:\n\n* **Wash your hair:** Wash your hair either the night before or the morning of the test. Clean hair helps the electrodes stick better to your scalp.\n* **Skip hair"
+      },
+      {
+        "id": "H35",
+        "question": "When do patients start walking after a knee replacement?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 2.63,
+        "error": null,
+        "answer": "Recovery timelines vary depending on the individual, the surgical technique used, and the surgeon's specific protocol, but most patients begin walking very soon after a knee replacement. \n\nHere is a general overview of the typical timeline for walking after knee replacement surgery:\n\n* **The Day of Surgery:** In many cases, physical therapists will have the patient stand up or take a few steps wit"
+      },
+      {
+        "id": "H36",
+        "question": "Do I need a dental check-up before joint surgery?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.89,
+        "error": null,
+        "answer": "Yes, it is very common for healthcare providers to recommend a dental evaluation or check-up before major joint replacement surgery (such as a hip or knee replacement). \n\nHere is why this is often requested:\n\n* **Preventing Infection:** Bacteria from the mouth can sometimes enter the bloodstream during routine dental activities (or even daily brushing and flossing) and travel to a newly implanted "
+      },
+      {
+        "id": "H37",
+        "question": "What is a DEXA scan used for in orthopedics?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 2.06,
+        "error": null,
+        "answer": "In orthopedics and general medicine, a **DEXA scan** (Dual-Energy X-ray Absorptiometry) is a specialized imaging test primarily used to measure **bone mineral density (BMD)**. \n\nHere is what it is typically used for:\n\n*   **Diagnosing Osteoporosis:** It is the gold standard test for detecting osteoporosis, a condition where bones become weak, brittle, and more susceptible to fractures.\n*   **Asses"
+      },
+      {
+        "id": "H38",
+        "question": "Up to what age are children treated in pediatrics?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 2,
+        "providers": [
+          "gemini"
+        ],
+        "seconds": 1.38,
+        "error": null,
+        "answer": "In general hospital practice and healthcare, pediatrics is the medical specialty focused on the health and medical care of infants, children, and adolescents. \n\nTypically, pediatric care covers patients from birth up to **18 years of age**. However, the exact upper age limit can vary depending on a few factors:\n\n* **General Practice:** Many pediatricians care for patients until their 18th birthday"
+      },
+      {
+        "id": "H39",
+        "question": "Must a parent stay with a hospitalised child?",
+        "route": "GENERAL_HEALTHCARE",
+        "label": "General knowledge answer",
+        "correct": 1,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": "none",
+        "unsupported_claims": 0,
+        "warnings": 1,
+        "llm_calls": 3,
+        "providers": [
+          "gemini",
+          "groq"
+        ],
+        "seconds": 7.4,
+        "error": null,
+        "answer": "**In most hospitals a parent (or another responsible adult) is allowed \u2013 and often encouraged \u2013 to stay with a child who is admitted.**  \n\n- **Why hospitals allow it**  \n  * Children feel safer and less anxious when a familiar adult is nearby.  \n  * A parent can help with basic care (e.g., feeding, comforting, providing personal items).  \n  * The adult can communicate the child\u2019s needs and prefere"
+      },
+      {
+        "id": "H40",
+        "question": "How long should a baby stop breast milk before surgery?",
+        "route": "CLINICAL_EVIDENCE",
+        "label": "",
+        "correct": 0,
+        "cited_gold": 0,
+        "cited_any": 0,
+        "context_mode": "none",
+        "context_reason": null,
+        "evidence_strength": null,
+        "unsupported_claims": 0,
+        "warnings": 0,
+        "llm_calls": 1,
+        "providers": [
+          "groq"
+        ],
+        "seconds": 0.81,
+        "error": null,
+        "answer": "Clinical evidence summaries are available only to clinician accounts, because they are meant to support professional clinical decisions. I can give you general health education on this topic instead - for example, ask \"What is ...?\" or \"How is ... usually treated?\" - and your doctor can discuss what applies to you."
+      }
+    ]
+  }
+}

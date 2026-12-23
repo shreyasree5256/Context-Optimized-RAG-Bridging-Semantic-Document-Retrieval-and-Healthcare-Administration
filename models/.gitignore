@@ -1,0 +1,2 @@
+# ~193 MB model; recreate with: python scripts/setup_ner_model.py
+en_ner_bc5cdr_md/
